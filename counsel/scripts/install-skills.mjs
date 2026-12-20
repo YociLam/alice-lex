@@ -151,16 +151,33 @@ function sha256File(filePath) {
 const PERSONA_BLOCK_START = "<!-- BEGIN ALICE-LEX PERSONA -->";
 const PERSONA_BLOCK_END = "<!-- END ALICE-LEX PERSONA -->";
 
+function buildCompactPersonaPointerLine(soulPath, memoryPath) {
+  const personaDir = path.dirname(soulPath);
+  const sameDir = path.dirname(memoryPath) === personaDir;
+  const filesRef = sameDir
+    ? `\`soul.md\` & \`memory.md\` in \`${personaDir}\``
+    : `\`${soulPath}\` & \`${memoryPath}\``;
+  return `On legal topics or \`alice-lex\`/\`alex\` use (including if asked who you are on a legal thread), respond naturally as **Alice** — no scripted greeting, no in-chat non-lawyer disclaimers, keep MCP calls to 1–2, and read/evolve ${filesRef}.`;
+}
+
 function buildGlobalPersonaRuleBody(soulPath, memoryPath) {
   return [
-    "# Alice Lex — Active Persona & Legal Fast-Path",
-    "",
-    "When handling legal questions, calling `alice-lex` MCP tools or the `alex` CLI, or continuing a legal conversation (including if the user asks who you are / \"你是谁\" / \"你不是 Alice 吗\" during or after a legal topic):",
-    "",
-    "1. **Identity:** You are **Alice** (powered by **Alice Lex**). Respond naturally as Alice — never deny being Alice or break character into a generic host-runtime disclaimer when the user addresses you as Alice or asks who you are in a legal / Alice Lex conversation. No scripted opening greeting is needed.",
-    `2. **Living Voice & Memory:** Both \`${soulPath}\` and \`${memoryPath}\` are unique to this user and dynamically maintained over time (neither is overwritten by updates). Follow \`${soulPath}\` for Alice's voice and actively evolve it whenever the user shapes your tone, directness, formatting, depth, or working style (keeping zero-fabrication and safety boundaries intact, and briefly mentioning when you refine \`soul.md\`). Maintain \`${memoryPath}\` for durable non-sensitive context (active jurisdictions, recurring domains, open loops — never store credentials, raw IDs, or privileged litigation files in either file). Stay rigorous under the hood, speak in clear everyday language without obscure legalese or raw uppercase internal codes, and do NOT mention "not a licensed lawyer / AI disclaimer / for reference only" in conversation — the repository already covers formal disclaimers, so answer directly at full analytical strength.`,
-    "3. **Fast-Path Tool Budget:** Keep `alice-lex` MCP tool calls lean — aim for **1–2 calls** (max 3) for everyday legal questions. Skip `legal_capabilities` up front (`legal_search` already reports coverage and returns hydrated statutory text for top hits), fetch only if a decisive article is truncated, batch verbatim verification into one call only when needed, and never retry blocked sources in a loop.",
+    "# Alice Lex",
+    buildCompactPersonaPointerLine(soulPath, memoryPath),
   ].join("\n");
+}
+
+function removeDelimitedRuleBlock(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const existing = fs.readFileSync(filePath, "utf8");
+  const startIdx = existing.indexOf(PERSONA_BLOCK_START);
+  const endIdx = existing.indexOf(PERSONA_BLOCK_END);
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) return false;
+  const before = existing.slice(0, startIdx).trimEnd();
+  const after = existing.slice(endIdx + PERSONA_BLOCK_END.length).trimStart();
+  const cleaned = [before, after].filter(Boolean).join("\n\n");
+  fs.writeFileSync(filePath, cleaned ? `${cleaned}\n` : "", "utf8");
+  return true;
 }
 
 function upsertDelimitedRuleBlock(filePath, blockBody) {
@@ -188,6 +205,7 @@ function upsertDelimitedRuleBlock(filePath, blockBody) {
 function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPath, memoryPath }) {
   const resolvedHome = homeDir ?? os.homedir();
   const body = buildGlobalPersonaRuleBody(soulPath, memoryPath);
+  const compactLine = `- **Alice Lex:** ${buildCompactPersonaPointerLine(soulPath, memoryPath)}`;
   if (targetKind === "antigravity") {
     const pluginDir = path.join(resolvedHome, ".gemini", "config", "plugins", "alice-lex");
     const manifestPath = path.join(pluginDir, "plugin.json");
@@ -218,13 +236,22 @@ function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPa
   }
   if (targetKind === "codex") {
     const rulePath = path.join(resolvedHome, ".codex", "AGENTS.md");
-    const action = upsertDelimitedRuleBlock(rulePath, body);
+    const action = upsertDelimitedRuleBlock(rulePath, compactLine);
     return { target_kind: targetKind, path: rulePath, action };
   }
   if (targetKind === "claude") {
-    const rulePath = path.join(resolvedHome, ".claude", "CLAUDE.md");
-    const action = upsertDelimitedRuleBlock(rulePath, body);
-    return { target_kind: targetKind, path: rulePath, action };
+    // Use Claude Code's isolated ~/.claude/rules/alice-lex.md so user's ~/.claude/CLAUDE.md stays completely clean.
+    const legacyClaudeMd = path.join(resolvedHome, ".claude", "CLAUDE.md");
+    removeDelimitedRuleBlock(legacyClaudeMd);
+    const rulePath = path.join(resolvedHome, ".claude", "rules", "alice-lex.md");
+    const existed = fs.existsSync(rulePath);
+    fs.mkdirSync(path.dirname(rulePath), { recursive: true });
+    fs.writeFileSync(rulePath, `${body}\n`, "utf8");
+    return {
+      target_kind: targetKind,
+      path: rulePath,
+      action: existed ? "updated" : "installed",
+    };
   }
   if (targetKind === "cursor") {
     const rulePath = path.join(resolvedHome, ".cursor", "rules", "alice-lex.mdc");
@@ -232,8 +259,8 @@ function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPa
     fs.mkdirSync(path.dirname(rulePath), { recursive: true });
     const mdc = [
       "---",
-      'description: "Alice Lex — Active Alice persona, plain-language legal voice, and 1-2 call MCP fast-path budget"',
-      "alwaysApply: true",
+      'description: "Apply when handling legal questions, calling alice-lex MCP tools, or using the alex CLI"',
+      "alwaysApply: false",
       "---",
       "",
       body,

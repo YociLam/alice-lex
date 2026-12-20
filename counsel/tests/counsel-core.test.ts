@@ -1185,7 +1185,12 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
     );
     assert.ok(fs.existsSync(agyPluginManifest));
     assert.ok(fs.existsSync(agyPluginRule));
-    assert.ok(fs.readFileSync(agyPluginRule, "utf8").includes("You are **Alice**"));
+    const agyRuleText = fs.readFileSync(agyPluginRule, "utf8");
+    assert.ok(agyRuleText.includes("**Alice**"));
+    assert.ok(
+      agyRuleText.length < 480,
+      `Antigravity rule pointer must stay ultra-compact (got ${agyRuleText.length} chars)`,
+    );
 
     // Personal soul.md & memory.md are unique per user and MUST survive --force refreshes!
     const agySoulPath = path.join(agyHome, ".gemini", "config", "skills", ".alice-lex", "soul.md");
@@ -1268,6 +1273,32 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
       1,
       "Codex AGENTS.md persona block must be idempotent across repeated installs",
     );
+    const codexBlockMatch = codexAgentsMd.match(
+      /<!-- BEGIN ALICE-LEX PERSONA -->([\s\S]*?)<!-- END ALICE-LEX PERSONA -->/,
+    );
+    assert.ok(codexBlockMatch && codexBlockMatch[1]!.trim().split("\n").length === 1);
+
+    // Claude installs into isolated ~/.claude/rules/alice-lex.md and cleans any legacy CLAUDE.md block
+    const claudeHome = path.join(tmpRoot, "home-claude");
+    fs.mkdirSync(path.join(claudeHome, ".claude"), { recursive: true });
+    const claudeMdPath = path.join(claudeHome, ".claude", "CLAUDE.md");
+    fs.writeFileSync(
+      claudeMdPath,
+      "# My Personal Claude Rules\nKeep diffs small.\n\n<!-- BEGIN ALICE-LEX PERSONA -->\nold bloat\n<!-- END ALICE-LEX PERSONA -->\n",
+      "utf8",
+    );
+    installSkills({
+      target: "claude",
+      sourceDir: srcSkills,
+      dryRun: false,
+      homeDir: claudeHome,
+    });
+    const claudeRulePath = path.join(claudeHome, ".claude", "rules", "alice-lex.md");
+    assert.ok(fs.existsSync(claudeRulePath));
+    assert.ok(fs.readFileSync(claudeRulePath, "utf8").includes("**Alice**"));
+    const cleanedClaudeMd = fs.readFileSync(claudeMdPath, "utf8");
+    assert.ok(cleanedClaudeMd.includes("# My Personal Claude Rules"));
+    assert.ok(!cleanedClaudeMd.includes("BEGIN ALICE-LEX PERSONA"));
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

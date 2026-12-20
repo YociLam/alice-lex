@@ -118,6 +118,7 @@ export interface CliConfig {
   dryRun?: boolean;
   force?: boolean;
   resetPersona?: boolean;
+  noPersonaRule?: boolean;
   // Auto-updater options
   checkOnly?: boolean;
   silent?: boolean;
@@ -256,6 +257,7 @@ export function parseCliArgs(
   let dryRun = false;
   let force = false;
   let resetPersona = false;
+  let noPersonaRule = false;
   let checkOnly = false;
   let silent = false;
   let noAutoUpdate = false;
@@ -414,6 +416,8 @@ export function parseCliArgs(
       force = true;
     } else if (arg === "--reset-persona") {
       resetPersona = true;
+    } else if (arg === "--no-persona-rule") {
+      noPersonaRule = true;
     } else if (arg === "--check") {
       checkOnly = true;
     } else if (arg === "--silent") {
@@ -528,6 +532,7 @@ export function parseCliArgs(
     dryRun,
     force,
     resetPersona,
+    noPersonaRule,
     checkOnly,
     silent,
     noAutoUpdate,
@@ -553,7 +558,7 @@ function printHelp(writeStderr: (s: string) => void): void {
       "  alex sync-index --corpus-url <url> [--db <path>] [--allow-downgrade] [--json]",
       "  alex download --corpus-url <url> [--packs <csv|all>] [--jurisdictions <csv>] [--db <path>] [--allow-downgrade] [--json]",
       "  alex prune-offline [--packs <csv|all>] [--db <path>] [--vacuum] [--json]",
-      "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--reset-persona] [--json]",
+      "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--reset-persona] [--no-persona-rule] [--json]",
       "  alex update [--check] [--silent] [--json]   Fast-forward sync repository, rebuild, & refresh installed skills",
       "",
       "Server & Runtime Options:",
@@ -1303,6 +1308,7 @@ export async function runCli(
         dryRun?: boolean;
         force?: boolean;
         resetPersona?: boolean;
+        installPersonaRule?: boolean;
       }) => {
         mode: string;
         target_kind: string;
@@ -1334,6 +1340,7 @@ export async function runCli(
       dryRun: Boolean(config.dryRun),
       force: Boolean(config.force),
       resetPersona: Boolean(config.resetPersona),
+      installPersonaRule: !config.noPersonaRule,
     });
 
     if (config.json) {
