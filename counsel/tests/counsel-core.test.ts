@@ -36,8 +36,11 @@ import {
   type FormalOpinionDisclosureHeader,
 } from "../index.js";
 import {
+  AGENT_TARGET_REGISTRY,
+  detectInstalledTargets,
   discoverSkills,
   installSkills,
+  listSupportedTargets,
   resolveTargetDir,
 } from "../scripts/install-skills.mjs";
 
@@ -1091,6 +1094,40 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
     resolveTargetDir("antigravity", { homeDir: fakeHome }).destination_root,
     path.join(fakeHome, ".gemini", "config", "skills"),
   );
+  // Expanded 21-agent ecosystem + aliases
+  assert.equal(AGENT_TARGET_REGISTRY.length, 21);
+  assert.equal(
+    resolveTargetDir("openclaw", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".openclaw", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("hermes-agent", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".hermes", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("opencode", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".config", "opencode", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("windsurf", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".codeium", "windsurf", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("gemini-cli", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".gemini", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("github-copilot", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".copilot", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("roo-code", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".roo", "skills"),
+  );
+  assert.equal(
+    resolveTargetDir("universal", { homeDir: fakeHome }).destination_root,
+    path.join(fakeHome, ".agents", "skills"),
+  );
 
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "counsel-inst-"));
   try {
@@ -1299,6 +1336,62 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
     const cleanedClaudeMd = fs.readFileSync(claudeMdPath, "utf8");
     assert.ok(cleanedClaudeMd.includes("# My Personal Claude Rules"));
     assert.ok(!cleanedClaudeMd.includes("BEGIN ALICE-LEX PERSONA"));
+
+    // Multi-agent detection (`auto`), non-collision between Antigravity & Gemini CLI,
+    // comma-separated targets, isolated Roo/Kilo rules, and zero host-MD pollution for OpenClaw/Hermes
+    const emptyHome = path.join(tmpRoot, "home-empty");
+    fs.mkdirSync(emptyHome, { recursive: true });
+    assert.deepEqual(detectInstalledTargets({ homeDir: emptyHome }), ["agents"]);
+
+    const multiHome = path.join(tmpRoot, "home-multi");
+    fs.mkdirSync(path.join(multiHome, ".gemini", "config"), { recursive: true });
+    fs.mkdirSync(path.join(multiHome, ".openclaw"), { recursive: true });
+    fs.mkdirSync(path.join(multiHome, ".hermes"), { recursive: true });
+    fs.mkdirSync(path.join(multiHome, ".roo"), { recursive: true });
+    fs.mkdirSync(path.join(multiHome, ".kilocode"), { recursive: true });
+    fs.writeFileSync(path.join(multiHome, ".openclaw", "SOUL.md"), "# User OpenClaw Soul\n", "utf8");
+
+    const detected = detectInstalledTargets({ homeDir: multiHome });
+    assert.deepEqual(detected, ["antigravity", "openclaw", "hermes", "roo", "kilo"]);
+    assert.ok(
+      !detected.includes("gemini"),
+      "Antigravity ~/.gemini/config must NOT falsely trigger Gemini CLI auto-detection",
+    );
+
+    const autoRes = installSkills({
+      target: "auto",
+      sourceDir: srcSkills,
+      dryRun: false,
+      homeDir: multiHome,
+    }) as { multi_target: boolean; auto_detected: boolean; target_count: number; targets: Array<{ target_kind: string }> };
+    assert.equal(autoRes.multi_target, true);
+    assert.equal(autoRes.auto_detected, true);
+    assert.equal(autoRes.target_count, 5);
+    assert.equal(
+      fs.readFileSync(path.join(multiHome, ".openclaw", "SOUL.md"), "utf8"),
+      "# User OpenClaw Soul\n",
+      "OpenClaw root SOUL.md must NEVER be polluted",
+    );
+    assert.ok(fs.existsSync(path.join(multiHome, ".roo", "rules", "alice-lex.md")));
+    assert.ok(fs.existsSync(path.join(multiHome, ".kilocode", "rules", "alice-lex.md")));
+    assert.ok(fs.existsSync(path.join(multiHome, ".hermes", "skills", ".alice-lex", "soul.md")));
+
+    const csvRes = installSkills({
+      target: "windsurf,opencode,universal",
+      sourceDir: srcSkills,
+      dryRun: true,
+      homeDir: multiHome,
+    }) as { multi_target: boolean; target_count: number; targets: Array<{ target_kind: string }> };
+    assert.equal(csvRes.multi_target, true);
+    assert.deepEqual(
+      csvRes.targets.map((t) => t.target_kind),
+      ["windsurf", "opencode", "agents"],
+    );
+
+    const listed = listSupportedTargets({ homeDir: multiHome });
+    assert.equal(listed.length, 21);
+    assert.equal(listed.find((t) => t.id === "openclaw")?.installed, true);
+    assert.equal(listed.find((t) => t.id === "windsurf")?.installed, false);
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

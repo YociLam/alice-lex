@@ -90,25 +90,30 @@ export interface ScheduleSilentUpdateResult {
 }
 
 const KNOWN_INSTALL_MANIFEST_TARGETS: ReadonlyArray<{
-  target: "antigravity" | "codex" | "claude" | "cursor";
+  target: string;
   relManifest: string[];
 }> = [
-  {
-    target: "antigravity",
-    relManifest: [".gemini", "config", "skills", ".global-legal-counsel-manifest.json"],
-  },
-  {
-    target: "codex",
-    relManifest: [".codex", "skills", ".global-legal-counsel-manifest.json"],
-  },
-  {
-    target: "claude",
-    relManifest: [".claude", "skills", ".global-legal-counsel-manifest.json"],
-  },
-  {
-    target: "cursor",
-    relManifest: [".cursor", "skills", ".global-legal-counsel-manifest.json"],
-  },
+  { target: "antigravity", relManifest: [".gemini", "config", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "codex", relManifest: [".codex", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "claude", relManifest: [".claude", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "cursor", relManifest: [".cursor", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "openclaw", relManifest: [".openclaw", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "hermes", relManifest: [".hermes", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "opencode", relManifest: [".config", "opencode", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "windsurf", relManifest: [".codeium", "windsurf", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "gemini", relManifest: [".gemini", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "copilot", relManifest: [".copilot", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "roo", relManifest: [".roo", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "cline", relManifest: [".cline", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "kilo", relManifest: [".kilocode", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "kiro", relManifest: [".kiro", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "trae", relManifest: [".trae", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "goose", relManifest: [".config", "goose", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "amp", relManifest: [".config", "agents", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "continue", relManifest: [".continue", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "droid", relManifest: [".factory", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "qwen", relManifest: [".qwen", "skills", ".global-legal-counsel-manifest.json"] },
+  { target: "agents", relManifest: [".agents", "skills", ".global-legal-counsel-manifest.json"] },
 ];
 
 // ---------------------------------------------------------------------------

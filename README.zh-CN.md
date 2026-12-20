@@ -24,12 +24,12 @@
 
 ### 一句话启动：把下面这段 Prompt 直接发给你的 Agent *(推荐)*
 
-发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
+发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity**、**OpenClaw**、**Hermes**、**OpenCode**、**Windsurf**、**Gemini CLI**、**Roo Code**、**Cline** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
 
 ```text
 请帮我安装并启用 Alice Lex（https://github.com/YociLam/alice-lex）：
 1. 克隆仓库（如本地已有则直接进入），执行 `npm install && npm run build && npm link`，并运行 `alex sync-index --corpus-url corpus-repo` 同步轻量索引；
-2. 按你当前的客户端接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）或安装技能（`alex install-skills --target <codex|claude|cursor|antigravity>`）；
+2. 按你当前的客户端接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）并安装技能（`alex install-skills --target auto`，或通过 `alex install-skills --list-targets` 指定客户端）；
 3. 读取 `soul.md` 和 `memory.md`，在接下来的对话中自然以 Alice 的身份与我沟通（不需要死板的固定开场白，对话中也不必提及“我是 AI / 不是执业律师 / 仅供参考”等免责套话，直接全力给出清晰完整的法律分析；平时检索尽量控制在 1–2 次工具调用内快速出结论，内核严谨、对外说人话）；
 4. 装好后简短告诉我一声，直接开始帮我处理法律问题。
 ```
@@ -84,12 +84,16 @@ agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 LEGAL_MCP_HTTP_TOKEN="$(openssl rand -hex 32)" alex mcp --transport http --host 127.0.0.1 --port 3333
 ```
 
-#### 4. 安装 15 项 L1–L5 法律 Agent Skills
+#### 4. 安装 15 项 L1–L5 法律 Agent Skills（支持 21 种 Agent + `--target auto`）
 
 ```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex    # 同样支持：claude | cursor | antigravity | <自定义目录>
+alex install-skills --list-targets                 # 查看全部 21 种支持的 Agent 与本机检测状态
+alex install-skills --target auto --dry-run        # 预览自动检测安装计划
+alex install-skills --target auto                  # 自动安装到本机已装 Agent（未检出时落至 ~/.agents/skills）
+alex install-skills --target codex,claude,openclaw # 也支持单个、逗号多选或任意自定义目录
 ```
+
+内置支持：`antigravity`、`codex`、`claude`、`cursor`、`openclaw`、`hermes`、`opencode`、`windsurf`、`gemini`、`copilot`、`roo`、`cline`、`kilo`、`kiro`、`trae`、`goose`、`amp`、`continue`、`droid`、`qwen`、`agents`（通用标准 `~/.agents/skills`）及任意自定义路径。优先写入独立隔离规则文件（或极简 1 行指针）避免污染各 Agent 全局 `.md`，且更新绝不覆盖个人 `soul.md` 与 `memory.md`。
 
 </details>
 
@@ -105,7 +109,7 @@ alex install-skills --target codex    # 同样支持：claude | cursor | antigra
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套实践手册直读、版本化离线包与静默版本同步。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
-| **3. 可移植 Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | 一键安装 Project B（`counsel/`）**15 项已实现 L1–L5 法律 Agent Skills**（每项含 `SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`），内置 G1–G6 法律伦理硬护栏。 |
+| **3. 可移植 Agent Skills** | `alex install-skills --target auto \| <21 种 Agent> \| <dir>` | 一键安装 Project B（`counsel/`）**15 项 L1–L5 法律 Agent Skills**，覆盖 **21 种主流 Agent**（Antigravity、Codex、Claude、Cursor、OpenClaw、Hermes、OpenCode、Windsurf、Gemini CLI、Copilot、Roo、Cline、Kilo、Kiro、Trae、Goose、Amp、Continue、Droid、Qwen、`~/.agents/skills`），规则隔离不污染宿主 `.md`。 |
 
 > **自然以 Alice 对话（专属、动态演进的 `soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。[`soul.md`](soul.md)（性格、语气与协作风格）与 [`memory.md`](memory.md)（跨会话偏好与非敏感上下文，严格不存密钥与敏感证件号）均为**每个用户独有且随日常协作动态维护**的个人文件。
 >

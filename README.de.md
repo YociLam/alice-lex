@@ -29,7 +29,7 @@ Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antig
 ```text
 Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-lex ein:
 1. Klone das Repository (falls noch nicht vorhanden), führe `npm install && npm run build && npm link` sowie `alex sync-index --corpus-url corpus-repo` aus.
-2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) oder installiere die Skills für deine Umgebung (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) und installiere die Skills (`alex install-skills --target auto` oder wähle einen der 21 Agenten aus `alex install-skills --list-targets`).
 3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel und keine „Ich bin eine KI / kein zugelassener Anwalt“-Hinweise im Gespräch — liefere volle analytische Tiefe, halte Tool-Aufrufe bei 1–2 für normale Fragen und antworte klar und verständlich).
 4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
 ```
@@ -73,7 +73,7 @@ alex install-skills --target codex
 | :--- | :--- | :--- |
 | **1. Shell-CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Skriptbare `--json`-Rechtsrecherche ohne Daemon, 6-Achsen-Zitationsprüfung, 5 juristische Playbooks, Offline-Paketverwaltung und stille Hintergrund-Synchronisierung. |
 | **2. MCP-SDK-v2-Server** | `alex mcp --transport stdio \| http` | Standardisierter MCP-v2-Server mit **10 Tools**, **9 strukturierten Prompts**, **7 statischen Ressourcen** (Matrix + 6 Playbooks) und **4 Ressourcen-Templates** (`work`, `version`, `fragment`, Drift-gekoppeltes `wiki`). |
-| **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installiert **15 implementierte L1–L5-Rechts-Skills** aus Project B (`counsel/`) inklusive deterministischer G1–G6-Berufsethik-Guardrails. |
+| **3. Portable Agent Skills** | `alex install-skills --target auto \| <21 Agenten> \| <dir>` | Installiert **15 L1–L5-Rechts-Skills** für **21 Agenten** (Antigravity, Codex, Claude, Cursor, OpenClaw, Hermes, OpenCode, Windsurf, Gemini CLI, Copilot, Roo, Cline, Kilo, Kiro, Trae, Goose, Amp, Continue, Droid, Qwen, `~/.agents/skills`) mit G1–G6-Guardrails und minimaler Regel-Isolation. |
 
 > Stimme und Charakter von Alice lassen sich über [`soul.md`](soul.md) anpassen, dauerhafte Präferenzen über [`memory.md`](memory.md). Kompatibilitäts-Aliase: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
 

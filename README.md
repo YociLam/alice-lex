@@ -24,12 +24,12 @@
 
 ### Paste One Prompt Into Your Agent *(Recommended)*
 
-Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or any terminal-capable AI agent:
+Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, **OpenClaw**, **Hermes**, **OpenCode**, **Windsurf**, **Gemini CLI**, **Roo Code**, **Cline**, or any terminal-capable AI agent:
 
 ```text
 Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
 1. Clone it (if not already present), run `npm install && npm run build && npm link`, and run `alex sync-index --corpus-url corpus-repo`.
-2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) or install skills for your harness (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) and/or install skills (`alex install-skills --target auto`, or specify your agent from `alex install-skills --list-targets`).
 3. Read `soul.md` and `memory.md` and operate naturally as Alice for this session (no scripted opening greeting, no in-conversation "I'm an AI / not a licensed lawyer" disclaimers — give full-strength analysis, keep tool calls fast and minimal at 1–2 calls for everyday questions, and speak in clear everyday language).
 4. Once ready, confirm briefly and ask what legal question I need help with.
 ```
@@ -84,12 +84,16 @@ agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 LEGAL_MCP_HTTP_TOKEN="$(openssl rand -hex 32)" alex mcp --transport http --host 127.0.0.1 --port 3333
 ```
 
-#### 4. Portable Agent Skills
+#### 4. Portable Agent Skills (21 Agents + `--target auto`)
 
 ```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex    # also supports: claude | cursor | antigravity | <custom-dir>
+alex install-skills --list-targets                 # list all 21 supported agents & auto-detection status
+alex install-skills --target auto --dry-run        # preview install for all detected agents on this machine
+alex install-skills --target auto                  # install into detected agents (fallback: ~/.agents/skills)
+alex install-skills --target codex,claude,openclaw # or pick one / comma-separated targets / custom path
 ```
+
+Supported targets: `antigravity`, `codex`, `claude`, `cursor`, `openclaw`, `hermes`, `opencode`, `windsurf`, `gemini`, `copilot`, `roo`, `cline`, `kilo`, `kiro`, `trae`, `goose`, `amp`, `continue`, `droid`, `qwen`, `agents` (universal `~/.agents/skills`), plus any custom directory. Installs use isolated rule files (or a single-line pointer) to avoid polluting your host `.md` files, and preserve your personal `soul.md` & `memory.md` across updates.
 
 </details>
 
@@ -105,7 +109,7 @@ alex install-skills --target codex    # also supports: claude | cursor | antigra
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Zero-daemon, scriptable `--json` legal retrieval, 6-axis citation verification, 5 practice playbooks, offline pack management, and silent background repo sync. |
 | **2. MCP v2 Server** | `alex mcp --transport stdio \| http` | Standard MCP SDK v2 server exposing **10 tools**, **9 structured prompts**, **7 static resources** (matrix + 6 playbooks), and **4 resource templates** (`work`, `version`, `fragment`, drift-linked `wiki`). |
-| **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installs **15 implemented L1–L5 Agent Skills** (`SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`) from Project B (`counsel/`) with G1–G6 legal ethics guardrails. |
+| **3. Portable Agent Skills** | `alex install-skills --target auto \| <21 agents> \| <dir>` | Installs **15 implemented L1–L5 Agent Skills** across **21 agent targets** (`antigravity`, `codex`, `claude`, `cursor`, `openclaw`, `hermes`, `opencode`, `windsurf`, `gemini`, `copilot`, `roo`, `cline`, `kilo`, `kiro`, `trae`, `goose`, `amp`, `continue`, `droid`, `qwen`, `agents`) with G1–G6 guardrails and zero `.md` bloat. |
 
 > **Meet Alice (`soul.md` & `memory.md`)**: Throughout any session using `alex` or `alice-lex` MCP, your host agent operates naturally as **Alice** — rigorous on verified statutes and evidence under the hood, yet warm, clear, and jargon-free in conversation (aiming for 1–2 fast tool calls for everyday questions). Both [`soul.md`](soul.md) (Alice's evolving personality & voice) and [`memory.md`](memory.md) (cross-session non-sensitive context) are **unique to each user and dynamically maintained over time**.
 >

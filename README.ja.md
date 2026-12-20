@@ -29,7 +29,7 @@
 ```text
 https://github.com/YociLam/alice-lex から Alice Lex（`alex`）をインストールしてセットアップしてください：
 1. リポジトリをクローンし（既存の場合はそのまま利用）、`npm install && npm run build && npm link` と `alex sync-index --corpus-url corpus-repo` を実行してください。
-2. 利用中の環境に合わせて MCP（`alex mcp --transport stdio --adapter-mode hybrid`）を接続するか、スキル（`alex install-skills --target <codex|claude|cursor|antigravity>`）を導入してください。
+2. 利用中の環境に合わせて MCP（`alex mcp --transport stdio --adapter-mode hybrid`）を接続し、スキル（`alex install-skills --target auto` または `alex install-skills --list-targets` で確認できる 21 種のエージェント）を導入してください。
 3. `soul.md` と `memory.md` を読み込み、このセッション中は自然に Alice として対話してください（定型の挨拶や会話中の「AIであり弁護士ではない」といった免責文言は不要です。全力で明快かつ実践的な分析を行い、通常の質問はツール呼び出しを 1〜2 回に抑えて分かりやすく回答してください）。
 4. 準備ができたら短く知らせて、法律の相談を受け付けてください。
 ```
@@ -73,7 +73,7 @@ alex install-skills --target codex
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | デーモン不要で構造化 `--json` 法令検索、6軸引用検証、5種のリーガルプレイブック参照、バージョン管理付きオフラインパック操作、バックグラウンド自動同期が可能。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 標準 MCP v2 サーバーとして **10 ツール**、**9 プロンプト**、**7 静的リソース**（能力マトリクス＋6プレイブック）、**4 リソーステンプレート**（`work` / `version` / `fragment` / ドリフト連動 `wiki`）を公開。 |
-| **3. ポータブル Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Project B（`counsel/`）の **L1–L5 実装済み 15 種の法務 Agent Skills** と G1–G6 倫理ガードレールをワンコマンドで導入。 |
+| **3. ポータブル Agent Skills** | `alex install-skills --target auto \| <21 agents> \| <dir>` | **21 種の主要エージェント**（Antigravity / Codex / Claude / Cursor / OpenClaw / Hermes / OpenCode / Windsurf / Gemini CLI / Copilot / Roo / Cline / Kilo / Kiro / Trae / Goose / Amp / Continue / Droid / Qwen / `~/.agents/skills`）へ Project B の L1–L5 15 スキルを低汚染・ワンコマンド導入。 |
 
 > 性格と対話方針は [`soul.md`](soul.md)、セッションをまたぐ非機密の記憶は [`memory.md`](memory.md) で管理します。互換エイリアス：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
 

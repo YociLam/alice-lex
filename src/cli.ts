@@ -119,6 +119,7 @@ export interface CliConfig {
   force?: boolean;
   resetPersona?: boolean;
   noPersonaRule?: boolean;
+  listTargets?: boolean;
   // Auto-updater options
   checkOnly?: boolean;
   silent?: boolean;
@@ -258,6 +259,7 @@ export function parseCliArgs(
   let force = false;
   let resetPersona = false;
   let noPersonaRule = false;
+  let listTargets = false;
   let checkOnly = false;
   let silent = false;
   let noAutoUpdate = false;
@@ -418,6 +420,8 @@ export function parseCliArgs(
       resetPersona = true;
     } else if (arg === "--no-persona-rule") {
       noPersonaRule = true;
+    } else if (arg === "--list-targets") {
+      listTargets = true;
     } else if (arg === "--check") {
       checkOnly = true;
     } else if (arg === "--silent") {
@@ -533,6 +537,7 @@ export function parseCliArgs(
     force,
     resetPersona,
     noPersonaRule,
+    listTargets,
     checkOnly,
     silent,
     noAutoUpdate,
@@ -558,7 +563,8 @@ function printHelp(writeStderr: (s: string) => void): void {
       "  alex sync-index --corpus-url <url> [--db <path>] [--allow-downgrade] [--json]",
       "  alex download --corpus-url <url> [--packs <csv|all>] [--jurisdictions <csv>] [--db <path>] [--allow-downgrade] [--json]",
       "  alex prune-offline [--packs <csv|all>] [--db <path>] [--vacuum] [--json]",
-      "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--reset-persona] [--no-persona-rule] [--json]",
+      "  alex install-skills --target <agent|auto|csv|path> [--dry-run] [--force] [--reset-persona] [--no-persona-rule] [--json]",
+      "  alex install-skills --list-targets [--json]  List all 21 supported agents & local auto-detection status",
       "  alex update [--check] [--silent] [--json]   Fast-forward sync repository, rebuild, & refresh installed skills",
       "",
       "Server & Runtime Options:",
@@ -1286,11 +1292,6 @@ export async function runCli(
   // Subcommand: install-skills (Zero-DB, delegates cleanly to counsel/scripts/install-skills.mjs)
   // -------------------------------------------------------------------------
   if (config.command === "install-skills") {
-    if (!config.target) {
-      throw new Error(
-        "Missing required --target <codex|claude|cursor|antigravity|path> argument for install-skills.",
-      );
-    }
     const installerPath = path.join(
       PACKAGE_ROOT,
       "counsel/scripts/install-skills.mjs",
@@ -1300,7 +1301,45 @@ export async function runCli(
         `Optional Project B skills installer not found at "${installerPath}". Ensure the optional counsel/ package is present in this installation.`,
       );
     }
+    interface SingleInstallResult {
+      mode: string;
+      target_kind: string;
+      source_dir: string;
+      destination_root: string;
+      discovered_count: number;
+      installed_count: number;
+      skipped_count: number;
+      manifest_path: string;
+      persona_rule?: {
+        target_kind: string;
+        path: string;
+        action: string;
+      } | null;
+      skills: Array<{
+        tier: string;
+        slug: string;
+        destination_path: string;
+        file_count: number;
+        action: string;
+      }>;
+    }
+    interface MultiInstallResult {
+      mode: string;
+      multi_target: true;
+      auto_detected: boolean;
+      target_count: number;
+      targets: SingleInstallResult[];
+    }
     const installerMod = (await import(pathToFileURL(installerPath).href)) as {
+      listSupportedTargets: () => Array<{
+        id: string;
+        label: string;
+        aliases: string[];
+        destination_root: string;
+        rule_strategy: string;
+        detected: boolean;
+        installed: boolean;
+      }>;
       installSkills: (opts: {
         target: string;
         sourceDir?: string;
@@ -1309,29 +1348,36 @@ export async function runCli(
         force?: boolean;
         resetPersona?: boolean;
         installPersonaRule?: boolean;
-      }) => {
-        mode: string;
-        target_kind: string;
-        source_dir: string;
-        destination_root: string;
-        discovered_count: number;
-        installed_count: number;
-        skipped_count: number;
-        manifest_path: string;
-        persona_rule?: {
-          target_kind: string;
-          path: string;
-          action: string;
-        } | null;
-        skills: Array<{
-          tier: string;
-          slug: string;
-          destination_path: string;
-          file_count: number;
-          action: string;
-        }>;
-      };
+      }) => SingleInstallResult | MultiInstallResult;
     };
+
+    if (config.listTargets) {
+      const targets = installerMod.listSupportedTargets();
+      const payload = { total: targets.length, targets };
+      if (config.json) {
+        writeStdout(`${JSON.stringify(payload, null, 2)}\n`);
+      } else {
+        writeStdout(`Supported Alice Lex agent targets (${targets.length}):\n`);
+        for (const t of targets) {
+          const flags = [
+            t.detected ? "detected" : null,
+            t.installed ? "installed" : null,
+          ]
+            .filter(Boolean)
+            .join(", ");
+          writeStdout(
+            `  - ${t.id.padEnd(13)} ${t.destination_root}${flags ? `  [${flags}]` : ""}\n`,
+          );
+        }
+      }
+      return payload;
+    }
+
+    if (!config.target) {
+      throw new Error(
+        "Missing required --target <agent|auto|csv|path> argument for install-skills (run `alex install-skills --list-targets` to see all 21 supported agents).",
+      );
+    }
 
     const result = installerMod.installSkills({
       target: config.target,
@@ -1346,19 +1392,22 @@ export async function runCli(
     if (config.json) {
       writeStdout(`${JSON.stringify(result, null, 2)}\n`);
     } else {
-      const label = result.mode === "dry_run" ? "DRY-RUN" : "INSTALLED";
-      writeStdout(
-        `[${label}] Alice Lex Agent Skills -> target=${result.target_kind} dest="${result.destination_root}" (discovered=${result.discovered_count}, installed=${result.installed_count}, skipped=${result.skipped_count})\n`,
-      );
-      if (result.persona_rule) {
+      const items = "multi_target" in result ? result.targets : [result];
+      for (const item of items) {
+        const label = item.mode === "dry_run" ? "DRY-RUN" : "INSTALLED";
         writeStdout(
-          `  - [persona-rule] ${result.persona_rule.path} (action=${result.persona_rule.action})\n`,
+          `[${label}] Alice Lex Agent Skills -> target=${item.target_kind} dest="${item.destination_root}" (discovered=${item.discovered_count}, installed=${item.installed_count}, skipped=${item.skipped_count})\n`,
         );
-      }
-      for (const s of result.skills) {
-        writeStdout(
-          `  - [${s.tier}] ${s.slug} -> ${s.destination_path} (${s.file_count} files, action=${s.action})\n`,
-        );
+        if (item.persona_rule) {
+          writeStdout(
+            `  - [persona-rule] ${item.persona_rule.path} (action=${item.persona_rule.action})\n`,
+          );
+        }
+        for (const s of item.skills) {
+          writeStdout(
+            `  - [${s.tier}] ${s.slug} -> ${s.destination_path} (${s.file_count} files, action=${s.action})\n`,
+          );
+        }
       }
     }
     return result;

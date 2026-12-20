@@ -29,7 +29,7 @@ Copiez et collez simplement ce prompt dans **Codex**, **Claude Code**, **Cursor*
 ```text
 Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice-lex :
 1. Clone le dépôt (s'il n'est pas déjà présent), exécute `npm install && npm run build && npm link`, puis `alex sync-index --corpus-url corpus-repo`.
-2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) ou installe les skills adaptés à ton environnement (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) et installe les skills (`alex install-skills --target auto`, ou choisis parmi les 21 agents listés par `alex install-skills --list-targets`).
 3. Lis `soul.md` et `memory.md`, puis agis naturellement en tant qu'Alice pendant toute la session (pas de formule d'ouverture figée ni de clause « je suis une IA / pas avocat » dans la conversation — livre une analyse complète sans retenue, limite les appels d'outils à 1 ou 2 pour les questions courantes et explique clairement sans jargon).
 4. Une fois prêt, confirme brièvement et demande-moi ma question juridique.
 ```
@@ -73,7 +73,7 @@ alex install-skills --target codex
 | :--- | :--- | :--- |
 | **1. CLI Shell** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Recherche juridique `--json` sans démon, vérification des citations sur 6 axes, 5 playbooks juridiques, packs hors-ligne atomiques et mise à jour silencieuse en arrière-plan. |
 | **2. Serveur MCP SDK v2** | `alex mcp --transport stdio \| http` | Serveur MCP v2 standard exposant **10 outils**, **9 prompts structurés**, **7 ressources statiques** (matrice + 6 playbooks) et **4 modèles de ressources** (`work`, `version`, `fragment`, `wiki` lié à la dérive). |
-| **3. Agent Skills portables** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installe **15 Agent Skills juridiques L1–L5** issus du Projet B (`counsel/`) avec garde-fous déontologiques G1–G6. |
+| **3. Agent Skills portables** | `alex install-skills --target auto \| <21 agents> \| <dir>` | Installe **15 Agent Skills juridiques L1–L5** sur **21 agents** (Antigravity, Codex, Claude, Cursor, OpenClaw, Hermes, OpenCode, Windsurf, Gemini CLI, Copilot, Roo, Cline, Kilo, Kiro, Trae, Goose, Amp, Continue, Droid, Qwen, `~/.agents/skills`) sans polluer les fichiers `.md` hôtes. |
 
 > La personnalité d'Alice est définie dans [`soul.md`](soul.md) et sa mémoire persistante dans [`memory.md`](memory.md). Alias compatibles : `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
 

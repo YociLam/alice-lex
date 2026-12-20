@@ -21,29 +21,260 @@ const TIER_DIR_REGEX = /^L[1-5]$/;
 const VALID_SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const MANIFEST_FILENAME = ".global-legal-counsel-manifest.json";
 
-export const KNOWN_AGENT_TARGETS = Object.freeze({
-  codex: (home) => path.join(home, ".codex", "skills"),
-  claude: (home) => path.join(home, ".claude", "skills"),
-  cursor: (home) => path.join(home, ".cursor", "skills"),
-  antigravity: (home) => path.join(home, ".gemini", "config", "skills"),
-});
+export const AGENT_TARGET_REGISTRY = Object.freeze([
+  {
+    id: "antigravity",
+    label: "Antigravity",
+    aliases: ["agy"],
+    skillsRelPath: [".gemini", "config", "skills"],
+    detectRelPaths: [[".gemini", "config"]],
+    ruleStrategy: "antigravity_plugin",
+  },
+  {
+    id: "codex",
+    label: "OpenAI Codex CLI",
+    aliases: ["openai-codex"],
+    skillsRelPath: [".codex", "skills"],
+    detectRelPaths: [[".codex"]],
+    ruleStrategy: "codex_inline_line",
+  },
+  {
+    id: "claude",
+    label: "Claude Code",
+    aliases: ["claude-code"],
+    skillsRelPath: [".claude", "skills"],
+    detectRelPaths: [[".claude"]],
+    ruleStrategy: "claude_rules_md",
+    ruleRelPath: [".claude", "rules", "alice-lex.md"],
+  },
+  {
+    id: "cursor",
+    label: "Cursor",
+    aliases: [],
+    skillsRelPath: [".cursor", "skills"],
+    detectRelPaths: [[".cursor"]],
+    ruleStrategy: "cursor_mdc",
+    ruleRelPath: [".cursor", "rules", "alice-lex.mdc"],
+  },
+  {
+    id: "openclaw",
+    label: "OpenClaw",
+    aliases: [],
+    skillsRelPath: [".openclaw", "skills"],
+    detectRelPaths: [[".openclaw"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "hermes",
+    label: "Hermes Agent",
+    aliases: ["hermes-agent"],
+    skillsRelPath: [".hermes", "skills"],
+    detectRelPaths: [[".hermes"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "opencode",
+    label: "OpenCode",
+    aliases: [],
+    skillsRelPath: [".config", "opencode", "skills"],
+    detectRelPaths: [[".config", "opencode"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "windsurf",
+    label: "Windsurf",
+    aliases: ["codeium-windsurf"],
+    skillsRelPath: [".codeium", "windsurf", "skills"],
+    detectRelPaths: [[".codeium", "windsurf"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "gemini",
+    label: "Gemini CLI",
+    aliases: ["gemini-cli"],
+    skillsRelPath: [".gemini", "skills"],
+    // Avoid matching Antigravity's ~/.gemini/config alone: require Gemini CLI markers.
+    detectRelPaths: [
+      [".gemini", "settings.json"],
+      [".gemini", "skills"],
+      [".gemini", "GEMINI.md"],
+    ],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "copilot",
+    label: "GitHub Copilot",
+    aliases: ["github-copilot"],
+    skillsRelPath: [".copilot", "skills"],
+    detectRelPaths: [[".copilot"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "roo",
+    label: "Roo Code",
+    aliases: ["roo-code"],
+    skillsRelPath: [".roo", "skills"],
+    detectRelPaths: [[".roo"]],
+    ruleStrategy: "isolated_rules_md",
+    ruleRelPath: [".roo", "rules", "alice-lex.md"],
+  },
+  {
+    id: "cline",
+    label: "Cline",
+    aliases: [],
+    skillsRelPath: [".cline", "skills"],
+    detectRelPaths: [[".cline"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "kilo",
+    label: "Kilo Code",
+    aliases: ["kilocode"],
+    skillsRelPath: [".kilocode", "skills"],
+    detectRelPaths: [[".kilocode"]],
+    ruleStrategy: "isolated_rules_md",
+    ruleRelPath: [".kilocode", "rules", "alice-lex.md"],
+  },
+  {
+    id: "kiro",
+    label: "Kiro CLI",
+    aliases: ["kiro-cli"],
+    skillsRelPath: [".kiro", "skills"],
+    detectRelPaths: [[".kiro"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "trae",
+    label: "Trae",
+    aliases: [],
+    skillsRelPath: [".trae", "skills"],
+    detectRelPaths: [[".trae"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "goose",
+    label: "Goose",
+    aliases: [],
+    skillsRelPath: [".config", "goose", "skills"],
+    detectRelPaths: [[".config", "goose"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "amp",
+    label: "Amp",
+    aliases: [],
+    skillsRelPath: [".config", "agents", "skills"],
+    detectRelPaths: [[".config", "amp"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "continue",
+    label: "Continue",
+    aliases: [],
+    skillsRelPath: [".continue", "skills"],
+    detectRelPaths: [[".continue"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "droid",
+    label: "Factory Droid",
+    aliases: ["factory", "factory-droid"],
+    skillsRelPath: [".factory", "skills"],
+    detectRelPaths: [[".factory"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "qwen",
+    label: "Qwen Code",
+    aliases: ["qwen-code"],
+    skillsRelPath: [".qwen", "skills"],
+    detectRelPaths: [[".qwen"]],
+    ruleStrategy: "skills_local",
+  },
+  {
+    id: "agents",
+    label: "Universal Agent Skills (~/.agents/skills)",
+    aliases: ["universal", "shared"],
+    skillsRelPath: [".agents", "skills"],
+    detectRelPaths: [[".agents", "skills"]],
+    ruleStrategy: "skills_local",
+  },
+]);
+
+const TARGET_BY_ID = new Map(AGENT_TARGET_REGISTRY.map((spec) => [spec.id, spec]));
+const ALIAS_TO_ID = new Map();
+for (const spec of AGENT_TARGET_REGISTRY) {
+  ALIAS_TO_ID.set(spec.id, spec.id);
+  for (const alias of spec.aliases) {
+    ALIAS_TO_ID.set(alias, spec.id);
+  }
+}
+
+export const AGENT_TARGET_ALIASES = Object.freeze(Object.fromEntries(ALIAS_TO_ID));
+
+export const KNOWN_AGENT_TARGETS = Object.freeze(
+  Object.fromEntries(
+    AGENT_TARGET_REGISTRY.map((spec) => [
+      spec.id,
+      (home) => path.join(home, ...spec.skillsRelPath),
+    ]),
+  ),
+);
 
 /**
- * Resolve a named agent target (`codex`, `claude`, `cursor`, `antigravity`) or custom directory path.
+ * List all supported named agent targets along with their resolved paths and detection status on this machine.
+ */
+export function listSupportedTargets(options = {}) {
+  const home = options.homeDir ?? os.homedir();
+  return AGENT_TARGET_REGISTRY.map((spec) => {
+    const destinationRoot = path.join(home, ...spec.skillsRelPath);
+    const detected = spec.detectRelPaths.some((rel) =>
+      fs.existsSync(path.join(home, ...rel)),
+    );
+    const installed = fs.existsSync(path.join(destinationRoot, MANIFEST_FILENAME));
+    return {
+      id: spec.id,
+      label: spec.label,
+      aliases: spec.aliases,
+      destination_root: destinationRoot,
+      rule_strategy: spec.ruleStrategy,
+      detected,
+      installed,
+    };
+  });
+}
+
+/**
+ * Detect locally installed agents for `--target auto` / `all-detected`.
+ * Falls back to the universal `~/.agents/skills` standard when no specific agent directory exists.
+ */
+export function detectInstalledTargets(options = {}) {
+  const listed = listSupportedTargets(options);
+  const specific = listed.filter((item) => item.id !== "agents" && item.detected);
+  if (specific.length > 0) {
+    return specific.map((item) => item.id);
+  }
+  const universal = listed.find((item) => item.id === "agents" && item.detected);
+  return [universal ? "agents" : "agents"];
+}
+
+/**
+ * Resolve a named agent target (21 supported agents + aliases) or custom directory path.
  */
 export function resolveTargetDir(target, options = {}) {
   if (typeof target !== "string" || target.trim().length === 0) {
     throw new Error(
-      "Missing required --target <codex|claude|cursor|antigravity|dir> argument.",
+      "Missing required --target <agent|auto|csv|dir> argument (run with --list-targets to see all 21 supported agents).",
     );
   }
   const trimmed = target.trim();
   const home = options.homeDir ?? os.homedir();
   const lower = trimmed.toLowerCase();
-  if (Object.prototype.hasOwnProperty.call(KNOWN_AGENT_TARGETS, lower)) {
+  const canonicalId = ALIAS_TO_ID.get(lower);
+  if (canonicalId) {
     return {
-      target_kind: lower,
-      destination_root: KNOWN_AGENT_TARGETS[lower](home),
+      target_kind: canonicalId,
+      destination_root: KNOWN_AGENT_TARGETS[canonicalId](home),
     };
   }
   const expanded = trimmed.startsWith("~/")
@@ -273,6 +504,18 @@ function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPa
       action: existed ? "updated" : "installed",
     };
   }
+  const targetSpec = TARGET_BY_ID.get(targetKind);
+  if (targetSpec?.ruleStrategy === "isolated_rules_md" && targetSpec.ruleRelPath) {
+    const rulePath = path.join(resolvedHome, ...targetSpec.ruleRelPath);
+    const existed = fs.existsSync(rulePath);
+    fs.mkdirSync(path.dirname(rulePath), { recursive: true });
+    fs.writeFileSync(rulePath, `${body}\n`, "utf8");
+    return {
+      target_kind: targetKind,
+      path: rulePath,
+      action: existed ? "updated" : "installed",
+    };
+  }
   const fallbackRulePath = path.join(destinationRoot, ".alice-lex", "AGENTS.md");
   const existed = fs.existsSync(fallbackRulePath);
   fs.mkdirSync(path.dirname(fallbackRulePath), { recursive: true });
@@ -281,6 +524,46 @@ function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPa
     target_kind: targetKind,
     path: fallbackRulePath,
     action: existed ? "updated" : "installed",
+  };
+}
+
+export function expandTargetSelection(target, options = {}) {
+  if (typeof target !== "string" || target.trim().length === 0) {
+    throw new Error(
+      "Missing required --target <agent|auto|csv|dir> argument (run with --list-targets to see all 21 supported agents).",
+    );
+  }
+  const trimmed = target.trim();
+  const lower = trimmed.toLowerCase();
+  if (lower === "auto" || lower === "all-detected") {
+    return {
+      multi: true,
+      auto_detected: true,
+      targets: detectInstalledTargets(options),
+    };
+  }
+  if (trimmed.includes(",")) {
+    const parts = Array.from(
+      new Set(
+        trimmed
+          .split(",")
+          .map((part) => part.trim())
+          .filter(Boolean),
+      ),
+    );
+    if (parts.length === 0) {
+      throw new Error("Empty comma-separated --target list.");
+    }
+    return {
+      multi: parts.length > 1,
+      auto_detected: false,
+      targets: parts,
+    };
+  }
+  return {
+    multi: false,
+    auto_detected: false,
+    targets: [trimmed],
   };
 }
 
@@ -296,13 +579,37 @@ export function installSkills(options) {
     installPersonaRule = true,
   } = options;
 
+  const selection = expandTargetSelection(target, { homeDir });
+  if (selection.multi) {
+    const results = selection.targets.map((singleTarget) =>
+      installSkills({
+        target: singleTarget,
+        sourceDir,
+        prefix,
+        dryRun,
+        force,
+        resetPersona,
+        homeDir,
+        installPersonaRule,
+      }),
+    );
+    return {
+      mode: dryRun ? "dry_run" : "applied",
+      multi_target: true,
+      auto_detected: selection.auto_detected,
+      target_count: results.length,
+      targets: results,
+    };
+  }
+  const effectiveTarget = selection.targets[0];
+
   if (prefix && !/^[a-z0-9-]+$/.test(prefix)) {
     throw new Error(
       `Invalid --prefix "${prefix}": only lowercase letters, digits, and hyphens are allowed.`,
     );
   }
 
-  const resolvedTarget = resolveTargetDir(target, { homeDir });
+  const resolvedTarget = resolveTargetDir(effectiveTarget, { homeDir });
   const destinationRoot = resolvedTarget.destination_root;
   const discovered = discoverSkills(sourceDir);
 
@@ -455,6 +762,7 @@ export function parseCliArgs(argv) {
     force: false,
     resetPersona: false,
     installPersonaRule: true,
+    listTargets: false,
     json: false,
     help: false,
   };
@@ -463,6 +771,8 @@ export function parseCliArgs(argv) {
     const arg = argv[i];
     if (arg === "--help" || arg === "-h") {
       opts.help = true;
+    } else if (arg === "--list-targets") {
+      opts.listTargets = true;
     } else if (arg === "--dry-run") {
       opts.dryRun = true;
     } else if (arg === "--force") {
@@ -494,23 +804,56 @@ export function parseCliArgs(argv) {
 }
 
 function printUsage() {
+  const targetNames = AGENT_TARGET_REGISTRY.map((t) => t.id).join(", ");
   console.log(
     [
-      "Global Legal Counsel — Agent Skills Installer (Zero-App CLI)",
+      "Alice Lex — Portable Agent Skills Installer",
       "",
       "Usage:",
-      "  node counsel/scripts/install-skills.mjs --target codex|claude|cursor|antigravity|<dir> [--source <dir>] [--prefix <prefix>] [--dry-run] [--force] [--reset-persona] [--json]",
+      "  node counsel/scripts/install-skills.mjs --target <agent|auto|csv|dir> [--source <dir>] [--prefix <prefix>] [--dry-run] [--force] [--reset-persona] [--no-persona-rule] [--json]",
+      "  node counsel/scripts/install-skills.mjs --list-targets [--json]",
+      "",
+      `Supported targets (${AGENT_TARGET_REGISTRY.length}):`,
+      `  ${targetNames}`,
+      "  Plus `auto` (detect locally installed agents), comma-separated targets (e.g. `codex,claude,openclaw`), or any custom directory path.",
       "",
       "Options:",
-      "  --target <name|dir>  Target agent (codex, claude, cursor, antigravity) or custom directory path",
+      "  --target <name|dir>  Target agent, `auto`, comma-separated list, or custom directory path",
+      "  --list-targets       List all supported agents and show which are detected on this machine",
       "  --source <dir>       Skills source root (default: counsel/skills)",
       "  --prefix <str>       Optional lowercase kebab-case folder prefix for installed skills",
       "  --dry-run            Print installation plan without creating or modifying any files",
       "  --force              Overwrite existing installed skill directories (preserves user soul.md & memory.md)",
       "  --reset-persona      Explicitly reset personal soul.md & memory.md back to repository seed templates",
+      "  --no-persona-rule    Skip installing the compact Alice pointer rule",
       "  --json               Emit machine-readable JSON output",
     ].join("\n"),
   );
+}
+
+function printSingleInstallSummary(result) {
+  const label = result.mode === "dry_run" ? "DRY-RUN" : "INSTALLED";
+  console.log(
+    `[${label}] Alice Lex Agent Skills -> target=${result.target_kind} dest="${result.destination_root}"`,
+  );
+  console.log(
+    `  Source: ${result.source_dir} | Discovered: ${result.discovered_count} | Installed: ${result.installed_count} | Skipped: ${result.skipped_count}`,
+  );
+  if (result.persona_rule) {
+    console.log(
+      `  - [persona-rule] ${result.persona_rule.path} (action=${result.persona_rule.action})`,
+    );
+  }
+  for (const s of result.skills) {
+    console.log(
+      `  - [${s.tier}] ${s.slug} -> ${s.destination_path} (${s.file_count} files, action=${s.action})`,
+    );
+  }
+  if (result.discovered_count === 0) {
+    console.log(
+      "  Note: No skills found in source directory yet (populate counsel/skills/L1..L5/ or pass --source <dir>).",
+    );
+  }
 }
 
 function isExecutedDirectly(metaUrl) {
@@ -532,27 +875,35 @@ if (isExecutedDirectly(import.meta.url)) {
       printUsage();
       process.exit(0);
     }
+    if (opts.listTargets) {
+      const targets = listSupportedTargets();
+      if (opts.json) {
+        console.log(JSON.stringify({ total: targets.length, targets }, null, 2));
+      } else {
+        console.log(`Supported Alice Lex agent targets (${targets.length}):`);
+        for (const t of targets) {
+          const flags = [
+            t.detected ? "detected" : null,
+            t.installed ? "installed" : null,
+          ]
+            .filter(Boolean)
+            .join(", ");
+          console.log(
+            `  - ${t.id.padEnd(13)} ${t.destination_root}${flags ? `  [${flags}]` : ""}`,
+          );
+        }
+      }
+      process.exit(0);
+    }
     const result = installSkills(opts);
     if (opts.json) {
       console.log(JSON.stringify(result, null, 2));
+    } else if (result.multi_target) {
+      for (const item of result.targets) {
+        printSingleInstallSummary(item);
+      }
     } else {
-      const label = result.mode === "dry_run" ? "DRY-RUN" : "INSTALLED";
-      console.log(
-        `[${label}] Global Legal Counsel Agent Skills -> target=${result.target_kind} dest="${result.destination_root}"`,
-      );
-      console.log(
-        `  Source: ${result.source_dir} | Discovered: ${result.discovered_count} | Installed: ${result.installed_count} | Skipped: ${result.skipped_count}`,
-      );
-      for (const s of result.skills) {
-        console.log(
-          `  - [${s.tier}] ${s.slug} -> ${s.destination_path} (${s.file_count} files, action=${s.action})`,
-        );
-      }
-      if (result.discovered_count === 0) {
-        console.log(
-          "  Note: No skills found in source directory yet (populate counsel/skills/L1..L5/ or pass --source <dir>).",
-        );
-      }
+      printSingleInstallSummary(result);
     }
     process.exit(0);
   } catch (err) {
