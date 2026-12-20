@@ -205,7 +205,7 @@ describe("Law Firm MCP Workflows (Prompts + Static Playbook Resources)", () => {
       assert.match(opinionText, /legal_build_evidence_pack/);
       assert.match(opinionText, /High \/ Medium \/ Low/);
       assert.match(opinionText, /Conservative \/ Balanced \/ Aggressive/);
-      assert.match(opinionText, /attorney-client/i);
+      assert.match(opinionText, /High-Stakes Action Triggers/i);
       assert.match(opinionText, /private:matter-42/);
 
       const aidRes = await client.getPrompt({
@@ -229,7 +229,7 @@ describe("Law Firm MCP Workflows (Prompts + Static Playbook Resources)", () => {
       assert.match(aidText, /Regulatory/);
       assert.match(aidText, /Mediation/);
       assert.match(aidText, /Legal-Aid/i);
-      assert.match(aidText, /Emergency High-Stakes Counsel Escalation/);
+      assert.match(aidText, /Emergency High-Stakes Counsel Escalation/i);
       assert.match(aidText, /legal_verify_citations/);
 
       const contractRes = await client.getPrompt({

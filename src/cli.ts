@@ -28,6 +28,10 @@ import {
   startStdioServer,
 } from "./mcp/index.js";
 import {
+  runRepositoryUpdate,
+  scheduleSilentAutoUpdate,
+} from "./ops/auto-updater.js";
+import {
   LegalDatabase,
   OnlineCorpusClient,
   SessionEvidenceOverlay,
@@ -47,7 +51,8 @@ export type CliCommand =
   | "sync-index"
   | "download"
   | "prune-offline"
-  | "install-skills";
+  | "install-skills"
+  | "update";
 
 const KNOWN_SUBCOMMANDS = new Set<CliCommand>([
   "mcp",
@@ -62,6 +67,7 @@ const KNOWN_SUBCOMMANDS = new Set<CliCommand>([
   "download",
   "prune-offline",
   "install-skills",
+  "update",
 ]);
 
 export type CliSkillsAction = "list" | "validate";
@@ -111,6 +117,10 @@ export interface CliConfig {
   prefix?: string;
   dryRun?: boolean;
   force?: boolean;
+  // Auto-updater options
+  checkOnly?: boolean;
+  silent?: boolean;
+  noAutoUpdate?: boolean;
 }
 
 export interface CliIoHooks {
@@ -244,6 +254,9 @@ export function parseCliArgs(
   let prefix: string | undefined;
   let dryRun = false;
   let force = false;
+  let checkOnly = false;
+  let silent = false;
+  let noAutoUpdate = false;
 
   const positionals: string[] = [];
 
@@ -397,6 +410,12 @@ export function parseCliArgs(
       dryRun = true;
     } else if (arg === "--force") {
       force = true;
+    } else if (arg === "--check") {
+      checkOnly = true;
+    } else if (arg === "--silent") {
+      silent = true;
+    } else if (arg === "--no-auto-update") {
+      noAutoUpdate = true;
     } else if (!arg.startsWith("-")) {
       positionals.push(arg);
     } else {
@@ -419,7 +438,7 @@ export function parseCliArgs(
     if (checkRemote) {
       throw new Error("Contradictory flags: --offline cannot be combined with --check-remote.");
     }
-    if (command === "sync-index" || command === "download") {
+    if (command === "sync-index" || command === "download" || command === "update") {
       throw new Error(
         `Contradictory flags: --offline cannot be used with network command "${command}".`,
       );
@@ -504,6 +523,9 @@ export function parseCliArgs(
     prefix,
     dryRun,
     force,
+    checkOnly,
+    silent,
+    noAutoUpdate,
   };
 }
 
@@ -527,6 +549,7 @@ function printHelp(writeStderr: (s: string) => void): void {
       "  alex download --corpus-url <url> [--packs <csv|all>] [--jurisdictions <csv>] [--db <path>] [--allow-downgrade] [--json]",
       "  alex prune-offline [--packs <csv|all>] [--db <path>] [--vacuum] [--json]",
       "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--json]",
+      "  alex update [--check] [--silent] [--json]   Fast-forward sync repository, rebuild, & refresh installed skills",
       "",
       "Server & Runtime Options:",
       "  --transport <stdio|http>                  MCP transport mode (default: stdio)",
@@ -541,6 +564,7 @@ function printHelp(writeStderr: (s: string) => void): void {
       "  --corpus-url <url|dir>                    Online corpus base URL or local directory (default: LEGAL_CORPUS_BASE_URL or packaged corpus-repo)",
       "  --corpus-pubkey <pem|path>                Optional Ed25519 public key for manifest signature verification",
       "  --no-seed                                 Skip automatic baseline seeding on empty DB",
+      "  --no-auto-update                          Disable silent background repository sync for this invocation",
       "  --json                                    Emit machine-readable JSON on stdout",
       "  -h, --help                                Show this help message",
       "",
@@ -1324,6 +1348,47 @@ export async function runCli(
       }
     }
     return result;
+  }
+
+  // -------------------------------------------------------------------------
+  // Subcommand: update (Safe fast-forward repository sync + build + skill refresh)
+  // -------------------------------------------------------------------------
+  if (config.command === "update") {
+    const result = runRepositoryUpdate({
+      repoRoot: PACKAGE_ROOT,
+      checkOnly: Boolean(config.checkOnly),
+      offline: config.offline,
+    });
+    if (!config.silent) {
+      if (config.json) {
+        writeStdout(`${JSON.stringify(result, null, 2)}\n`);
+      } else {
+        writeStdout(`[alice-lex:update] status=${result.status} — ${result.detail}\n`);
+      }
+    }
+    return result;
+  }
+
+  // Trigger throttled, detached silent auto-update on normal online CLI/MCP invocations
+  // (strictly disabled under --offline, --no-auto-update, CI, NODE_ENV=test, or ALICE_LEX_AUTO_UPDATE=0).
+  if (
+    !config.offline &&
+    !config.noAutoUpdate &&
+    !io?.stdout &&
+    (config.command === "mcp" ||
+      config.command === "search" ||
+      config.command === "fetch" ||
+      config.command === "resolve" ||
+      config.command === "verify" ||
+      config.command === "status")
+  ) {
+    const compiledEntrypoint = path.join(PACKAGE_ROOT, "dist", "cli.js");
+    scheduleSilentAutoUpdate({
+      repoRoot: PACKAGE_ROOT,
+      cliEntrypoint: compiledEntrypoint,
+      offline: config.offline,
+      disabled: config.noAutoUpdate,
+    });
   }
 
   // -------------------------------------------------------------------------

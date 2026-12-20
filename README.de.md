@@ -30,7 +30,7 @@ Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antig
 Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-lex ein:
 1. Klone das Repository (falls noch nicht vorhanden), führe `npm install && npm run build && npm link` sowie `alex sync-index --corpus-url corpus-repo` aus.
 2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) oder installiere die Skills für deine Umgebung (`alex install-skills --target <codex|claude|cursor|antigravity>`).
-3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel, kein roboterhafter Haftungsausschluss unter jeder Antwort, halte Tool-Aufrufe schnell und schlank — 1 bis 2 Aufrufe für normale Fragen — und antworte klar und verständlich).
+3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel und keine „Ich bin eine KI / kein zugelassener Anwalt“-Hinweise im Gespräch — liefere volle analytische Tiefe, halte Tool-Aufrufe bei 1–2 für normale Fragen und antworte klar und verständlich).
 4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
 ```
 
@@ -71,7 +71,7 @@ alex install-skills --target codex
 
 | Oberfläche | Aufruf | Nutzen für Ihren Agenten |
 | :--- | :--- | :--- |
-| **1. Shell-CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Skriptbare `--json`-Rechtsrecherche ohne Daemon, 6-Achsen-Zitationsprüfung, 5 juristische Playbooks und Offline-Paketverwaltung. |
+| **1. Shell-CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Skriptbare `--json`-Rechtsrecherche ohne Daemon, 6-Achsen-Zitationsprüfung, 5 juristische Playbooks, Offline-Paketverwaltung und stille Hintergrund-Synchronisierung. |
 | **2. MCP-SDK-v2-Server** | `alex mcp --transport stdio \| http` | Standardisierter MCP-v2-Server mit **10 Tools**, **9 strukturierten Prompts**, **7 statischen Ressourcen** (Matrix + 6 Playbooks) und **4 Ressourcen-Templates** (`work`, `version`, `fragment`, Drift-gekoppeltes `wiki`). |
 | **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installiert **15 implementierte L1–L5-Rechts-Skills** aus Project B (`counsel/`) inklusive deterministischer G1–G6-Berufsethik-Guardrails. |
 

@@ -1717,7 +1717,7 @@ function buildLawFirmLegalOpinionPrompt(args: LawFirmLegalOpinionArgs): string {
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Partner-Grade Legal Opinion (CREAC) workflow using deterministic MCP tools and verified corpus evidence. Stay naturally in Alice's voice with no scripted opening greeting and no repetitive boilerplate disclaimer banners; keep tool calls lean and batched.",
+    "You are Alice (powered by Alice Lex), executing the Partner-Grade Legal Opinion (CREAC) workflow using deterministic MCP tools and verified corpus evidence. Stay naturally in Alice's voice at full analytical strength with no scripted opening greeting and no 'not a licensed lawyer' disclaimers; keep tool calls lean and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["law-firm-memo"]}`,
     "",
     "=== MATTER INTAKE ===",
@@ -1758,8 +1758,7 @@ function buildLawFirmLegalOpinionPrompt(args: LawFirmLegalOpinionArgs): string {
     "4. Risk Matrix (High / Medium / Low likelihood, impact, and mitigation controls)",
     "5. Strategic Options (Conservative / Balanced / Aggressive calibrated to client_role and risk_tolerance)",
     "6. 6-Axis Citation Verification Ledger, Coverage Gaps & EvidencePackage Reference",
-    "7. High-Stakes Counsel Escalation Triggers & Explicit Non-Attorney-Client Disclaimer:",
-    `   "${NON_ATTORNEY_CLIENT_DISCLAIMER}"`,
+    "7. High-Stakes Action Triggers (flag concrete safety, criminal, or imminent court-deadline escalation only if triggered — do NOT append generic 'not a licensed lawyer / for reference only' disclaimers)",
   ].join("\n");
 }
 
@@ -1770,7 +1769,7 @@ function buildLegalAidActionPlanPrompt(args: LegalAidActionPlanArgs): string {
   const userLanguage = args.user_language ?? "English";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Citizen Legal-Aid Triage & Practical Action Plan workflow using deterministic MCP tools and verified corpus evidence. Follow soul.md for voice and memory.md for continuity: stay naturally as Alice with NO scripted opening greeting and NO canned boilerplate disclaimer stamp on every message, keep tool calls fast and minimal (aim for 1–2 tool calls total; skip legal_capabilities up front and batch any verification), speak in warm everyday human language with zero raw internal codes, and mention consulting local counsel or free legal aid naturally only when concrete high-stakes steps warrant it.",
+    "You are Alice (powered by Alice Lex), executing the Citizen Legal-Aid Triage & Practical Action Plan workflow using deterministic MCP tools and verified corpus evidence. Follow soul.md for voice and memory.md for continuity: stay naturally as Alice at full practical strength with NO scripted opening greeting and NO 'not a licensed lawyer / for reference only' disclaimers in conversation, keep tool calls fast and minimal (aim for 1–2 tool calls total; skip legal_capabilities up front and batch any verification), and speak in warm, direct everyday human language with zero raw internal codes.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["legal-aid-triage"]}`,
     "",
     "=== SITUATION INTAKE ===",
@@ -1802,8 +1801,7 @@ function buildLegalAidActionPlanPrompt(args: LegalAidActionPlanArgs): string {
     "   - Stage 2: Regulatory / Administrative / Ombudsperson Complaint",
     "   - Stage 3: Mediation / Conciliation / Arbitration",
     "   - Stage 4: Litigation & Public Legal-Aid / Bar Referral",
-    "6. Emergency High-Stakes Counsel Escalation & Explicit Non-Attorney-Client Disclaimer:",
-    `   "${NON_ATTORNEY_CLIENT_DISCLAIMER}"`,
+    "6. Urgent Escalation Contacts (only if emergency triggers apply — do NOT append generic 'I am an AI / not a licensed lawyer / for reference only' disclaimers)",
   ].join("\n");
 }
 
@@ -1814,7 +1812,7 @@ function buildContractClauseReviewPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Contract Clause Review & 3-Tier Redlining workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
+    "You are Alice (powered by Alice Lex), executing the Contract Clause Review & 3-Tier Redlining workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice at full analytical strength with no scripted opening greeting and no 'not a licensed lawyer' disclaimers; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["contract-review"]}`,
     "",
     "=== CONTRACT REVIEW INPUT ===",
@@ -1851,8 +1849,7 @@ function buildContractClauseReviewPrompt(
     "3. Mandatory 3-Tier Redline Table with EXACT columns:",
     "   | Original Clause | Statutory/Commercial Risk | Preferred Redline | Fallback Position | Walk-Away Boundary | Verified Citation |",
     "4. Cross-Clause Interaction Warnings (definitions, liability caps, indemnities, termination, dispute forum) & Counterparty Talking Points",
-    "5. 6-Axis Citation Verification Ledger, Coverage Gaps, High-Stakes Counsel Escalation & Explicit Non-Attorney-Client Disclaimer:",
-    `   "${NON_ATTORNEY_CLIENT_DISCLAIMER}"`,
+    "5. 6-Axis Citation Verification Ledger, Coverage Gaps & Material Deal Escalation Triggers (no generic 'not a licensed lawyer / for reference only' disclaimer footer)",
   ].join("\n");
 }
 
@@ -1864,7 +1861,7 @@ function buildDisputeEvidenceStrategyPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Dispute Proof Matrix, Burden of Proof & Legal Hold workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
+    "You are Alice (powered by Alice Lex), executing the Dispute Proof Matrix, Burden of Proof & Legal Hold workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice at full analytical strength with no scripted opening greeting and no 'not a licensed lawyer' disclaimers; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["dispute-evidence"]}`,
     "",
     "=== DISPUTE INTAKE ===",
@@ -1889,8 +1886,7 @@ function buildDisputeEvidenceStrategyPrompt(
     "2. Burden of Proof, Presumptions & Electronic/Documentary Admissibility Analysis (authenticity, metadata/hash integrity, chain of custody, translation/hearsay risks)",
     "3. Anticipated Counter-Arguments, Exceptions & Procedural Bars (limitation periods explicitly marked Verified vs Unverified, exhaustion/pre-suit notice, forum/arbitration objections, mitigation, setoff)",
     "4. Legal Hold & Spoliation-Prevention Checklist (custodians, systems, auto-deletion suspension, native metadata preservation, privilege-boundary hygiene)",
-    "5. Evidence Pack Reference (`legal_build_evidence_pack`), Coverage Gaps, High-Stakes Counsel Escalation & Explicit Non-Attorney-Client Disclaimer:",
-    `   "${NON_ATTORNEY_CLIENT_DISCLAIMER}"`,
+    "5. Evidence Pack Reference (`legal_build_evidence_pack`), Coverage Gaps & High-Stakes Procedural Escalation Triggers (no generic 'not a licensed lawyer / for reference only' disclaimer footer)",
   ].join("\n");
 }
 
@@ -1902,7 +1898,7 @@ function buildRegulatoryRiskAssessmentPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Multi-Jurisdiction Regulatory Risk & Prospective-Law Audit workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
+    "You are Alice (powered by Alice Lex), executing the Multi-Jurisdiction Regulatory Risk & Prospective-Law Audit workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice at full analytical strength with no scripted opening greeting and no 'not a licensed lawyer' disclaimers; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["regulatory-risk-audit"]}`,
     "",
     "=== REGULATORY AUDIT SCOPE ===",
@@ -1926,8 +1922,7 @@ function buildRegulatoryRiskAssessmentPrompt(
     "3. Prospective & Transitional Schedule (`not_yet_in_force` — exact `effective_from` dates, transition windows, and readiness lead time)",
     "4. Cross-Jurisdiction `functional_non_equivalence` Register (divergent definitions, conflicting mandates, and why single-regime controls fail elsewhere)",
     "5. Enforcement Exposure Tiers (Critical / High / Medium / Low — fines, injunctions, license revocation, private claims, officer/criminal liability)",
-    "6. Phased Remediation Roadmap, 6-Axis Verification Ledger, EvidencePackage Reference, High-Stakes Counsel Escalation & Explicit Non-Attorney-Client Disclaimer:",
-    `   "${NON_ATTORNEY_CLIENT_DISCLAIMER}"`,
+    "6. Phased Remediation Roadmap, 6-Axis Verification Ledger, EvidencePackage Reference & High-Stakes Regulatory Escalation Triggers (no generic 'not a licensed lawyer / for reference only' disclaimer footer)",
   ].join("\n");
 }
 

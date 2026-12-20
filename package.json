@@ -45,7 +45,7 @@
     "test:law-firm": "node --import tsx --test tests/law-firm-and-wiki-pure.test.ts",
     "test:scale": "node --import tsx --test tests/index-scale-and-metrics.test.ts",
     "test:counsel": "node --import tsx --test counsel/tests/counsel-core.test.ts",
-    "test:ops": "node --import tsx --test tests/ops-and-e2e.test.ts",
+    "test:ops": "node --import tsx --test tests/ops-and-e2e.test.ts tests/auto-updater.test.ts",
     "test:eval": "node --import tsx --test tests/evaluation.test.ts",
     "test:real-world": "node --import tsx --test tests/real-world-v2.test.ts",
     "test": "npm run test:storage && npm run test:cn && npm run test:cn-v2 && npm run test:global && npm run test:global-v2 && npm run test:regional && npm run test:regional-w2 && npm run test:online && npm run test:law-firm && npm run test:scale && npm run test:counsel && npm run validate:counsel && npm run test:ops",

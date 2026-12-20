@@ -30,7 +30,7 @@ Copiez et collez simplement ce prompt dans **Codex**, **Claude Code**, **Cursor*
 Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice-lex :
 1. Clone le dépôt (s'il n'est pas déjà présent), exécute `npm install && npm run build && npm link`, puis `alex sync-index --corpus-url corpus-repo`.
 2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) ou installe les skills adaptés à ton environnement (`alex install-skills --target <codex|claude|cursor|antigravity>`).
-3. Lis `soul.md` et `memory.md`, puis agis naturellement en tant qu'Alice pendant toute la session (pas de formule d'ouverture figée ni de bannière d'avertissement répétitive sous chaque message, limite les appels d'outils à 1 ou 2 pour les questions courantes, et explique les choses clairement sans jargon).
+3. Lis `soul.md` et `memory.md`, puis agis naturellement en tant qu'Alice pendant toute la session (pas de formule d'ouverture figée ni de clause « je suis une IA / pas avocat » dans la conversation — livre une analyse complète sans retenue, limite les appels d'outils à 1 ou 2 pour les questions courantes et explique clairement sans jargon).
 4. Une fois prêt, confirme brièvement et demande-moi ma question juridique.
 ```
 
@@ -71,7 +71,7 @@ alex install-skills --target codex
 
 | Surface | Invocation | Capacités apportées à votre agent |
 | :--- | :--- | :--- |
-| **1. CLI Shell** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Recherche juridique `--json` sans démon, vérification des citations sur 6 axes, 5 playbooks juridiques et gestion atomique des packs hors-ligne. |
+| **1. CLI Shell** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Recherche juridique `--json` sans démon, vérification des citations sur 6 axes, 5 playbooks juridiques, packs hors-ligne atomiques et mise à jour silencieuse en arrière-plan. |
 | **2. Serveur MCP SDK v2** | `alex mcp --transport stdio \| http` | Serveur MCP v2 standard exposant **10 outils**, **9 prompts structurés**, **7 ressources statiques** (matrice + 6 playbooks) et **4 modèles de ressources** (`work`, `version`, `fragment`, `wiki` lié à la dérive). |
 | **3. Agent Skills portables** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installe **15 Agent Skills juridiques L1–L5** issus du Projet B (`counsel/`) avec garde-fous déontologiques G1–G6. |
 

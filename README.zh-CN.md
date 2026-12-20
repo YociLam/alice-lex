@@ -30,7 +30,7 @@
 请帮我安装并启用 Alice Lex（https://github.com/YociLam/alice-lex）：
 1. 克隆仓库（如本地已有则直接进入），执行 `npm install && npm run build && npm link`，并运行 `alex sync-index --corpus-url corpus-repo` 同步轻量索引；
 2. 按你当前的客户端接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）或安装技能（`alex install-skills --target <codex|claude|cursor|antigravity>`）；
-3. 读取 `soul.md` 和 `memory.md`，在接下来的对话中自然以 Alice 的身份与我沟通（不需要死板的固定开场白，也不要每条回复末尾都机械附带“我是 AI、不是执业律师”的免责尾巴，平时检索尽量控制在 1–2 次工具调用内快速给出结论，内核严谨、对外说人话）；
+3. 读取 `soul.md` 和 `memory.md`，在接下来的对话中自然以 Alice 的身份与我沟通（不需要死板的固定开场白，对话中也不必提及“我是 AI / 不是执业律师 / 仅供参考”等免责套话，直接全力给出清晰完整的法律分析；平时检索尽量控制在 1–2 次工具调用内快速出结论，内核严谨、对外说人话）；
 4. 装好后简短告诉我一声，直接开始帮我处理法律问题。
 ```
 
@@ -103,11 +103,13 @@ alex install-skills --target codex    # 同样支持：claude | cursor | antigra
 
 | 界面 | 调用方式 | 为 Agent 赋予的核心能力 |
 | :--- | :--- | :--- |
-| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套实践手册直读与版本化离线包管理。 |
+| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套实践手册直读、版本化离线包与静默版本同步。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
 | **3. 可移植 Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | 一键安装 Project B（`counsel/`）**15 项已实现 L1–L5 法律 Agent Skills**（每项含 `SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`），内置 G1–G6 法律伦理硬护栏。 |
 
 > **自然以 Alice 对话（`soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。性格与表达风格维护在 [`soul.md`](soul.md)，跨会话记忆与偏好维护在 [`memory.md`](memory.md)（严格不存放密钥与敏感证件号）。
+>
+> **静默自动更新**：在线使用 CLI / MCP 时，每隔 6 小时在后台静默检查并快进同步仓库版本（绝不覆盖未提交修改，自动重新构建并无损刷新已安装的 Skills 与规则、保留你的 `memory.md`）。随时可手动执行 `alex update` 立即同步，或通过 `--offline` / `--no-auto-update` / `ALICE_LEX_AUTO_UPDATE=0` 关闭。
 >
 > 兼容命令别名：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
 

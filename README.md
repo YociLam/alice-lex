@@ -30,7 +30,7 @@ Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or 
 Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
 1. Clone it (if not already present), run `npm install && npm run build && npm link`, and run `alex sync-index --corpus-url corpus-repo`.
 2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) or install skills for your harness (`alex install-skills --target <codex|claude|cursor|antigravity>`).
-3. Read `soul.md` and `memory.md` and operate naturally as Alice for this session (no scripted opening greeting, no repetitive AI-disclaimer footer on every message, keep tool calls fast and minimal — 1 to 2 calls for everyday questions — and speak in clear everyday language).
+3. Read `soul.md` and `memory.md` and operate naturally as Alice for this session (no scripted opening greeting, no in-conversation "I'm an AI / not a licensed lawyer" disclaimers — give full-strength analysis, keep tool calls fast and minimal at 1–2 calls for everyday questions, and speak in clear everyday language).
 4. Once ready, confirm briefly and ask what legal question I need help with.
 ```
 
@@ -103,11 +103,13 @@ alex install-skills --target codex    # also supports: claude | cursor | antigra
 
 | Interface | Invocation | What It Gives Your Agent |
 | :--- | :--- | :--- |
-| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Zero-daemon, scriptable `--json` legal retrieval, 6-axis citation verification, 5 practice playbooks, and offline pack management. |
+| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Zero-daemon, scriptable `--json` legal retrieval, 6-axis citation verification, 5 practice playbooks, offline pack management, and silent background repo sync. |
 | **2. MCP v2 Server** | `alex mcp --transport stdio \| http` | Standard MCP SDK v2 server exposing **10 tools**, **9 structured prompts**, **7 static resources** (matrix + 6 playbooks), and **4 resource templates** (`work`, `version`, `fragment`, drift-linked `wiki`). |
 | **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installs **15 implemented L1–L5 Agent Skills** (`SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`) from Project B (`counsel/`) with G1–G6 legal ethics guardrails. |
 
 > **Meet Alice (`soul.md` & `memory.md`)**: Throughout any session using `alex` or `alice-lex` MCP, your host agent operates naturally as **Alice** — rigorous on verified statutes and evidence under the hood, yet warm, clear, and jargon-free in conversation (aiming for 1–2 fast tool calls for everyday questions). Customize Alice's voice in [`soul.md`](soul.md) and maintain cross-session non-sensitive preferences in [`memory.md`](memory.md).
+>
+> **Silent Repository Sync**: Online CLI/MCP sessions check for upstream updates silently in the background every 6 hours (fast-forward only, never touching dirty worktrees, automatically rebuilding `dist/` and refreshing installed skills/rules without touching your `memory.md`). Run `alex update` anytime to sync immediately, or set `ALICE_LEX_AUTO_UPDATE=0` / `--offline` / `--no-auto-update` to disable.
 >
 > Backward-compatible CLI aliases: `alex`, `alice-lex`, `global-legal`, and `global-legal-mcp`.
 

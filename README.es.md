@@ -30,7 +30,7 @@ Solo copia y envía este prompt a **Codex**, **Claude Code**, **Cursor**, **Anti
 Instala y configura Alice Lex (`alex`) desde https://github.com/YociLam/alice-lex:
 1. Clona el repositorio (si aún no existe), ejecuta `npm install && npm run build && npm link`, y corre `alex sync-index --corpus-url corpus-repo`.
 2. Conecta el servidor MCP (`alex mcp --transport stdio --adapter-mode hybrid`) o instala las skills para tu cliente (`alex install-skills --target <codex|claude|cursor|antigravity>`).
-3. Lee `soul.md` y `memory.md`, y actúa de forma natural como Alice durante toda esta sesión (sin saludos rígidos ni avisos repetitivos al final de cada mensaje, mantén las llamadas a herramientas en 1 o 2 para preguntas habituales, y habla en lenguaje claro y cotidiano).
+3. Lee `soul.md` y `memory.md`, y actúa de forma natural como Alice durante toda esta sesión (sin saludos rígidos ni avisos de «soy una IA / no soy abogado» en la conversación — ofrece un análisis completo sin reservas, mantén las llamadas a herramientas en 1 o 2 para preguntas habituales y habla en lenguaje claro y cotidiano).
 4. Cuando esté listo, confírmamelo brevemente y pregúntame en qué tema legal puedo ayudarte.
 ```
 
@@ -71,7 +71,7 @@ alex install-skills --target codex
 
 | Superficie | Invocación | Qué aporta a tu agente |
 | :--- | :--- | :--- |
-| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Búsqueda jurídica `--json` sin demonio, verificación de citas en 6 ejes, 5 playbooks prácticos y gestión atómica de paquetes offline. |
+| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | Búsqueda jurídica `--json` sin demonio, verificación de citas en 6 ejes, 5 playbooks prácticos, paquetes offline atómicos y sincronización silenciosa en segundo plano. |
 | **2. Servidor MCP SDK v2** | `alex mcp --transport stdio \| http` | Servidor MCP v2 estándar con **10 herramientas**, **9 prompts estructurados**, **7 recursos estáticos** (matriz + 6 playbooks) y **4 plantillas de recursos** (`work`, `version`, `fragment`, `wiki` vinculado a deriva). |
 | **3. Agent Skills portables** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Instala **15 Agent Skills jurídicos L1–L5** del Proyecto B (`counsel/`) con controles éticos deterministas G1–G6. |
 

@@ -1,3 +1,4 @@
+export * from "./auto-updater.js";
 export * from "./concurrency.js";
 export * from "./drift-detector.js";
 export * from "./ingestion-runner.js";
