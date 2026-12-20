@@ -20,7 +20,9 @@
 
 ---
 
-## Démarrage instantané — Envoyez un seul prompt à votre agent
+## Démarrage rapide
+
+### Un seul prompt à envoyer à votre agent *(Recommandé)*
 
 Copiez et collez simplement ce prompt dans **Codex**, **Claude Code**, **Cursor**, **Antigravity** ou tout agent IA doté d'un terminal :
 
@@ -32,11 +34,40 @@ Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice
 4. Une fois prêt, confirme brièvement et demande-moi ma question juridique.
 ```
 
+<details>
+<summary><strong>Installation manuelle : CLI, serveur MCP &amp; Agent Skills</strong> (Node.js &gt;= 24.0.0)</summary>
+
+```sh
+# 1. Installation et compilation
+git clone https://github.com/YociLam/alice-lex.git
+cd alice-lex
+npm install && npm run build && npm link
+
+# 2. CLI Shell
+alex sync-index --corpus-url corpus-repo --json
+alex search "RGPD droit à l'effacement article 17" --jurisdictions eu-union --expand-context --json
+alex playbooks --json
+alex skills validate --json
+
+# 3. Serveur MCP SDK v2 (stdio)
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+
+# 4. Installer les 15 Agent Skills L1–L5
+alex install-skills --target codex --dry-run
+alex install-skills --target codex
+```
+
+</details>
+
+> Consultez [docs/installation.md](docs/installation.md) pour les configurations JSON détaillées, l'hébergement statique du corpus (GitHub Pages / Cloudflare R2), le mode `--offline` sans réseau et les identifiants optionnels (dont PISTE OAuth2 pour `FR_LEGIFRANCE`).
+
 ---
 
 ## Un cœur déterministe, trois surfaces
 
-**Alice Lex (`alex`)** réunit un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**) derrière **trois interfaces claires** prêtes pour Codex, Claude Code / Claude Desktop, Cursor, Antigravity ou tout agent en ligne de commande :
+**Alice Lex (`alex`)** réunit un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**) derrière **trois interfaces claires** :
 
 | Surface | Invocation | Capacités apportées à votre agent |
 | :--- | :--- | :--- |
@@ -44,55 +75,7 @@ Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice
 | **2. Serveur MCP SDK v2** | `alex mcp --transport stdio \| http` | Serveur MCP v2 standard exposant **10 outils**, **9 prompts structurés**, **7 ressources statiques** (matrice + 6 playbooks) et **4 modèles de ressources** (`work`, `version`, `fragment`, `wiki` lié à la dérive). |
 | **3. Agent Skills portables** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installe **15 Agent Skills juridiques L1–L5** issus du Projet B (`counsel/`) avec garde-fous déontologiques G1–G6. |
 
-> Alias compatibles : `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
-
----
-
-## Démarrage rapide en 60 secondes
-
-### 0. Installation et compilation (Node.js `>= 24.0.0`)
-
-```sh
-git clone https://github.com/YociLam/alice-lex.git
-cd alice-lex
-npm install
-npm run build
-npm link
-```
-
-### Surface 1 — CLI Shell
-
-```sh
-# 1. Synchroniser l'index léger en ligne (zéro texte intégral stocké localement)
-alex sync-index --corpus-url corpus-repo --json
-
-# 2. Recherche juridique multilingue LNM-R (ex. RGPD Art. 17 sur EUR-Lex CELLAR)
-alex search "RGPD droit à l'effacement article 17" --jurisdictions eu-union --expand-context --json
-
-# 3. Vérification des citations sur 6 axes indépendants
-alex verify --citation "GDPR Article 17" --quote "..." --as-of 2024-06-01 --json
-
-# 4. Consulter les playbooks et valider les 15 Agent Skills
-alex playbooks --json
-alex skills validate --json
-```
-
-### Surface 2 — Serveur MCP SDK v2 (`stdio` & Streamable HTTP)
-
-```sh
-agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-```
-
-### Surface 3 — Installer les 15 Agent Skills L1–L5
-
-```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex
-```
-
-Consultez [docs/installation.md](docs/installation.md) pour les configurations JSON détaillées, l'hébergement statique du corpus (GitHub Pages / Cloudflare R2), le mode `--offline` sans réseau et les identifiants optionnels (dont PISTE OAuth2 pour `FR_LEGIFRANCE`).
+> La personnalité d'Alice est définie dans [`soul.md`](soul.md) et sa mémoire persistante dans [`memory.md`](memory.md). Alias compatibles : `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
 
 ---
 

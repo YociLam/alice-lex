@@ -20,9 +20,11 @@
 
 ---
 
-## Instant Start — Paste One Prompt Into Your Agent
+## Quickstart
 
-Just copy and send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or any terminal-capable AI agent:
+### Paste One Prompt Into Your Agent *(Recommended)*
+
+Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or any terminal-capable AI agent:
 
 ```text
 Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
@@ -32,29 +34,10 @@ Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
 4. Once ready, confirm briefly and ask what legal question I need help with.
 ```
 
----
+<details>
+<summary><strong>Manual Setup: CLI, MCP Server &amp; Agent Skills</strong> (Requires Node.js &gt;= 24.0.0)</summary>
 
-## One Core, Three Surfaces
-
-**Alice Lex (`alex`)** packages a **100% deterministic Node 24 + `node:sqlite` legal engine** (with **zero server-side LLM calls**) behind **three clean interfaces** that plug straight into Codex, Claude Code, Claude Desktop, Cursor, Antigravity, or any terminal-capable AI agent:
-
-| Surface | Invocation | What It Gives Your Agent |
-| :--- | :--- | :--- |
-| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Zero-daemon, scriptable `--json` legal retrieval, 6-axis citation verification, 5 practice playbooks, and offline pack management from any shell tool. |
-| **2. MCP v2 Server** | `alex mcp --transport stdio \| http` | Standard MCP SDK v2 server exposing **10 tools**, **9 structured prompts**, **7 static resources** (matrix + 6 playbooks), and **4 resource templates** (`work`, `version`, `fragment`, drift-linked `wiki`). |
-| **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installs **15 implemented L1–L5 Agent Skills** (`SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`) from Project B (`counsel/`) with G1–G6 legal ethics guardrails. |
-
-> Backward-compatible binary aliases shipped in `package.json`: `alex`, `alice-lex`, `global-legal`, and `global-legal-mcp`.
->
-> **Meet Alice (`soul.md` & `memory.md`)**: Once connected via `alex mcp` or `alex install-skills`, your host agent naturally introduces and refers to itself as **Alice** — rigorous on verified statutes and evidence under the hood, yet warm, clear, and jargon-free in conversation (especially for legal aid). Customize Alice's personality and tone in [`soul.md`](soul.md) and maintain cross-session non-sensitive preferences in [`memory.md`](memory.md).
-
----
-
-## 3-Surface Quickstart (Under 60 Seconds)
-
-### 0. Install, Build & Link `alex`
-
-Requires **Node.js `>= 24.0.0`** (uses built-in `node:sqlite`, `node:test`, `node:crypto`, and native `fetch`).
+#### 1. Install, Build & Link `alex`
 
 ```sh
 git clone https://github.com/YociLam/alice-lex.git
@@ -64,61 +47,69 @@ npm run build
 npm link   # installs `alex`, `alice-lex`, `global-legal`, `global-legal-mcp` on PATH
 ```
 
-### Surface 1 — Any Terminal Agent (Codex / Claude Code / Gemini / Shell)
+#### 2. Shell CLI
 
 ```sh
-# 1. Multilingual LNM-R legal search with structural context expansion
+# Sync the lightweight online index (zero full-text bloat on disk)
+alex sync-index --corpus-url corpus-repo --json
+
+# Multilingual LNM-R legal search with structural context expansion
 alex search "民法典 隐私权" --jurisdictions cn-mainland --expand-context --json
 
-# 2. Fetch verbatim anchored statutory text with SHA-256 snapshot receipt
+# Fetch verbatim anchored statutory text with SHA-256 snapshot receipt
 alex fetch --work-id work_4bdf92373b0a921b69ac --anchor "第一千零三十二条" --json
 
-# 3. 6-axis citation & verbatim quotation verification (never collapses axes)
+# 6-axis citation & verbatim quotation verification (never collapses axes)
 alex verify \
   --citation "《中华人民共和国民法典》第一千零三十二条" \
   --quote "自然人享有隐私权。" \
   --as-of 2024-06-01 \
   --json
 
-# 4. Read partner-grade practice playbooks directly with zero MCP daemon
+# Read practice playbooks or inspect/validate all 15 L1–L5 Agent Skills
 alex playbooks --json
-alex playbooks law-firm-memo --json
-
-# 5. List or validate all 15 L1–L5 Project B Agent Skills
 alex skills list --json
 alex skills validate --json
 ```
 
-### Surface 2 — MCP v2 Server (`stdio` & Streamable HTTP)
+#### 3. MCP v2 Server (`stdio` & Streamable HTTP)
 
 ```sh
-# Antigravity CLI
+# Codex CLI / Claude Code / Antigravity CLI
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 
-# Codex CLI
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-
-# Claude Code
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-
-# Streamable HTTP (localhost or reverse-proxied remote with constant-time Bearer auth)
+# Streamable HTTP (with constant-time Bearer auth)
 LEGAL_MCP_HTTP_TOKEN="$(openssl rand -hex 32)" alex mcp --transport http --host 127.0.0.1 --port 3333
 ```
 
-### Surface 3 — Install L1–L5 Agent Skills into Codex / Claude / Cursor / Antigravity
+#### 4. Portable Agent Skills
 
 ```sh
-# Preview installation without writing any files
 alex install-skills --target codex --dry-run
-
-# Apply installation to your agent harness (codex | claude | cursor | antigravity | <custom-dir>)
-alex install-skills --target codex
-alex install-skills --target claude
-alex install-skills --target cursor
-alex install-skills --target antigravity
+alex install-skills --target codex    # also supports: claude | cursor | antigravity | <custom-dir>
 ```
 
-See [docs/installation.md](docs/installation.md) for full client JSON snippets (Claude Desktop, Cursor, Orca, Antigravity, Codex), static corpus hosting (`GitHub Pages` / `Cloudflare R2`), air-gapped `--offline` workflows, and optional source credentials.
+</details>
+
+> See [docs/installation.md](docs/installation.md) for full client JSON configs (Claude Desktop, Cursor, Codex, Antigravity), static corpus hosting (`GitHub Pages` / `Cloudflare R2`), air-gapped `--offline` workflows, and optional source credentials.
+
+---
+
+## One Core, Three Interfaces
+
+**Alice Lex (`alex`)** packages a **100% deterministic Node 24 + `node:sqlite` legal engine** (with **zero server-side LLM calls**) behind **three clean interfaces**:
+
+| Interface | Invocation | What It Gives Your Agent |
+| :--- | :--- | :--- |
+| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | Zero-daemon, scriptable `--json` legal retrieval, 6-axis citation verification, 5 practice playbooks, and offline pack management. |
+| **2. MCP v2 Server** | `alex mcp --transport stdio \| http` | Standard MCP SDK v2 server exposing **10 tools**, **9 structured prompts**, **7 static resources** (matrix + 6 playbooks), and **4 resource templates** (`work`, `version`, `fragment`, drift-linked `wiki`). |
+| **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installs **15 implemented L1–L5 Agent Skills** (`SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`) from Project B (`counsel/`) with G1–G6 legal ethics guardrails. |
+
+> **Meet Alice (`soul.md` & `memory.md`)**: Throughout any session using `alex` or `alice-lex` MCP, your host agent operates naturally as **Alice** — rigorous on verified statutes and evidence under the hood, yet warm, clear, and jargon-free in conversation (aiming for 1–2 fast tool calls for everyday questions). Customize Alice's voice in [`soul.md`](soul.md) and maintain cross-session non-sensitive preferences in [`memory.md`](memory.md).
+>
+> Backward-compatible CLI aliases: `alex`, `alice-lex`, `global-legal`, and `global-legal-mcp`.
 
 ---
 

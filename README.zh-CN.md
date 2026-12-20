@@ -20,9 +20,11 @@
 
 ---
 
-## 一句话启动 —— 直接把下面这段 Prompt 发给你的 Agent
+## 快速开始
 
-把这段提示词直接发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
+### 一句话启动：把下面这段 Prompt 直接发给你的 Agent *(推荐)*
+
+发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
 
 ```text
 请帮我安装并启用 Alice Lex（https://github.com/YociLam/alice-lex）：
@@ -32,29 +34,10 @@
 4. 装好后简短告诉我一声，直接开始帮我处理法律问题。
 ```
 
----
+<details>
+<summary><strong>手动安装与命令参考：CLI / MCP 服务端 / Agent Skills</strong>（需要 Node.js &gt;= 24.0.0）</summary>
 
-## 一核心、三界面
-
-**Alice Lex (`alex`)** 将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律检索引擎**（**零服务端 LLM 调用**）封装为三个开箱即用的接入面，无缝融入 Codex、Claude Code / Claude Desktop、Cursor、Antigravity 或任意支持命令行的 AI Agent：
-
-| 界面 | 调用方式 | 为 Agent 赋予的核心能力 |
-| :--- | :--- | :--- |
-| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套合伙人级/法援实践手册直读，以及版本化离线包管理。 |
-| **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
-| **3. 可移植 Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | 一键安装 Project B（`counsel/`）**15 项已实现 L1–L5 法律 Agent Skills**（每项含 `SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`），内置 G1–G6 法律伦理硬护栏。 |
-
-> 兼容命令别名：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
->
-> **自称 Alice（`soul.md` 与 `memory.md`）**：通过 `alex mcp` 或 `alex install-skills` 安装接入后，宿主 Agent 会自然自称为 **Alice**——内核严谨循证、对外说人话不晦涩（尤其在法律援助场景中绝不向用户倾倒晦涩术语与冰冷代码标签）。Alice 的性格与沟通原则维护在 [`soul.md`](soul.md)，跨会话记忆与用户偏好维护在 [`memory.md`](memory.md)（严格不存放密钥与敏感证件号）。
-
----
-
-## 三界面 60 秒快速上手
-
-### 0. 克隆、构建与链接 `alex`
-
-需要 **Node.js `>= 24.0.0`**（原生使用内置 `node:sqlite`、`node:test`、`node:crypto` 与 `fetch`）。
+#### 1. 克隆、构建与链接 `alex`
 
 ```sh
 git clone https://github.com/YociLam/alice-lex.git
@@ -64,61 +47,69 @@ npm run build
 npm link   # 注册 `alex`、`alice-lex`、`global-legal`、`global-legal-mcp` 到 PATH
 ```
 
-### 界面 1 — 任意终端 Agent（Codex / Claude Code / Gemini / Shell）
+#### 2. Shell CLI 常用命令
 
 ```sh
-# 1. 同步在线轻量索引（本地零正文占用）
+# 同步在线轻量索引（本地零正文占用）
 alex sync-index --corpus-url corpus-repo --json
 
-# 2. 多语言 LNM-R 法律检索（支持结构化上下条扩展）
+# 多语言 LNM-R 法律检索（支持结构化上下条扩展）
 alex search "民法典 隐私权" --jurisdictions cn-mainland --expand-context --json
 
-# 3. 精确锚点获取原文及 SHA-256 快照收据
+# 精确锚点获取原文及 SHA-256 快照收据
 alex fetch --work-id work_4bdf92373b0a921b69ac --anchor "第一千零三十二条" --json
 
-# 4. 6 轴引文与原话逐字核验（6 轴严格独立，永不塌缩）
+# 6 轴引文与原话逐字核验（6 轴严格独立，永不塌缩）
 alex verify \
   --citation "《中华人民共和国民法典》第一千零三十二条" \
   --quote "自然人享有隐私权。" \
   --as-of 2024-06-01 \
   --json
 
-# 5. 无需启动 MCP 即可直读律所/法援实践手册，或校验 15 项 Skills
+# 直读实践手册或校验 15 项 Skills
 alex playbooks --json
 alex skills list --json
 alex skills validate --json
 ```
 
-### 界面 2 — MCP SDK v2 服务端（`stdio` 与 Streamable HTTP）
+#### 3. 接入 MCP v2 服务端（`stdio` & Streamable HTTP）
 
 ```sh
-# Antigravity CLI
+# Codex CLI / Claude Code / Antigravity CLI
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 
-# Codex CLI
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-
-# Claude Code
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-
-# Streamable HTTP（支持常量时间 Bearer Token 鉴权与 Host/Origin 校验）
+# Streamable HTTP（支持常量时间 Bearer Token 鉴权）
 LEGAL_MCP_HTTP_TOKEN="$(openssl rand -hex 32)" alex mcp --transport http --host 127.0.0.1 --port 3333
 ```
 
-### 界面 3 — 将 15 项 L1–L5 律所 Agent Skills 安装到目标 Agent
+#### 4. 安装 15 项 L1–L5 法律 Agent Skills
 
 ```sh
-# 先预览不落盘
 alex install-skills --target codex --dry-run
-
-# 安装到指定 Agent（codex | claude | cursor | antigravity | <自定义目录>）
-alex install-skills --target codex
-alex install-skills --target claude
-alex install-skills --target cursor
-alex install-skills --target antigravity
+alex install-skills --target codex    # 同样支持：claude | cursor | antigravity | <自定义目录>
 ```
 
-完整客户端 JSON 配置（Claude Desktop、Cursor、Codex、Antigravity）、静态语料托管（GitHub Pages / Cloudflare R2）、`--offline` 零外网模式与可选 API 密钥说明见 [docs/installation.md](docs/installation.md)。
+</details>
+
+> 完整客户端 JSON 配置（Claude Desktop、Cursor、Codex、Antigravity）、静态语料托管（GitHub Pages / Cloudflare R2）、`--offline` 零外网模式与可选 API 密钥说明见 [docs/installation.md](docs/installation.md)。
+
+---
+
+## 一核心、三界面
+
+**Alice Lex (`alex`)** 将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律检索引擎**（**零服务端 LLM 调用**）封装为三个开箱即用的接入面：
+
+| 界面 | 调用方式 | 为 Agent 赋予的核心能力 |
+| :--- | :--- | :--- |
+| **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套实践手册直读与版本化离线包管理。 |
+| **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
+| **3. 可移植 Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | 一键安装 Project B（`counsel/`）**15 项已实现 L1–L5 法律 Agent Skills**（每项含 `SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`），内置 G1–G6 法律伦理硬护栏。 |
+
+> **自然以 Alice 对话（`soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。性格与表达风格维护在 [`soul.md`](soul.md)，跨会话记忆与偏好维护在 [`memory.md`](memory.md)（严格不存放密钥与敏感证件号）。
+>
+> 兼容命令别名：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
 
 ---
 

@@ -20,7 +20,9 @@
 
 ---
 
-## ワンプロンプト起動 —— そのままエージェントに送るだけ
+## クイックスタート
+
+### ワンプロンプトで自動セットアップ *(おすすめ)*
 
 以下のプロンプトを **Codex**、**Claude Code**、**Cursor**、**Antigravity** などのエージェントにそのまま送るだけでセットアップが完了します：
 
@@ -32,67 +34,48 @@ https://github.com/YociLam/alice-lex から Alice Lex（`alex`）をインスト
 4. 準備ができたら短く知らせて、法律の相談を受け付けてください。
 ```
 
+<details>
+<summary><strong>手動インストール・CLI / MCP / Agent Skills コマンド例</strong>（Node.js &gt;= 24.0.0）</summary>
+
+```sh
+# 1. インストールとビルド
+git clone https://github.com/YociLam/alice-lex.git
+cd alice-lex
+npm install && npm run build && npm link
+
+# 2. Shell CLI
+alex sync-index --corpus-url corpus-repo --json
+alex search "日本国憲法 戦争の放棄" --jurisdictions jp-national --expand-context --json
+alex playbooks --json
+alex skills validate --json
+
+# 3. MCP SDK v2 接続（stdio）
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+
+# 4. Agent Skills の導入
+alex install-skills --target codex --dry-run
+alex install-skills --target codex
+```
+
+</details>
+
+> 詳細なクライアント設定、GitHub Pages / Cloudflare R2 での静的コーパス運用、完全エアギャップ `--offline` 手順は [docs/installation.md](docs/installation.md) を参照してください。
+
 ---
 
 ## 1 つの決定論的コア、3 つのインターフェース
 
-**Alice Lex (`alex`)** は、**サーバーサイド LLM 呼び出しゼロ**の決定論的 Node 24 + `node:sqlite` エンジンを、Codex、Claude Code / Claude Desktop、Cursor、Antigravity、あらゆるターミナル対応エージェントからすぐ使える **3 つのインターフェース** として提供します。
+**Alice Lex (`alex`)** は、**サーバーサイド LLM 呼び出しゼロ**の決定論的 Node 24 + `node:sqlite` エンジンを **3 つのインターフェース** で提供します。
 
-| サーフェス | 呼び出し例 | エージェントに付与される機能 |
+| インターフェース | 呼び出し例 | エージェントに付与される機能 |
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline --json` | デーモン不要で構造化 `--json` 法令検索、6軸引用検証、5種のリーガルプレイブック参照、バージョン管理付きオフラインパック操作が可能。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 標準 MCP v2 サーバーとして **10 ツール**、**9 プロンプト**、**7 静的リソース**（能力マトリクス＋6プレイブック）、**4 リソーステンプレート**（`work` / `version` / `fragment` / ドリフト連動 `wiki`）を公開。 |
 | **3. ポータブル Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Project B（`counsel/`）の **L1–L5 実装済み 15 種の法務 Agent Skills** と G1–G6 倫理ガードレールをワンコマンドで導入。 |
 
-> 互換エイリアス：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
-
----
-
-## 60 秒クイックスタート
-
-### 0. インストールとビルド（Node.js `>= 24.0.0`）
-
-```sh
-git clone https://github.com/YociLam/alice-lex.git
-cd alice-lex
-npm install
-npm run build
-npm link
-```
-
-### サーフェス 1 — Shell CLI
-
-```sh
-# 1. オンライン軽量インデックスを同期（本文ゼロ格納）
-alex sync-index --corpus-url corpus-repo --json
-
-# 2. 多言語 LNM-R 法令検索（日本の e-Gov 法令 API v2 等の多法域に対応）
-alex search "日本国憲法 戦争の放棄" --jurisdictions jp-national --expand-context --json
-
-# 3. 6 軸引用・逐語検証（各軸を独立出力し、根拠の飛躍を防止）
-alex verify --citation "《中华人民共和国民法典》第一千零三十二条" --quote "自然人享有隐私权。" --as-of 2024-06-01 --json
-
-# 4. プレイブック参照および 15 スキルの検証
-alex playbooks --json
-alex skills validate --json
-```
-
-### サーフェス 2 — MCP SDK v2（`stdio` / Streamable HTTP）
-
-```sh
-agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-```
-
-### サーフェス 3 — Agent Skills の導入
-
-```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex
-```
-
-詳細な設定スニペット、GitHub Pages / Cloudflare R2 での静的コーパス運用、完全エアギャップ `--offline` 手順は [docs/installation.md](docs/installation.md) を参照してください。
+> 性格と対話方針は [`soul.md`](soul.md)、セッションをまたぐ非機密の記憶は [`memory.md`](memory.md) で管理します。互換エイリアス：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
 
 ---
 

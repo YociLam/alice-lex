@@ -20,7 +20,9 @@
 
 ---
 
-## Sofortstart — Einen Prompt direkt an deinen Agenten senden
+## Schnellstart
+
+### Ein Prompt direkt an deinen Agenten *(Empfohlen)*
 
 Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antigravity** oder jeden terminal-fähigen KI-Agenten:
 
@@ -32,11 +34,40 @@ Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-l
 4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
 ```
 
+<details>
+<summary><strong>Manuelle Installation: CLI, MCP-Server &amp; Agent Skills</strong> (Node.js &gt;= 24.0.0)</summary>
+
+```sh
+# 1. Installation & Build
+git clone https://github.com/YociLam/alice-lex.git
+cd alice-lex
+npm install && npm run build && npm link
+
+# 2. Shell-CLI
+alex sync-index --corpus-url corpus-repo --json
+alex search "BGB 558 Mieterhöhung" --jurisdictions de-federal --expand-context --json
+alex playbooks --json
+alex skills validate --json
+
+# 3. MCP-v2-Server verbinden (stdio)
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+
+# 4. L1–L5 Agent Skills installieren
+alex install-skills --target codex --dry-run
+alex install-skills --target codex
+```
+
+</details>
+
+> Vollständige Client-Konfigurationen, statisches Corpus-Hosting (GitHub Pages / Cloudflare R2) und Air-Gapped-`--offline`-Workflows finden Sie in [docs/installation.md](docs/installation.md).
+
 ---
 
 ## Ein deterministischer Kern, drei Oberflächen
 
-**Alice Lex (`alex`)** bündelt eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**) hinter **drei klaren Schnittstellen** für Codex, Claude Code / Claude Desktop, Cursor, Antigravity und jeden Terminal-Agenten:
+**Alice Lex (`alex`)** bündelt eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**) hinter **drei klaren Schnittstellen**:
 
 | Oberfläche | Aufruf | Nutzen für Ihren Agenten |
 | :--- | :--- | :--- |
@@ -44,55 +75,7 @@ Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-l
 | **2. MCP-SDK-v2-Server** | `alex mcp --transport stdio \| http` | Standardisierter MCP-v2-Server mit **10 Tools**, **9 strukturierten Prompts**, **7 statischen Ressourcen** (Matrix + 6 Playbooks) und **4 Ressourcen-Templates** (`work`, `version`, `fragment`, Drift-gekoppeltes `wiki`). |
 | **3. Portable Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Installiert **15 implementierte L1–L5-Rechts-Skills** aus Project B (`counsel/`) inklusive deterministischer G1–G6-Berufsethik-Guardrails. |
 
-> Kompatibilitäts-Aliase: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
-
----
-
-## Schnellstart in 60 Sekunden
-
-### 0. Installation & Build (Node.js `>= 24.0.0`)
-
-```sh
-git clone https://github.com/YociLam/alice-lex.git
-cd alice-lex
-npm install
-npm run build
-npm link
-```
-
-### Oberfläche 1 — Shell-CLI
-
-```sh
-# 1. Leichtgewichtigen Online-Index synchronisieren (ohne lokale Volltexte)
-alex sync-index --corpus-url corpus-repo --json
-
-# 2. Mehrsprachige LNM-R-Suche (inkl. deutscher Kompositazerlegung, z. B. BGB § 558 Mieterhöhung)
-alex search "BGB 558 Mieterhöhung" --jurisdictions de-federal --expand-context --json
-
-# 3. 6-Achsen-Zitations- und Wortlautprüfung (strikt getrennt, ohne Kollabierung)
-alex verify --citation "BGB § 558" --quote "..." --json
-
-# 4. Playbooks direkt lesen & 15 Agent Skills prüfen
-alex playbooks --json
-alex skills validate --json
-```
-
-### Oberfläche 2 — MCP-v2-Server (`stdio` & Streamable HTTP)
-
-```sh
-agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-```
-
-### Oberfläche 3 — L1–L5 Agent Skills installieren
-
-```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex
-```
-
-Vollständige Client-Konfigurationen, statisches Corpus-Hosting (GitHub Pages / Cloudflare R2) und Air-Gapped-`--offline`-Workflows finden Sie in [docs/installation.md](docs/installation.md).
+> Stimme und Charakter von Alice lassen sich über [`soul.md`](soul.md) anpassen, dauerhafte Präferenzen über [`memory.md`](memory.md). Kompatibilitäts-Aliase: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
 
 ---
 

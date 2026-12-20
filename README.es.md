@@ -20,7 +20,9 @@
 
 ---
 
-## Inicio instantáneo — Envía un solo prompt a tu agente
+## Inicio rápido
+
+### Envía un solo prompt a tu agente *(Recomendado)*
 
 Solo copia y envía este prompt a **Codex**, **Claude Code**, **Cursor**, **Antigravity** o cualquier agente de IA con terminal:
 
@@ -32,11 +34,40 @@ Instala y configura Alice Lex (`alex`) desde https://github.com/YociLam/alice-le
 4. Cuando esté listo, confírmamelo brevemente y pregúntame en qué tema legal puedo ayudarte.
 ```
 
+<details>
+<summary><strong>Instalación manual: CLI, servidor MCP y Agent Skills</strong> (Node.js &gt;= 24.0.0)</summary>
+
+```sh
+# 1. Instalación y compilación
+git clone https://github.com/YociLam/alice-lex.git
+cd alice-lex
+npm install && npm run build && npm link
+
+# 2. Shell CLI
+alex sync-index --corpus-url corpus-repo --json
+alex search "Ley Federal del Trabajo" --jurisdictions mx-federal --expand-context --json
+alex playbooks --json
+alex skills validate --json
+
+# 3. Servidor MCP SDK v2 (stdio)
+codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
+
+# 4. Instalar las 15 Agent Skills L1–L5
+alex install-skills --target codex --dry-run
+alex install-skills --target codex
+```
+
+</details>
+
+> Consulta [docs/installation.md](docs/installation.md) para ver configuraciones JSON completas, alojamiento estático del corpus (GitHub Pages / Cloudflare R2) y flujos `--offline` totalmente aislados de red.
+
 ---
 
 ## Un núcleo determinista, tres superficies
 
-**Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**) detrás de **tres interfaces listas para usar** con Codex, Claude Code / Claude Desktop, Cursor, Antigravity o cualquier agente de terminal:
+**Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**) detrás de **tres interfaces listas para usar**:
 
 | Superficie | Invocación | Qué aporta a tu agente |
 | :--- | :--- | :--- |
@@ -44,55 +75,7 @@ Instala y configura Alice Lex (`alex`) desde https://github.com/YociLam/alice-le
 | **2. Servidor MCP SDK v2** | `alex mcp --transport stdio \| http` | Servidor MCP v2 estándar con **10 herramientas**, **9 prompts estructurados**, **7 recursos estáticos** (matriz + 6 playbooks) y **4 plantillas de recursos** (`work`, `version`, `fragment`, `wiki` vinculado a deriva). |
 | **3. Agent Skills portables** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | Instala **15 Agent Skills jurídicos L1–L5** del Proyecto B (`counsel/`) con controles éticos deterministas G1–G6. |
 
-> Alias compatibles: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
-
----
-
-## Inicio rápido en 60 segundos
-
-### 0. Instalación y compilación (Node.js `>= 24.0.0`)
-
-```sh
-git clone https://github.com/YociLam/alice-lex.git
-cd alice-lex
-npm install
-npm run build
-npm link
-```
-
-### Superficie 1 — Shell CLI
-
-```sh
-# 1. Sincronizar el índice ligero en línea (cero textos completos almacenados localmente)
-alex sync-index --corpus-url corpus-repo --json
-
-# 2. Búsqueda jurídica multilingüe LNM-R (incluye MX LeyesBiblio, AR InfoLEG, CL LeyChile, EU EUR-Lex, etc.)
-alex search "Ley Federal del Trabajo" --jurisdictions mx-federal --expand-context --json
-
-# 3. Verificación de citas en 6 ejes independientes
-alex verify --citation "Ley 25.326 Artículo 1" --quote "..." --json
-
-# 4. Leer playbooks directamente y validar las 15 Agent Skills
-alex playbooks --json
-alex skills validate --json
-```
-
-### Superficie 2 — Servidor MCP SDK v2 (`stdio` y Streamable HTTP)
-
-```sh
-agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-codex mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-claude mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
-```
-
-### Superficie 3 — Instalar las 15 Agent Skills L1–L5
-
-```sh
-alex install-skills --target codex --dry-run
-alex install-skills --target codex
-```
-
-Consulta [docs/installation.md](docs/installation.md) para ver configuraciones JSON completas, alojamiento estático del corpus (GitHub Pages / Cloudflare R2) y flujos `--offline` totalmente aislados de red.
+> La personalidad de Alice vive en [`soul.md`](soul.md) y su memoria persistente en [`memory.md`](memory.md). Alias compatibles: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
 
 ---
 
