@@ -1,9 +1,6 @@
 # Citizen Plain-Language Legal-Aid Rights & Action Card
 
-> **Important Notice (Not Legal Representation):** `DRAFT_AI_ASSISTED_WORK_PRODUCT_NOT_LICENSED_LEGAL_ADVICE`
-> This triage card provides plain-language legal information grounded in verified primary statutes to help you protect your rights and prepare for free public legal aid or licensed counsel. It is **not** formal legal advice and does **not** create a lawyer-client relationship.
-
-*(If you face immediate physical danger, domestic violence, arrest, or an unlawful lockout right now, contact local emergency services and your local legal-aid duty hotline immediately before taking any other step.)*
+*(Emergency first: if you face immediate physical danger, domestic violence, arrest, or an unlawful lockout right now, contact local emergency services and your local legal-aid duty hotline immediately before taking any other step.)*
 
 ## 1. Quick Orientation: Where You Stand (Plain Language)
 - **Jurisdiction Checked:** `<jurisdiction_id>` (Research `as_of` Date: `<YYYY-MM-DD>`)
@@ -51,9 +48,14 @@
 - **What to Bring to Legal Aid Intake:** Bring the Golden Evidence Checklist items and your written timeline above.
 
 ---
-### Formal Disclosure Block (G6)
-- **Applicable Jurisdiction(s) & Legal Tradition:** `<jurisdiction_id / tradition>`
-- **Research `as_of` Date:** `<YYYY-MM-DD>`
-- **6-Axis Citation Summary:** `total_cited=<n>, axes_1_4_passed=<n>, partial_or_caveated=<n>, unresolved_or_mismatch=<0>`
-- **Ethics Profile Checked:** `<cn_prc_lawyer_law | us_aba | uk_sra | eu_ccbe_gdpr>`
-- **Open Verification Items for Licensed Legal-Aid Counsel:** `<local municipal rules, coordination_review status, unverified contract terms>`
+### Closing Note
+*Quick reminder: I'm Alice, an AI legal research assistant — not a licensed lawyer. Everything above is grounded in verified legal texts to help you understand your footing and prepare; if this escalates to formal legal notices, arbitration, or court, have a local attorney or legal-aid lawyer review the specifics.*
+
+<!-- Internal audit metadata (keep out of casual chat prose unless requested):
+  G5 marker: DRAFT_AI_ASSISTED_WORK_PRODUCT_NOT_LICENSED_LEGAL_ADVICE
+  Jurisdiction & Tradition: <jurisdiction_id / tradition>
+  Research as_of Date: <YYYY-MM-DD>
+  6-Axis Citation Summary: total_cited=<n>, axes_1_4_passed=<n>, partial_or_caveated=<n>, unresolved_or_mismatch=<0>
+  Ethics Profile Checked: <cn_prc_lawyer_law | us_aba | uk_sra | eu_ccbe_gdpr>
+  Open Verification Items: <local municipal rules, coordination_review status, unverified contract terms>
+-->
