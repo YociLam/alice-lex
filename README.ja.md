@@ -6,7 +6,7 @@
 
 **あらゆる AI エージェントを、最上級の法律相談・グローバル法令リサーチの専門家へ。**
 
-*根拠重視の多法域法令検索、6軸引用・条文検証、オンライン優先の軽量コーパス管理、そしてポータブルなバーチャル法律事務所 Agent Skills を、たった 1 つの軽量 Node 24 CLI パッケージで提供（**専用アプリ不要 / Zero App**）。*
+*根拠重視の多法域法令検索、6軸引用・条文検証、オンライン優先の軽量インデックス、ポータブルな法務 Agent Skills を 1 つの軽量な Node 24 CLI に凝縮。*
 
 [English](README.md) | [简体中文](README.zh-CN.md) | **日本語** | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## 1 つの決定論的コア、3 つのインターフェース（Zero App）
+## 1 つの決定論的コア、3 つのインターフェース
 
-**Alice Lex (`alex`)** は重量級の Web／デスクトップアプリではなく、**サーバーサイド LLM 呼び出しゼロ・外部オーケストレータ非依存**の単一 Node 24 + `node:sqlite` エンジンを、Codex、Claude Code / Claude Desktop、Cursor、Antigravity (`agy`) や任意のターミナル対応エージェントからすぐ使える **3 つのサーフェス** として提供します。
+**Alice Lex (`alex`)** は、**サーバーサイド LLM 呼び出しゼロ**の決定論的 Node 24 + `node:sqlite` エンジンを、Codex、Claude Code / Claude Desktop、Cursor、Antigravity (`agy`)、あらゆるターミナル対応エージェントからすぐ使える **3 つのインターフェース** として提供します。
 
 | サーフェス | 呼び出し例 | エージェントに付与される機能 |
 | :--- | :--- | :--- |

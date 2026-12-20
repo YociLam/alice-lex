@@ -4,9 +4,9 @@
 
 # Alice Lex (`alex`)
 
-**Turn any AI agent into a top-tier legal-aid specialist and global legal authority.**
+**Turn any AI agent into a global legal research and legal-aid specialist.**
 
-*Evidence-grounded multi-jurisdiction legal retrieval, 6-axis citation verification, online-first lightweight corpus governance, and portable virtual law-firm Agent Skills — ONE lightweight Node 24 CLI package (**Zero App**).*
+*Evidence-grounded multi-jurisdiction retrieval, 6-axis citation verification, an online-first lightweight corpus index, and portable legal Agent Skills — all in one lightweight Node 24 CLI.*
 
 **English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## One Core, Three Surfaces (Zero Custom App Bloat)
+## One Core, Three Surfaces
 
-Instead of shipping a heavy multi-container web application, **Alice Lex (`alex`)** packages **one deterministic Node 24 + `node:sqlite` legal authority engine** (with **zero server-side LLM calls** and **zero dependency on Orca or any external AI runtime**) behind **three ergonomic surfaces** that plug straight into Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`), or any terminal-capable AI agent:
+**Alice Lex (`alex`)** packages a **100% deterministic Node 24 + `node:sqlite` legal engine** (with **zero server-side LLM calls**) behind **three clean interfaces** that plug straight into Codex, Claude Code, Claude Desktop, Cursor, Antigravity (`agy`), or any terminal-capable AI agent:
 
 | Surface | Invocation | What It Gives Your Agent |
 | :--- | :--- | :--- |

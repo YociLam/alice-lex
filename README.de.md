@@ -6,7 +6,7 @@
 
 **Macht jeden KI-Agenten zu einem erstklassigen Rechtsrecherche- und Legal-Aid-Spezialisten weltweit.**
 
-*Evidenzbasierte Multi-Jurisdiktions-Rechtsrecherche, 6-Achsen-Zitationsprüfung, Online-First-Leichtgewichtsindex mit versionierten Offline-Paketen und portablen Kanzlei-Agent-Skills — EIN schlankes Node-24-CLI-Paket (**Zero App**).*
+*Evidenzbasierte Multi-Jurisdiktions-Rechtsrecherche, 6-Achsen-Zitationsprüfung, ein Online-First-Leichtgewichtsindex mit versionierten Offline-Paketen und portable juristische Agent Skills — alles in einer schlanken Node-24-CLI.*
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Ein deterministischer Kern, drei Oberflächen (Zero App)
+## Ein deterministischer Kern, drei Oberflächen
 
-Statt einer schwergewichtigen Web- oder Desktop-Anwendung bündelt **Alice Lex (`alex`)** eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**, keine Laufzeitabhängigkeit von externen Orchestratoren) hinter **drei sofort nutzbaren Oberflächen** für Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) oder beliebige Terminal-Agenten:
+**Alice Lex (`alex`)** bündelt eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**) hinter **drei klaren Schnittstellen** für Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) und jeden Terminal-Agenten:
 
 | Oberfläche | Aufruf | Nutzen für Ihren Agenten |
 | :--- | :--- | :--- |

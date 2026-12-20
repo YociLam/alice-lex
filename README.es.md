@@ -6,7 +6,7 @@
 
 **Convierte a cualquier agente de IA en un especialista de primer nivel en asistencia jurídica e investigación legal global.**
 
-*Búsqueda jurídica multijurisdiccional basada en evidencia, verificación de citas en 6 ejes, índice ligero «online-first» con paquetes offline versionados y Agent Skills portables de firma legal virtual — UN solo paquete CLI ligero en Node 24 (**Zero App**).*
+*Búsqueda jurídica multijurisdiccional basada en evidencia, verificación de citas en 6 ejes, índice ligero «online-first» con paquetes offline versionados y Agent Skills jurídicos portables — todo en una CLI ligera de Node 24.*
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español**
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Un núcleo determinista, tres superficies (Zero App)
+## Un núcleo determinista, tres superficies
 
-En lugar de empaquetar una pesada aplicación web o de escritorio, **Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**, sin dependencias de orquestadores externos) detrás de **tres superficies listas para usar** con Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) o cualquier agente de terminal:
+**Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**) detrás de **tres interfaces listas para usar** con Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) o cualquier agente de terminal:
 
 | Superficie | Invocación | Qué aporta a tu agente |
 | :--- | :--- | :--- |

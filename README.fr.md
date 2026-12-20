@@ -6,7 +6,7 @@
 
 **Transformez n'importe quel agent IA en spécialiste de l'aide juridique et de la recherche juridique mondiale.**
 
-*Recherche juridique multi-juridictions fondée sur les preuves, vérification des citations sur 6 axes, index léger « online-first » avec packs hors-ligne versionnés et Agent Skills de cabinet virtuel portables — UN seul paquet CLI Node 24 léger (**Zero App**).*
+*Recherche juridique multi-juridictions fondée sur les preuves, vérification des citations sur 6 axes, index léger « online-first » avec packs hors-ligne versionnés et Agent Skills juridiques portables — le tout dans une CLI Node 24 légère.*
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## Un cœur déterministe, trois surfaces (Zero App)
+## Un cœur déterministe, trois surfaces
 
-Plutôt que de déployer une lourde application web ou desktop, **Alice Lex (`alex`)** regroupe un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**, zéro dépendance d'orchestrateur) derrière **trois surfaces ergonomiques** prêtes pour Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) ou tout agent en ligne de commande :
+**Alice Lex (`alex`)** réunit un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**) derrière **trois interfaces claires** prêtes pour Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) ou tout agent en ligne de commande :
 
 | Surface | Invocation | Capacités apportées à votre agent |
 | :--- | :--- | :--- |

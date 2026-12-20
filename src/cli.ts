@@ -511,7 +511,7 @@ function printHelp(writeStderr: (s: string) => void): void {
   writeStderr(
     [
       "Alice Lex CLI (alex) v0.2.0 — Global Legal Research, Citation Verification & Agent Skills",
-      "One Core, Three Surfaces (Shell CLI · MCP v2 Server · Portable Agent Skills) — Zero App",
+      "One Core, Three Surfaces: Shell CLI · MCP v2 Server · Portable Agent Skills",
       "Aliases: alex | alice-lex | global-legal | global-legal-mcp",
       "",
       "Usage:",

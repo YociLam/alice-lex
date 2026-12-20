@@ -1,6 +1,6 @@
 # Alice Lex (`alex`) — Installation, Client Setup & Corpus Hosting Guide
 
-**Alice Lex (`alex`)** runs as a single, zero-App Node.js (`>= 24.0.0`) package exposing three surfaces over one deterministic core (**zero server-side LLM calls**, **zero Orca runtime dependency**):
+**Alice Lex (`alex`)** runs as a single lightweight Node.js (`>= 24.0.0`) CLI package exposing three interfaces over one deterministic core (**zero server-side LLM calls**):
 
 1. **Shell CLI (`alex ... --json`)** — direct terminal subcommands for any agent or script.
 2. **MCP v2 Server (`alex mcp --transport stdio|http`)** — standard MCP over `stdio` or Streamable HTTP.

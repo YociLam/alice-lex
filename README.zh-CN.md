@@ -4,9 +4,9 @@
 
 # Alice Lex (`alex`)
 
-**让任意 AI Agent 装上即可成为顶级法律援助专家与全球法律百晓通。**
+**让任意 AI Agent 装上即可成为你的全球法律研究与法律援助助手。**
 
-*循证多法域法律检索、6 轴引文与原话核验、在线优先轻量语料治理与可移植虚拟律所 Agent Skills —— 仅需一个轻量 Node 24 CLI 安装包（**不做重型 App**）。*
+*循证多法域检索、6 轴引文与原话核验、在线优先轻量索引与可移植法律 Agent Skills —— 一套轻盈好用的 Node 24 CLI 工具。*
 
 [English](README.md) | **简体中文** | [日本語](README.ja.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md)
 
@@ -20,9 +20,9 @@
 
 ---
 
-## 一核心、三界面（Zero App，零服务端 LLM）
+## 一核心、三界面
 
-**Alice Lex (`alex`)** 不交付臃肿的多容器 Web/Desktop 应用，而是将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律权威引擎**（**零服务端 LLM 调用**、**零外部编排运行时依赖**）封装为三个开箱即用的 Agent 接入面，无缝接入 Codex、Claude Code / Claude Desktop、Cursor、Antigravity (`agy`) 或任意支持命令行的 AI Agent：
+**Alice Lex (`alex`)** 将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律检索引擎**（**零服务端 LLM 调用**）封装为三个开箱即用的接入面，无缝融入 Codex、Claude Code / Claude Desktop、Cursor、Antigravity (`agy`) 或任意支持命令行的 AI Agent：
 
 | 界面 | 调用方式 | 为 Agent 赋予的核心能力 |
 | :--- | :--- | :--- |
