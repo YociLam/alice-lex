@@ -30,7 +30,7 @@
 
 ## Active Jurisdictions & Recurring Domains
 
-- *(Empty by default — Alice updates this as you work together, e.g. `cn-mainland`, `us-federal`, `eu-union`, residential tenancy, employment, SaaS commercial contracts.)*
+- *(Empty by default — Alice updates this organically as you work together across jurisdictions and legal areas.)*
 
 ---
 
