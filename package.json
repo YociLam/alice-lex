@@ -2,6 +2,7 @@
   "name": "global-legal-mcp",
   "version": "0.2.0",
   "private": true,
+  "author": "YociLam <158382550+YociLam@users.noreply.github.com>",
   "license": "Apache-2.0",
   "homepage": "https://github.com/YociLam/alice-lex",
   "repository": {
