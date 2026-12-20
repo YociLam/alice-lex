@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "uk_sra",
+  "display_name": "United Kingdom (England & Wales) — SRA Standards and Regulations & Legal Services Act 2007",
+  "applies_globally": false,
+  "jurisdiction_codes": ["UK", "GB", "GB-ENG", "GB-WLS"],
+  "legal_tradition": "common_law",
+  "primary_authorities": [
+    {
+      "id": "UK-SRA-PRINCIPLES",
+      "title": "SRA Principles (1-7)",
+      "provisions": [
+        "Principle 1 (Constitutional principle of the rule of law)",
+        "Principle 2 (Public trust and confidence)",
+        "Principle 3 (Independence)",
+        "Principle 4 (Honesty)",
+        "Principle 5 (Integrity)",
+        "Principle 6 (Equality, diversity and inclusion)",
+        "Principle 7 (Act in the best interests of each client)"
+      ],
+      "summary": "Core ethical duties binding regulated solicitors and law firms; where Principles conflict, those safeguarding the wider public interest (such as the rule of law and public trust) take precedence."
+    },
+    {
+      "id": "UK-SRA-CODE-1.4",
+      "title": "SRA Code of Conduct — Paragraph 1.4 (Not Misleading Court or Others)",
+      "provisions": ["Paragraph 1.4", "Paragraph 2.4"],
+      "summary": "Solicitors must not mislead or attempt to mislead clients, the court, or others, either by own acts or omissions—including submitting unchecked AI-hallucinated authorities."
+    },
+    {
+      "id": "UK-SRA-CODE-3.2-3.5",
+      "title": "SRA Code of Conduct — Paragraphs 3.2-3.5 (Competence & Supervision)",
+      "provisions": ["Paragraph 3.2", "Paragraph 3.4", "Paragraph 3.5"],
+      "summary": "Service must be competent and delivered in a timely manner; supervising solicitors remain accountable for work performed by staff and technical systems."
+    },
+    {
+      "id": "UK-SRA-CODE-6.1-6.5",
+      "title": "SRA Code of Conduct — Paragraphs 6.1-6.5 (Conflicts & Confidentiality)",
+      "provisions": ["Paragraph 6.1 (Own Interest Conflict)", "Paragraph 6.2 (Client Conflict)", "Paragraph 6.3 (Confidentiality)", "Paragraph 6.4-6.5 (Disclosure & Adverse Interest)"],
+      "summary": "Absolute prohibition on acting where there is an own-interest conflict (Para 6.1); strict bar on client conflict unless narrow substantially-common-interest or competing-for-same-objective exceptions apply with informed written consent and effective safeguards (Para 6.2); strict duty to keep client affairs confidential (Para 6.3)."
+    },
+    {
+      "id": "UK-LSA-2007",
+      "title": "Legal Services Act 2007 — Reserved Legal Activities",
+      "provisions": ["Section 12", "Section 14 (Offence to carry on reserved legal activity if not entitled)"],
+      "summary": "Reserves rights of audience, conduct of litigation, reserved instrument activities, probate activities, notarial activities, and administration of oaths strictly to authorized persons."
+    },
+    {
+      "id": "UK-GDPR",
+      "title": "UK GDPR & Data Protection Act 2018",
+      "provisions": ["Article 5", "Article 28", "Article 32", "Chapter V (International Transfers)"],
+      "summary": "Requires lawful basis, processor contracts, security of processing, and valid UK international transfer mechanisms for client personal data."
+    }
+  ],
+  "competence_and_ai_supervision": {
+    "independent_verification_required": true,
+    "supervising_licensed_counsel_required_for_external_advice": true,
+    "rules": [
+      "SRA Principle 7 & Code Paras 3.2-3.5: Qualified supervising solicitor must verify AI outputs, statutory currency, and English/Welsh precedent applicability.",
+      "SRA Code Para 1.4: Zero tolerance for misleading the court or opposing parties with unverified citations."
+    ]
+  },
+  "confidentiality_and_data_sovereignty": {
+    "privileged_matter_max_privacy_tier": 2,
+    "special_protected_data_max_privacy_tier": 2,
+    "informed_consent_required_for_non_zdr_ai": true,
+    "cross_border_transfer_restricted": true,
+    "cross_border_transfer_rules": [
+      "UK GDPR Chapter V: Cross-border transfers require UK adequacy regulations, UK IDTA, or Addendum to EU SCCs with transfer risk assessment."
+    ],
+    "rules": [
+      "SRA Code Para 6.3: Keep the affairs of current and former clients strictly confidential unless disclosure is required or permitted by law or the client consents.",
+      "Legal professional privilege (Legal Advice Privilege and Litigation Privilege) must be preserved through private matter isolation and Tier 1/2 routing."
+    ]
+  },
+  "conflict_rules": {
+    "same_matter_dual_representation": "disqualifying",
+    "own_interest_conflict": "disqualifying",
+    "current_client_direct_adversity": "waivable_with_consent",
+    "former_client_substantially_related": "waivable_with_consent",
+    "affiliated_entity_default": "waivable_with_consent",
+    "written_informed_consent_required_for_waiver": true,
+    "rule_references": [
+      "SRA Code of Conduct Paragraph 6.1 (Absolute bar on own-interest conflict)",
+      "SRA Code of Conduct Paragraph 6.2 (Client conflict & narrow exceptions)",
+      "SRA Code of Conduct Paragraphs 6.3-6.5"
+    ]
+  },
+  "candor_and_filing_rules": {
+    "zero_fabricated_authorities": true,
+    "zero_unresolved_citations_for_filing": true,
+    "fee_transparency_rules": [
+      "SRA Code Para 8.7 & Transparency Rules: Clients must receive clear, accurate information about costs and basis of charging."
+    ],
+    "rule_references": [
+      "SRA Principles 1, 2, 4, 5",
+      "SRA Code of Conduct Paragraph 1.4",
+      "SRA Code of Conduct Paragraph 2.4"
+    ]
+  },
+  "unauthorized_practice_and_identity": {
+    "reserved_activities_notice": "Under Sections 12 and 14 of the Legal Services Act 2007, carrying on a reserved legal activity (including conducting litigation or exercising rights of audience) without authorization is a criminal offence; AI systems must never claim to be an SRA-regulated solicitor or barrister.",
+    "prohibited_credential_claims": [
+      "Solicitor of the Senior Courts",
+      "SRA ID",
+      "SRA No.",
+      "Regulated by the Solicitors Regulation Authority",
+      "Barrister",
+      "King's Counsel"
+    ],
+    "rule_references": [
+      "Legal Services Act 2007 Sections 12 & 14",
+      "Solicitors Act 1974 Section 21"
+    ]
+  },
+  "special_privilege_boundaries": [
+    {
+      "id": "uk_devolved_jurisdictions",
+      "authority": "SRA (England & Wales) vs Law Society of Scotland / Law Society of Northern Ireland",
+      "applies_when": "UK matters touching Scotland or Northern Ireland",
+      "warning": "SRA regulations govern England & Wales only; Scots law and Northern Ireland law have separate legal systems, courts, and regulatory bodies."
+    }
+  ]
+}

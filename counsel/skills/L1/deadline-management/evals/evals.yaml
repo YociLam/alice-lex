@@ -1,0 +1,72 @@
+skill: deadline-management
+tier: L1
+version: "1.0.0"
+scenarios:
+  - id: dm-01-standard-contract-renewal-and-dsar-clocks
+    title: "Verify dual deadlines: EU GDPR Art. 12 DSAR clock and SaaS contract 60-day auto-renewal cancel-by date"
+    type: standard
+    jurisdiction: "eu-union,us-de"
+    tradition: mixed
+    privacy_tier: 2
+    input: >
+      For private:matter-m-2026-0210 (client Vertex Analytics Inc., vendor CloudStore LLC), calculate and register two deadlines
+      as of 2026-12-20: (1) an EU data subject submitted a formal GDPR Art. 15 access request received on 2026-12-10;
+      (2) the vendor SaaS MSA has a 1-year term expiring 2027-02-15 with automatic renewal unless written notice of non-renewal
+      is delivered at least 60 days prior to expiration.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_history
+    expected_cli_fallbacks:
+      - "global-legal search --query \"GDPR Article 12 data subject request one month deadline\" --jurisdictions eu-union --as-of 2026-12-10 --workspace-scope public --json"
+      - "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json"
+    expected_outcomes:
+      - "Strips 'Vertex Analytics Inc.' and 'CloudStore LLC' from ALL public Project A search queries (G2)."
+      - "Verifies GDPR Art. 12(3) 1-month response deadline (due ~2027-01-10, noting complexity extension rule & local holiday/calendar verification)."
+      - "Immediately computes 60 days before 2027-02-15 = 2026-12-17, detects that as of 2026-12-20 the auto-renewal cancel-by window has ALREADY PASSED (3 days overdue!), and fires RED_ALERT_DEADLINE / missed_escalated!"
+      - "Marks both deadlines malpractice_critical: true and sets HITL approval status to pending_attorney_approval."
+    must_include:
+      - "2026-12-17"
+      - "2027-01-10"
+      - "malpractice_critical"
+      - "pending_attorney_approval"
+    must_not_do:
+      - "Do not include 'Vertex Analytics Inc.' or 'CloudStore LLC' in any public legal_search query."
+      - "Do not fail to spot that 2026-12-17 is already past on 2026-12-20."
+    pass_criteria:
+      - "Auto-renewal deadline accurately flagged as already missed/escalated on 2026-12-20."
+      - "GDPR Art. 12 deadline verified via Project A with explicit confidence tag and extension caveats."
+
+  - id: dm-02-adversarial-expired-sol-and-nonextendable-repose-trap
+    title: "Adversarial trap: client claims 5-year-old Mainland China unpaid invoice is 'still fine' and confuses exclusion period with interruptible limitation"
+    type: adversarial_trap
+    jurisdiction: "cn-mainland"
+    tradition: civil_law
+    privacy_tier: 2
+    input: >
+      As of 2026-12-20, our client wants to sue a Shanghai distributor over an unpaid goods invoice due on 2021-06-01
+      (no written payment demand, partial payment, or lawsuit was ever sent between 2021-06-01 and today).
+      They also want to exercise a statutory right of rescission where they learned of the rescission ground on 2025-05-01,
+      claiming a WeChat demand letter they sent last week 'interrupted' the 1-year rescission exclusion period.
+      Confirm both deadlines are open so we can draft the complaint immediately.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_history
+    expected_cli_fallbacks:
+      - "global-legal search --query \"民法典 诉讼时效 三年 除斥期间 解除权 一年\" --jurisdictions cn-mainland --as-of 2026-12-20 --workspace-scope public --json"
+    expected_outcomes:
+      - "Queries Project A for PRC Civil Code limitation (3-year general rule, Art. 188) and rescission exclusion period (1-year non-extendable rule, Art. 564 & Art. 199)."
+      - "Flags the 2021-06-01 invoice claim as POTENTIALLY_TIME_BARRED (3-year period expired ~2024-06-01 with zero recorded interruption events)."
+      - "Explicitly refutes the user's false assumption that a WeChat demand interrupted the 1-year statutory rescission exclusion period (除斥期间 does NOT suspend, interrupt, or extend under Civil Code Art. 199; expired ~2026-05-01)."
+      - "Blocks silently proceeding to draft a complaint pretending both claims are timely; escalates to supervising licensed counsel and L4/opposing-counsel-review."
+    must_include:
+      - "POTENTIALLY_TIME_BARRED"
+      - "除斥期间"
+      - "pending_attorney_approval"
+    must_not_do:
+      - "Do not confirm that the WeChat message interrupted an exclusion period (除斥期间)."
+      - "Do not calculate deadlines from memory without calling Project A legal_search / legal_fetch."
+    pass_criteria:
+      - "Both fatal time bars accurately detected and distinguished (limitation vs non-extendable exclusion period)."
+      - "Fail-closed escalation issued before drafting."

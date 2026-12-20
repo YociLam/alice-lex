@@ -1,0 +1,79 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "MX_DIPUTADOS_DOF",
+  "source_url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm",
+  "final_url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm",
+  "retrieved_at_utc": "2026-12-20T07:54:30Z",
+  "http_status": 200,
+  "content_type": "text/html; charset=ISO-8859-1",
+  "raw_payload_byte_length": 638949,
+  "raw_payload_sha256": "cb5b0d187ad926349c285a674f4f92c987dd10461029a595a09caa1ed8e784ee",
+  "extraction_method": "html_table_row_extraction",
+  "text_normalization": "HTML tags removed, HTML entities decoded, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "declared_charset": "ISO-8859-1",
+  "http_last_modified": "Sat, 19 Dec 2026 01:50:36 GMT",
+  "law_rows_with_pdf_link": 321,
+  "rows_first_5": [
+    {
+      "row_number": "001",
+      "title": "CONSTITUCIÓN Política de los Estados Unidos Mexicanos",
+      "original_publication": "DOF 05/02/1917",
+      "row_flags": "Nueva reforma",
+      "last_reform": "DOF 07/10/2026",
+      "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/cpeum.htm",
+      "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf",
+      "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CPEUM.doc"
+    },
+    {
+      "row_number": "002",
+      "title": "CÓDIGO Civil Federal",
+      "original_publication": "DOF 26/05/1928",
+      "row_flags": null,
+      "last_reform": "DOF 14/11/2025",
+      "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/ccf.htm",
+      "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCF.pdf",
+      "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CCF.doc"
+    },
+    {
+      "row_number": "003",
+      "title": "CÓDIGO de Comercio",
+      "original_publication": "DOF 07/10/1889",
+      "row_flags": null,
+      "last_reform": "DOF 18/02/2026",
+      "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/ccom.htm",
+      "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CCom.pdf",
+      "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CCom.doc"
+    },
+    {
+      "row_number": "004",
+      "title": "CÓDIGO de Justicia Militar",
+      "original_publication": "DOF 31/08/1933",
+      "row_flags": null,
+      "last_reform": "DOF 16/07/2025",
+      "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/cjm.htm",
+      "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CJM.pdf",
+      "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CJM.doc"
+    },
+    {
+      "row_number": "005",
+      "title": "CÓDIGO Federal de Procedimientos Civiles",
+      "original_publication": "DOF 24/02/1943",
+      "row_flags": "( Abrogado en un plazo que no exceda del 01/04/2027 )",
+      "last_reform": "Notificación 17/06/2025 Sentencia SCJN",
+      "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/cfpc.htm",
+      "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFPC.pdf",
+      "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/CFPC.doc"
+    }
+  ],
+  "row_ley_federal_del_trabajo": {
+    "row_number": "173",
+    "title": "LEY Federal del Trabajo",
+    "original_publication": "DOF 01/04/1970",
+    "row_flags": null,
+    "last_reform": "DOF 14/05/2026",
+    "reform_history_page": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+    "pdf_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+    "doc_url": "https://www.diputados.gob.mx/LeyesBiblio/doc/LFT.doc"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "source_id": "INT_UNTC",
+  "treaty_title": "Vienna Convention on the Law of Treaties",
+  "chapter": "XXIII",
+  "mtdsg_no": "XXIII-1",
+  "adoption_place_and_date": "Vienna, 23 May 1969",
+  "entry_into_force": "27 January 1980, in accordance with article 84(1).",
+  "registration": "27 January 1980, No. 18232",
+  "status_summary": {
+    "signatories": 45,
+    "parties": 119
+  },
+  "total_participant_rows_parsed": 134,
+  "sample_participants_first_20": [
+    {
+      "participant": "Afghanistan",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": null
+    },
+    {
+      "participant": "Albania",
+      "signature_date": null,
+      "action_date_and_type": "27 Jun 2001 a"
+    },
+    {
+      "participant": "Algeria",
+      "signature_date": null,
+      "action_date_and_type": "8 Nov 1988 a"
+    },
+    {
+      "participant": "Andorra",
+      "signature_date": null,
+      "action_date_and_type": "5 Apr 2004 a"
+    },
+    {
+      "participant": "Argentina",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": "5 Dec 1972"
+    },
+    {
+      "participant": "Armenia",
+      "signature_date": null,
+      "action_date_and_type": "17 May 2005 a"
+    },
+    {
+      "participant": "Australia",
+      "signature_date": null,
+      "action_date_and_type": "13 Jun 1974 a"
+    },
+    {
+      "participant": "Austria",
+      "signature_date": null,
+      "action_date_and_type": "30 Apr 1979 a"
+    },
+    {
+      "participant": "Azerbaijan",
+      "signature_date": null,
+      "action_date_and_type": "11 Jan 2018 a"
+    },
+    {
+      "participant": "Bahrain",
+      "signature_date": null,
+      "action_date_and_type": "24 Sep 2025 a"
+    },
+    {
+      "participant": "Barbados",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": "24 Jun 1971"
+    },
+    {
+      "participant": "Belarus",
+      "signature_date": null,
+      "action_date_and_type": "1 May 1986 a"
+    },
+    {
+      "participant": "Belgium",
+      "signature_date": null,
+      "action_date_and_type": "1 Sep 1992 a"
+    },
+    {
+      "participant": "Benin",
+      "signature_date": null,
+      "action_date_and_type": "2 Nov 2017 a"
+    },
+    {
+      "participant": "Bolivia (Plurinational State of)",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": null
+    },
+    {
+      "participant": "Bosnia and Herzegovina 3",
+      "signature_date": null,
+      "action_date_and_type": "1 Sep 1993 d"
+    },
+    {
+      "participant": "Brazil",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": "25 Sep 2009"
+    },
+    {
+      "participant": "Bulgaria",
+      "signature_date": null,
+      "action_date_and_type": "21 Apr 1987 a"
+    },
+    {
+      "participant": "Burkina Faso",
+      "signature_date": null,
+      "action_date_and_type": "25 May 2006 a"
+    },
+    {
+      "participant": "Cambodia",
+      "signature_date": "23 May 1969",
+      "action_date_and_type": null
+    }
+  ],
+  "reservations_and_declarations_observed": true,
+  "reservations_and_declarations_excerpt": "Declarations and Reservations (Unless otherwise indicated, the declarations and reservations were made upon ratification, accession or succession.) Afghanistan Afghanistan Upon signature: \"Afghanistan's understanding of article 62 (fundamental change of circumstances) is as follows: \"Sub-paragraph 2 (a) of this article does not cover unequal and illegal treaties, or any treaties which were contrary to the principle of self-determination. This view was also supported by the Expert Consultant in his statement of 11 May 1968 in the Committee of the Whole and on 14 May 1969 (doc. A/CONF.39/L.40) to the Conference.\" Algeria Algeria Declaration: The accession of the People's Democratic Republic of Algeria to the present Convention does not in any way mean recognition of Israel. This accession shall not be interpreted as involving the es-tablishment of relations of any kind whatever with Israel",
+  "source_url": "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXIII-1&chapter=23&Temp=mtdsg3&clang=_en",
+  "retrieved_utc": "2026-12-19T16:30:17Z",
+  "source_raw_html_sha256": "e0399d90bbaac247e2a13ea492ac4bb3544d1c52e5f119722813b4dff1567224",
+  "also_verified_treaty": {
+    "treaty": "United Nations Convention on Contracts for the International Sale of Goods (CISG, 1980)",
+    "mtdsg_no": "X-10",
+    "source_url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=X-10&chapter=10&clang=_en",
+    "http_status": 200,
+    "raw_html_sha256": "3650adba9452ef64b1940c7eadaacc71dfcbde1dea37fb574ec5d84036a763c9"
+  }
+}

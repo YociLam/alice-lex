@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "fr",
+  "concepts": [
+    {
+      "id": "privacy.effacement_fr",
+      "locale": "fr",
+      "jurisdictions": ["eu-union", "fr-national"],
+      "role": "act",
+      "surfaces": ["effacer mes données", "supprimer mes données", "droit à l'effacement", "droit à l'oubli"],
+      "statutory": ["droit à l'effacement", "données à caractère personnel", "effacement"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["right to erasure", "personal data"],
+        "de": ["Recht auf Löschung"],
+        "es": ["derecho de supresión"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "lease.loyer_fr",
+      "locale": "fr",
+      "jurisdictions": ["fr-national"],
+      "role": "act",
+      "surfaces": ["augmenter le loyer", "hausse de loyer", "révision du loyer", "bailleur"],
+      "statutory": ["révision du loyer", "bailleur", "indice de référence des loyers", "bail d'habitation"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["rent increase", "lessor"],
+        "zh-Hans": ["提高租金水平", "出租人"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "employment.licenciement_fr",
+      "locale": "fr",
+      "jurisdictions": ["fr-national"],
+      "role": "act",
+      "surfaces": ["licenciement abusif", "licenciement sans cause réelle et sérieuse", "licenciement", "viré"],
+      "statutory": ["licenciement", "cause réelle et sérieuse", "indemnité"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unfair dismissal"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "contract.inexecution_fr",
+      "locale": "fr",
+      "jurisdictions": ["fr-national"],
+      "role": "act",
+      "surfaces": ["inexécution", "force majeure", "rupture du contrat", "dommages-intérêts"],
+      "statutory": ["inexécution", "force majeure", "résolution", "dommages-intérêts"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["breach of contract", "force majeure"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "treaty.vienne_fr",
+      "locale": "fr",
+      "jurisdictions": ["int-un-treaties"],
+      "role": "object",
+      "surfaces": ["traité", "réserve", "Convention de Vienne", "ratification"],
+      "statutory": ["traité", "réserve", "entrée en vigueur", "dépositaire"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["treaty", "reservation"]
+      },
+      "weight": 0.95
+    }
+  ],
+  "issues": [
+    {
+      "id": "privacy.rgpd_effacement",
+      "all_of": ["privacy.effacement_fr"],
+      "any_of": [],
+      "slots": [
+        { "id": "rgpd_art_17", "issue_id": "privacy.rgpd_effacement", "role": "eu_authoritative_french_text", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Règlement (UE) 2016/679 (RGPD)"],
+      "missing_facts": ["grounds_under_art_17_1", "exceptions_under_art_17_3"],
+      "statutory_anchors": [
+        "Règlement (UE) 2016/679 Art. 17",
+        "Règlement (UE) 2016/679 Art. 23"
+      ]
+    },
+    {
+      "id": "lease.loyer_revision",
+      "all_of": ["lease.loyer_fr"],
+      "any_of": [],
+      "slots": [
+        { "id": "rent_revision", "issue_id": "lease.loyer_revision", "role": "statutory_irl_cap", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Loi n° 89-462 du 6 juillet 1989"],
+      "missing_facts": ["revision_clause_in_lease", "rent_control_zone_and_dpe_energy_rating"],
+      "statutory_anchors": ["Loi n° 89-462 Art. 17-1"]
+    },
+    {
+      "id": "employment.licenciement",
+      "all_of": ["employment.licenciement_fr"],
+      "any_of": [],
+      "slots": [
+        { "id": "dismissal_rule", "issue_id": "employment.licenciement", "role": "code_du_travail", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Code du travail"],
+      "missing_facts": ["seniority_and_company_headcount", "dismissal_letter_grounds"],
+      "statutory_anchors": ["Code du travail Art. L1232-1", "Code du travail Art. L1235-3"]
+    },
+    {
+      "id": "contract.inexecution_fr",
+      "all_of": ["contract.inexecution_fr"],
+      "any_of": [],
+      "slots": [
+        { "id": "inexecution_rule", "issue_id": "contract.inexecution_fr", "role": "code_civil", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Code civil"],
+      "missing_facts": ["contractual_force_majeure_clause", "formal_notice_mise_en_demeure"],
+      "statutory_anchors": ["Code civil Art. 1217", "Code civil Art. 1218"]
+    },
+    {
+      "id": "treaty.convention_vienne",
+      "all_of": ["treaty.vienne_fr"],
+      "any_of": [],
+      "slots": [
+        { "id": "treaty_rule", "issue_id": "treaty.convention_vienne", "role": "vclt_1969", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Convention de Vienne sur le droit des traités (1969)"],
+      "missing_facts": ["treaty_title_and_state_party"],
+      "statutory_anchors": ["VCLT (1969) Art. 19", "VCLT (1969) Art. 20"]
+    }
+  ]
+}

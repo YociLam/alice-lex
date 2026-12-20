@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "eu_ccbe_gdpr",
+  "display_name": "European Union — CCBE Code of Conduct, GDPR, EU AI Act & Akzo Nobel (C-550/07) Privilege Boundary",
+  "applies_globally": false,
+  "jurisdiction_codes": ["EU", "EEA", "DE", "FR", "NL", "BE", "IT", "ES", "IE"],
+  "legal_tradition": "civil_law",
+  "primary_authorities": [
+    {
+      "id": "EU-CCBE-2.3",
+      "title": "CCBE Code of Conduct for European Lawyers — Article 2.3 (Confidentiality)",
+      "provisions": ["Article 2.3.1", "Article 2.3.2", "Article 2.3.3", "Article 2.3.4"],
+      "summary": "Professional secrecy is a fundamental and primary right and duty of the lawyer, without limit in time, extending to all staff and technical tools engaged by the lawyer."
+    },
+    {
+      "id": "EU-CCBE-3.1.3-3.2",
+      "title": "CCBE Code of Conduct — Articles 3.1.3 (Competence) & 3.2 (Conflict of Interest)",
+      "provisions": ["Article 3.1.3", "Article 3.2.1", "Article 3.2.2", "Article 3.2.3"],
+      "summary": "A lawyer shall not handle a matter they are not competent to handle and must not advise, represent, or act for two or more clients in the same matter if there is a conflict or significant risk of conflict, or if confidentiality is at risk."
+    },
+    {
+      "id": "EU-CCBE-4.4",
+      "title": "CCBE Code of Conduct — Article 4.4 (False or Misleading Information)",
+      "provisions": ["Article 4.4"],
+      "summary": "A lawyer shall never knowingly give false or misleading information to the court."
+    },
+    {
+      "id": "EU-GDPR",
+      "title": "General Data Protection Regulation (Regulation (EU) 2016/679)",
+      "provisions": ["Article 5", "Article 6", "Article 9 (Special Categories)", "Article 28 (Processor DPA)", "Article 32 (Security)", "Articles 44-49 (International Transfers)"],
+      "summary": "Governs lawful processing, data minimization, Article 9 special-category protections, mandatory Article 28 processor contracts, technical security, and Chapter V international transfer safeguards."
+    },
+    {
+      "id": "EU-CJEU-AKZO-NOBEL",
+      "title": "CJEU Judgment in Akzo Nobel Chemicals Ltd and Akcros Chemicals Ltd v Commission, Case C-550/07 P (14 Sept 2010)",
+      "provisions": ["Case C-550/07 P, paras. 40-50"],
+      "summary": "Internal communications with salaried in-house lawyers do NOT enjoy EU Legal Professional Privilege (LPP) in European Commission competition/antitrust investigations because in-house counsel lack the structural independence of external EEA-enrolled lawyers."
+    },
+    {
+      "id": "EU-AI-ACT",
+      "title": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+      "provisions": ["Human Oversight", "Transparency & Risk Management"],
+      "summary": "Mandates human oversight, traceability, and transparent disclosure where AI systems assist in legal interpretation or administration-of-justice workflows."
+    }
+  ],
+  "competence_and_ai_supervision": {
+    "independent_verification_required": true,
+    "supervising_licensed_counsel_required_for_external_advice": true,
+    "rules": [
+      "CCBE Art. 3.1.3: Verify national member-state bar rules and primary EU/national texts independently.",
+      "EU AI Act human-oversight invariant: Maintain effective supervising licensed European lawyer review before any external legal reliance."
+    ]
+  },
+  "confidentiality_and_data_sovereignty": {
+    "privileged_matter_max_privacy_tier": 2,
+    "special_protected_data_max_privacy_tier": 1,
+    "informed_consent_required_for_non_zdr_ai": true,
+    "cross_border_transfer_restricted": true,
+    "cross_border_transfer_rules": [
+      "GDPR Arts. 44-49: Transfers outside the EEA require an adequacy decision, Standard Contractual Clauses (SCCs) with Transfer Impact Assessment, or Binding Corporate Rules.",
+      "GDPR Art. 28: Any external inference provider processing personal data MUST execute a compliant Data Processing Agreement with zero training/retention."
+    ],
+    "rules": [
+      "CCBE Art. 2.3: Timeless professional secrecy applies to all confidential client facts and drafts.",
+      "GDPR Art. 9 & Art. 32: Special-category personal data requires strict Tier 1 local or EEA-resident sovereign Tier 2 isolation."
+    ]
+  },
+  "conflict_rules": {
+    "same_matter_dual_representation": "disqualifying",
+    "own_interest_conflict": "disqualifying",
+    "current_client_direct_adversity": "disqualifying",
+    "former_client_substantially_related": "waivable_with_consent",
+    "affiliated_entity_default": "waivable_with_consent",
+    "written_informed_consent_required_for_waiver": true,
+    "rule_references": [
+      "CCBE Code of Conduct Article 3.2.1-3.2.3",
+      "Applicable EU Member State National Bar Conflict Rules"
+    ]
+  },
+  "candor_and_filing_rules": {
+    "zero_fabricated_authorities": true,
+    "zero_unresolved_citations_for_filing": true,
+    "fee_transparency_rules": [
+      "CCBE Art. 3.4: Fee arrangements must be fully disclosed to the client and be fair and reasonable under applicable national bar rules."
+    ],
+    "rule_references": [
+      "CCBE Code of Conduct Article 4.4",
+      "CCBE Code of Conduct Article 3.4"
+    ]
+  },
+  "unauthorized_practice_and_identity": {
+    "reserved_activities_notice": "EU Member State national statutes (e.g., German RDG, French Loi n° 71-1130) strictly restrict legal representation and protected lawyer titles (Rechtsanwalt, Avocat, Advocaat, Abogado) to admitted bar members.",
+    "prohibited_credential_claims": [
+      "Rechtsanwalt",
+      "Avocat à la Cour",
+      "Advocaat",
+      "Abogado",
+      "European Lawyer (CCBE)"
+    ],
+    "rule_references": [
+      "CCBE Code of Conduct Article 1",
+      "Member State Bar Reservation Statutes (e.g., DE RDG, FR Loi 71-1130)"
+    ]
+  },
+  "special_privilege_boundaries": [
+    {
+      "id": "eu_akzo_nobel_in_house_privilege",
+      "authority": "CJEU Akzo Nobel Chemicals Ltd and Akcros Chemicals Ltd v Commission, Case C-550/07 P",
+      "applies_when": "In-house legal counsel memos or competition/antitrust regulatory inquiries in the EU",
+      "warning": "CRITICAL PRIVILEGE BOUNDARY (Akzo Nobel, C-550/07): Communications with salaried in-house counsel are NOT protected by EU Legal Professional Privilege in European Commission competition investigations. Engage external independent EEA-admitted counsel to establish EU LPP."
+    }
+  ]
+}

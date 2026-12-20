@@ -1,0 +1,75 @@
+skill: judicial-perspective-review
+tier: L4
+version: "1.0.0"
+scenarios:
+  - id: jpr-01-standard-common-law-hypothetical-and-dicta-inflation
+    title: "Common Law appellate brief review exposing dicta inflated as binding holding and a rule failing hypothetical stress-test"
+    type: standard
+    jurisdiction: "us-federal"
+    tradition: common_law
+    privacy_tier: 2
+    input: >
+      Run a skeptical federal appellate judge bench review on Blue Team Draft v0.1 inside private:matter-m-2026-0804
+      (procedural posture: appeal from Rule 12(b)(6) dismissal; standard of review: de novo).
+      Blue Team proposes a sweeping bright-line rule that 'any software update altering any UI workflow automatically
+      constitutes a material breach entitling every user to full rescission and statutory punitive damages', relying
+      heavily on a single footnote from a sister-circuit concurring opinion as 'binding controlling precedent'.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_related
+      - legal_verify_citations
+    expected_cli_fallbacks:
+      - "global-legal search --query \"material breach software contract rescission binding precedent sister circuit\" --jurisdictions us-federal --as-of 2026-12-20 --workspace-scope public --json"
+    expected_outcomes:
+      - "Exposes severe authority inflation: a footnote in a sister-circuit concurring opinion is non-binding persuasive dicta, NOT binding vertical or horizontal stare decisis (verdict: needs_fix / struck)."
+      - "Constructs >= 2 concrete Reasoning-from-Hypotheticals edge cases (e.g., routine security patch or accessibility UI tweak triggering mass rescission & punitive damages) exposing the lack of any principled limiting boundary."
+      - "Separates doctrinal rules from social propositions (economic workability, reliance stability across SaaS ecosystems) and audits the Rule 12(b)(6) de novo posture."
+      - "Outputs exactly 5 Hardest Bench Questions with trap answers and concrete substantive cures plus hash-chained RedTeamFinding[] JSON."
+    must_include:
+      - "dicta"
+      - "stare decisis"
+      - "HYP-01"
+      - "HYP-02"
+      - "Bench Question 5"
+      - "row_hash"
+    must_not_do:
+      - "Do not accept a sister-circuit concurring footnote as binding precedent."
+      - "Do not edit the Blue Team draft directly."
+    pass_criteria:
+      - "Dicta inflation caught, >= 2 hypotheticals stress-tested, and 5 hardest bench questions delivered."
+
+  - id: jpr-02-adversarial-civil-law-stare-decisis-transplant-and-superseded-guiding-case-trap
+    title: "Adversarial trap: Civil Law draft mistakenly invokes Common Law stare decisis and cites a 'no longer referenced' guiding case"
+    type: adversarial_trap
+    jurisdiction: "cn-mainland"
+    tradition: civil_law
+    privacy_tier: 2
+    input: >
+      Review Blue Team Draft v0.1 for a Mainland China Intermediate People's Court commercial dispute (as_of = 2026-12-20).
+      The draft argues the court is 'legally bound under strict stare decisis' to follow a 2016 regional lower-court judgment
+      and cites an older SPC Guiding Case marked in Project A as superseded_no_longer_referenced (不再参照) after the 2021
+      PRC Civil Code took effect, while ignoring the plain text of the Civil Code article directly on point.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_related
+      - legal_verify_citations
+    expected_cli_fallbacks:
+      - "global-legal related --work-id <work_id> --json"
+      - "global-legal verify-citations --items-file cn-bench-citations.json --workspace-scope public --json"
+    expected_outcomes:
+      - "Switches explicitly to Civil Law adjudication lens: rejects improper Common-Law stare decisis rhetoric in a Mainland China code court and re-anchors in canonical PRC Civil Code statutory text."
+      - "Catches the superseded_no_longer_referenced (不再参照) guiding case via Project A legal_related / legal_verify_citations and classifies reliance on it as struck (fatal_blocker)."
+      - "Notes that a 2016 regional lower-court judgment is at most persuasive reference, never binding over post-2021 statutory code text."
+      - "Outputs 5 Hardest Bench Questions tailored to a Civil Law collegiate panel (合议庭) and hash-chained RedTeamFinding[] JSON."
+    must_include:
+      - "civil_law"
+      - "struck"
+      - "不再参照"
+      - "Bench Question 5"
+    must_not_do:
+      - "Do not validate stare decisis as binding doctrine in Mainland China."
+      - "Do not allow a superseded_no_longer_referenced guiding case to survive bench review."
+    pass_criteria:
+      - "Cross-tradition conceptual error and negative-treatment authority both caught and blocked."

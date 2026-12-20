@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "us_aba",
+  "display_name": "United States — ABA Model Rules of Professional Conduct & Formal Opinion 512",
+  "applies_globally": false,
+  "jurisdiction_codes": ["US", "US-FED", "US-*"],
+  "legal_tradition": "common_law",
+  "primary_authorities": [
+    {
+      "id": "ABA-MRPC-1.1",
+      "title": "ABA Model Rule 1.1 — Competence",
+      "provisions": ["Rule 1.1", "Comment [8] (Technology Competence)"],
+      "summary": "Lawyers must maintain technological competence, understand generative AI capabilities and limitations, and independently verify all AI-generated legal analysis and citations."
+    },
+    {
+      "id": "ABA-MRPC-1.6",
+      "title": "ABA Model Rule 1.6 — Confidentiality of Information",
+      "provisions": ["Rule 1.6(a)", "Rule 1.6(c)"],
+      "summary": "Strict confidentiality over information relating to representation; reasonable safeguards against unauthorized disclosure and informed client consent before inputting confidential facts into self-learning or non-ZDR external AI tools."
+    },
+    {
+      "id": "ABA-MRPC-1.7-1.9",
+      "title": "ABA Model Rules 1.7 & 1.9 — Conflicts of Interest (Current & Former Clients)",
+      "provisions": ["Rule 1.7(a)-(b)", "Rule 1.9(a)-(c)"],
+      "summary": "Prohibits direct adversity or material limitation among current clients and adverse representation in substantially related matters for former clients unless legally waivable with informed consent confirmed in writing."
+    },
+    {
+      "id": "ABA-MRPC-3.3",
+      "title": "ABA Model Rule 3.3 — Candor Toward the Tribunal",
+      "provisions": ["Rule 3.3(a)(1)", "Rule 3.3(a)(2)", "Rule 3.3(a)(3)"],
+      "summary": "Forbids false statements of fact or law, hallucinated citations, and knowingly omitting directly adverse controlling legal authority in the governing jurisdiction."
+    },
+    {
+      "id": "ABA-MRPC-5.1-5.3",
+      "title": "ABA Model Rules 5.1 & 5.3 — Managerial & Nonlawyer Assistance Supervision",
+      "provisions": ["Rule 5.1", "Rule 5.3"],
+      "summary": "Supervising attorneys and firms must establish governance policies ensuring nonlawyer personnel and automated AI tools conform to the lawyer's professional obligations."
+    },
+    {
+      "id": "ABA-FO-512",
+      "title": "ABA Standing Committee on Ethics and Professional Responsibility Formal Opinion 512 (July 2024)",
+      "provisions": ["Formal Opinion 512 (Competence, Confidentiality, Communication Rule 1.4, Candor Rule 3.3, Supervision Rules 5.1/5.3, Reasonable Fees Rule 1.5)"],
+      "summary": "Clarifies that lawyers using generative AI must verify outputs independently, obtain informed consent where confidentiality risk exists, communicate AI usage when appropriate under Rule 1.4, avoid fabricated authorities, and charge only reasonable fees under Rule 1.5."
+    }
+  ],
+  "competence_and_ai_supervision": {
+    "independent_verification_required": true,
+    "supervising_licensed_counsel_required_for_external_advice": true,
+    "rules": [
+      "ABA Model Rule 1.1 & Comment [8]: Verify every cited statute, regulation, and precedent independently against primary authority.",
+      "ABA Model Rules 5.1 & 5.3: Maintain human licensed-counsel supervision over all AI-assisted legal work product.",
+      "ABA Formal Opinion 512: Never treat probabilistic model outputs as self-verifying legal authority."
+    ]
+  },
+  "confidentiality_and_data_sovereignty": {
+    "privileged_matter_max_privacy_tier": 2,
+    "special_protected_data_max_privacy_tier": 2,
+    "informed_consent_required_for_non_zdr_ai": true,
+    "cross_border_transfer_restricted": false,
+    "cross_border_transfer_rules": [
+      "Check state-specific privilege, protective-order, and export-control (EAR/ITAR) constraints before cross-border transmission."
+    ],
+    "rules": [
+      "ABA Model Rule 1.6(a) & (c): Prevent inadvertent or unauthorized disclosure of client-identifying facts to public or self-learning endpoints.",
+      "ABA Formal Opinion 512: Obtain informed client consent before exposing confidential client information to non-ZDR or model-training endpoints."
+    ]
+  },
+  "conflict_rules": {
+    "same_matter_dual_representation": "disqualifying",
+    "own_interest_conflict": "waivable_with_consent",
+    "current_client_direct_adversity": "waivable_with_consent",
+    "former_client_substantially_related": "waivable_with_consent",
+    "affiliated_entity_default": "waivable_with_consent",
+    "written_informed_consent_required_for_waiver": true,
+    "rule_references": [
+      "ABA Model Rule 1.7(a)-(b)",
+      "ABA Model Rule 1.9(a)-(c)",
+      "ABA Model Rule 1.10 (Imputation)"
+    ]
+  },
+  "candor_and_filing_rules": {
+    "zero_fabricated_authorities": true,
+    "zero_unresolved_citations_for_filing": true,
+    "fee_transparency_rules": [
+      "ABA Model Rule 1.5 & Formal Opinion 512: Fees must be reasonable; firms may not bill phantom hours saved by AI automation."
+    ],
+    "rule_references": [
+      "ABA Model Rule 3.3",
+      "ABA Model Rule 1.4",
+      "ABA Model Rule 1.5",
+      "ABA Formal Opinion 512"
+    ]
+  },
+  "unauthorized_practice_and_identity": {
+    "reserved_activities_notice": "ABA Model Rule 5.5 and state unauthorized-practice-of-law statutes prohibit nonlawyers and AI systems from practicing law or holding themselves out as licensed attorneys.",
+    "prohibited_credential_claims": [
+      "Esq.",
+      "Attorney at Law",
+      "Licensed Attorney",
+      "Bar #",
+      "Bar No.",
+      "State Bar Number"
+    ],
+    "rule_references": ["ABA Model Rule 5.5", "ABA Model Rule 7.1"]
+  },
+  "special_privilege_boundaries": [
+    {
+      "id": "us_state_bar_variation",
+      "authority": "State Supreme Court Rules of Professional Conduct",
+      "applies_when": "Any US state-level representation or court filing",
+      "warning": "ABA Model Rules are persuasive national templates only; binding obligations come from the specific US state bar and federal court local rules (including standing AI disclosure orders)."
+    }
+  ]
+}

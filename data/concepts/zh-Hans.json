@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "zh-Hans",
+  "concepts": [
+    {
+      "id": "lease.lessor",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "actor",
+      "surfaces": ["房东", "房主", "业主", "出租人", "二房东"],
+      "statutory": ["出租人", "房屋出租人"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["lessor", "landlord"],
+        "de": ["Vermieter"],
+        "ja": ["賃貸人"],
+        "fr": ["bailleur"],
+        "es": ["arrendador"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "lease.lessee",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "actor",
+      "surfaces": ["租客", "租户", "房客", "承租人"],
+      "statutory": ["承租人", "房屋承租人"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["lessee", "tenant"],
+        "de": ["Mieter"],
+        "ja": ["賃借人"],
+        "fr": ["locataire"],
+        "es": ["arrendatario"]
+      },
+      "weight": 0.85
+    },
+    {
+      "id": "lease.housing",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "object",
+      "surfaces": ["租房", "住房租赁", "商品房屋租赁", "房屋租赁", "租赁合同", "出租房"],
+      "statutory": ["房屋租赁", "住房租赁", "租赁合同", "城镇房屋"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["residential lease", "housing tenancy"],
+        "de": ["Wohnraummietverhältnis", "Mietvertrag"],
+        "ja": ["建物賃貸借", "借地借家法"],
+        "fr": ["bail d'habitation"],
+        "es": ["arrendamiento de vivienda"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "lease.term",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "condition",
+      "surfaces": ["租期内", "合同期内", "租赁期内", "租赁期限内", "租赁期间"],
+      "statutory": ["房屋租赁合同期内", "租赁期限", "合同期限"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["lease term", "during the lease"],
+        "de": ["Mietzeit", "Mietverhältnis"],
+        "ja": ["賃貸借の期間"],
+        "fr": ["durée du bail"],
+        "es": ["plazo del arrendamiento"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "consent.absent",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "condition",
+      "surfaces": ["单方面", "单方", "未经同意", "擅自", "强行", "未协商"],
+      "statutory": ["单方", "未经同意", "协商一致", "不得单方面"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unilateral", "without consent", "mutual agreement"],
+        "de": ["einseitig", "Zustimmung"],
+        "ja": ["一方的", "同意なく", "合意"],
+        "fr": ["unilatéral", "accord des parties"],
+        "es": ["unilateral", "acuerdo de las partes"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "tax.rent_income",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "object",
+      "surfaces": ["房产税", "租赁税", "个人所得税", "租金纳税"],
+      "statutory": ["财产租赁所得", "房产税"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["rental income tax"]
+      },
+      "weight": 0.8
+    },
+    {
+      "id": "rent.increase",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "act",
+      "surfaces": ["涨租", "加房租", "房租涨价", "涨房租", "提租", "提高租金"],
+      "statutory": ["提高租金水平", "租金", "变更合同", "不得单方面随意提高租金水平"],
+      "requires_any": ["lease.term", "lease.lessor", "lease.housing", "consent.absent"],
+      "excludes": ["tax.rent_income"],
+      "translations": {
+        "en": ["rent increase", "raise rent"],
+        "de": ["Mieterhöhung", "ortsübliche Vergleichsmiete", "Zustimmung"],
+        "ja": ["建物の借賃", "賃料", "増減請求"],
+        "fr": ["révision du loyer", "loyer"],
+        "es": ["actualización de la renta", "renta"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "employment.employer",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "actor",
+      "surfaces": ["用人单位", "公司", "老板", "单位", "企业"],
+      "statutory": ["用人单位"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["employer"],
+        "de": ["Arbeitgeber"],
+        "ja": ["使用者"]
+      },
+      "weight": 0.85
+    },
+    {
+      "id": "employment.employee",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "actor",
+      "surfaces": ["员工", "劳动者", "打工人", "职员"],
+      "statutory": ["劳动者"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["employee", "worker"],
+        "de": ["Arbeitnehmer"],
+        "ja": ["労働者"]
+      },
+      "weight": 0.85
+    },
+    {
+      "id": "employment.dismissal",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "act",
+      "surfaces": ["末位淘汰", "违法辞退", "辞退", "开除", "解雇", "单方解除劳动合同", "暴力裁员"],
+      "statutory": ["解除劳动合同", "违法解除劳动合同", "用人单位解除劳动合同"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unfair dismissal", "termination of employment"],
+        "de": ["Kündigung", "Kündigungsschutz"],
+        "ja": ["解雇", "解雇権濫用"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "employment.remedy_2n",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "remedy",
+      "surfaces": ["2N", "二倍赔偿", "双倍赔偿", "赔偿金", "经济补偿", "N+1"],
+      "statutory": ["赔偿金", "经济补偿标准二倍", "经济补偿", "继续履行"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["severance compensation", "reinstatement"],
+        "de": ["Abfindung"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "privacy.personal_info",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "object",
+      "surfaces": ["个人信息", "隐私权", "隐私", "客户数据", "用户数据", "敏感个人信息"],
+      "statutory": ["个人信息", "隐私权", "个人信息处理者", "私密信息"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["personal data", "privacy"],
+        "de": ["personenbezogene Daten", "Datenschutz"],
+        "fr": ["données à caractère personnel"],
+        "es": ["datos personales"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "privacy.erasure_or_transfer",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "act",
+      "surfaces": ["数据出境", "跨境传输", "传到境外", "删数据", "删除个人信息", "删除权", "撤回同意"],
+      "statutory": ["向境外提供个人信息", "安全评估", "标准合同", "删除"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["erasure", "international data transfer"],
+        "de": ["Löschung", "Drittlandübermittlung"],
+        "fr": ["droit à l'effacement"],
+        "es": ["derecho de supresión"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "consumer.defect_fraud",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "object",
+      "surfaces": ["过期食品", "问题食品", "食品安全", "消费欺诈", "假货"],
+      "statutory": ["不符合食品安全标准的食品", "欺诈行为", "消费者权益"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["food safety defect", "consumer fraud"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "consumer.punitive_remedy",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "remedy",
+      "surfaces": ["退一赔十", "十倍赔偿", "退一赔三", "三倍赔偿", "惩罚性赔偿"],
+      "statutory": ["惩罚性赔偿", "价款十倍", "增加赔偿", "三倍"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["punitive damages"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "contract.force_majeure",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "condition",
+      "surfaces": ["不可抗力", "情势变更", "基础条件重大变化", "商业风险"],
+      "statutory": ["不可抗力", "基础条件", "重大变化", "重新协商"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["force majeure", "change of circumstances"],
+        "de": ["Störung der Geschäftsgrundlage", "höhere Gewalt"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "corporate.shareholder",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "actor",
+      "surfaces": ["小股东", "异议股东", "股东知情权", "股东"],
+      "statutory": ["股东", "股东知情权", "有限责任公司股东"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["minority shareholder", "shareholder rights"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "corporate.inspection_buyout",
+      "locale": "zh-Hans",
+      "jurisdictions": ["cn-mainland"],
+      "role": "remedy",
+      "surfaces": ["查账", "查阅会计账簿", "股权回购", "退股", "压迫小股东"],
+      "statutory": ["查阅", "会计账簿", "请求公司收购其股权", "财务会计报告"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["inspection of books and records", "shareholder buyout"]
+      },
+      "weight": 0.95
+    }
+  ],
+  "issues": [
+    {
+      "id": "lease.rent_change",
+      "all_of": ["rent.increase"],
+      "any_of": ["lease.term", "lease.lessor", "lease.housing", "consent.absent"],
+      "slots": [
+        { "id": "agreement", "issue_id": "lease.rent_change", "role": "governing_contract_rule", "limit": 3, "required": true },
+        { "id": "direct_price_rule", "issue_id": "lease.rent_change", "role": "administrative_direct_restriction", "limit": 2, "required": true },
+        { "id": "payment_time", "issue_id": "lease.rent_change", "role": "rent_payment_and_default_trap", "limit": 2, "required": false },
+        { "id": "expiry", "issue_id": "lease.rent_change", "role": "indefinite_lease_and_renewal_context", "limit": 3, "required": false },
+        { "id": "housing_scope", "issue_id": "lease.rent_change", "role": "state_council_regulation_scope", "limit": 3, "required": true },
+        { "id": "court_scope", "issue_id": "lease.rent_change", "role": "spc_judicial_interpretation_scope", "limit": 3, "required": true }
+      ],
+      "title_keys": [
+        "中华人民共和国民法典",
+        "住房租赁条例",
+        "商品房屋租赁管理办法",
+        "最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释"
+      ],
+      "missing_facts": [
+        "city_and_local_rules",
+        "urban_or_rural_housing_category",
+        "written_lease_and_fixed_term_duration",
+        "rent_adjustment_or_escalation_clause",
+        "tenant_consent_status",
+        "event_or_as_of_date"
+      ],
+      "statutory_anchors": [
+        "中华人民共和国民法典 第四百六十五条",
+        "中华人民共和国民法典 第五百零九条",
+        "中华人民共和国民法典 第五百三十三条",
+        "中华人民共和国民法典 第五百四十三条",
+        "中华人民共和国民法典 第七百零三条",
+        "中华人民共和国民法典 第七百零七条",
+        "中华人民共和国民法典 第七百二十一条",
+        "中华人民共和国民法典 第七百二十二条",
+        "中华人民共和国民法典 第七百二十五条",
+        "中华人民共和国民法典 第七百三十条",
+        "中华人民共和国民法典 第七百三十四条",
+        "住房租赁条例 第二条",
+        "住房租赁条例 第六条",
+        "住房租赁条例 第九条",
+        "住房租赁条例 第二十九条",
+        "住房租赁条例 第四十九条",
+        "住房租赁条例 第五十条",
+        "商品房屋租赁管理办法 第二条",
+        "商品房屋租赁管理办法 第七条",
+        "商品房屋租赁管理办法 第九条",
+        "商品房屋租赁管理办法 第二十五条",
+        "商品房屋租赁管理办法 第二十六条",
+        "商品房屋租赁管理办法 第二十七条",
+        "法释〔2020〕17号 第一条",
+        "法释〔2020〕17号 第二条",
+        "法释〔2020〕17号 第三条",
+        "法释〔2020〕17号 第五条",
+        "法释〔2020〕17号 第十六条"
+      ]
+    },
+    {
+      "id": "employment.wrongful_dismissal",
+      "all_of": ["employment.dismissal"],
+      "any_of": ["employment.employer", "employment.employee", "employment.remedy_2n", "consent.absent"],
+      "slots": [
+        { "id": "dismissal_grounds", "issue_id": "employment.wrongful_dismissal", "role": "statutory_grounds", "limit": 3, "required": true },
+        { "id": "remedy_2n", "issue_id": "employment.wrongful_dismissal", "role": "illegal_termination_remedy", "limit": 2, "required": true }
+      ],
+      "title_keys": ["中华人民共和国劳动合同法"],
+      "missing_facts": [
+        "years_of_service_and_average_monthly_wage",
+        "written_termination_notice_ground",
+        "arbitration_limitation_date_1_year"
+      ],
+      "statutory_anchors": [
+        "中华人民共和国劳动合同法 第三十九条",
+        "中华人民共和国劳动合同法 第四十条",
+        "中华人民共和国劳动合同法 第四十七条",
+        "中华人民共和国劳动合同法 第四十八条",
+        "中华人民共和国劳动合同法 第八十七条"
+      ]
+    },
+    {
+      "id": "privacy.pipl_data_transfer",
+      "all_of": ["privacy.personal_info"],
+      "any_of": ["privacy.erasure_or_transfer"],
+      "slots": [
+        { "id": "civil_privacy", "issue_id": "privacy.pipl_data_transfer", "role": "civil_code_privacy", "limit": 3, "required": true },
+        { "id": "pipl_transfer_erasure", "issue_id": "privacy.pipl_data_transfer", "role": "pipl_rule", "limit": 3, "required": true }
+      ],
+      "title_keys": ["中华人民共和国民法典", "中华人民共和国个人信息保护法"],
+      "missing_facts": [
+        "data_volume_and_sensitivity_category",
+        "destination_country_and_recipient_role",
+        "separate_consent_obtained"
+      ],
+      "statutory_anchors": [
+        "中华人民共和国民法典 第一千零三十二条",
+        "中华人民共和国民法典 第一千零三十三条",
+        "中华人民共和国民法典 第一千零三十四条",
+        "中华人民共和国个人信息保护法 第三十八条",
+        "中华人民共和国个人信息保护法 第四十七条"
+      ]
+    },
+    {
+      "id": "consumer.punitive_damages",
+      "all_of": ["consumer.punitive_remedy"],
+      "any_of": ["consumer.defect_fraud"],
+      "slots": [
+        { "id": "punitive_rule", "issue_id": "consumer.punitive_damages", "role": "statutory_punitive_damages", "limit": 3, "required": true }
+      ],
+      "title_keys": ["中华人民共和国食品安全法", "中华人民共和国消费者权益保护法"],
+      "missing_facts": ["purchase_receipt_and_product_category", "actual_loss_and_merchant_knowledge"],
+      "statutory_anchors": [
+        "中华人民共和国食品安全法 第一百四十八条",
+        "中华人民共和国消费者权益保护法 第五十五条"
+      ]
+    },
+    {
+      "id": "contract.force_majeure_hardship",
+      "all_of": ["contract.force_majeure"],
+      "any_of": ["lease.housing", "lease.term"],
+      "slots": [
+        { "id": "hardship_rule", "issue_id": "contract.force_majeure_hardship", "role": "change_of_circumstances", "limit": 3, "required": true }
+      ],
+      "title_keys": ["中华人民共和国民法典"],
+      "missing_facts": ["foreseeability_at_contracting", "commercial_risk_allocation_clause"],
+      "statutory_anchors": [
+        "中华人民共和国民法典 第一百八十条",
+        "中华人民共和国民法典 第五百三十三条",
+        "中华人民共和国民法典 第五百六十三条",
+        "中华人民共和国民法典 第五百九十条"
+      ]
+    },
+    {
+      "id": "corporate.shareholder_rights",
+      "all_of": ["corporate.shareholder"],
+      "any_of": ["corporate.inspection_buyout"],
+      "slots": [
+        { "id": "inspection_right", "issue_id": "corporate.shareholder_rights", "role": "books_inspection", "limit": 2, "required": true },
+        { "id": "buyout_remedy", "issue_id": "corporate.shareholder_rights", "role": "dissenting_shareholder_buyout", "limit": 2, "required": false }
+      ],
+      "title_keys": ["中华人民共和国公司法"],
+      "missing_facts": ["company_form_llc_or_joint_stock", "shareholding_percentage_and_purpose"],
+      "statutory_anchors": [
+        "中华人民共和国公司法 第五十七条",
+        "中华人民共和国公司法 第八十九条",
+        "中华人民共和国公司法 第一百一十条"
+      ]
+    }
+  ]
+}

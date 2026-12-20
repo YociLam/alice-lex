@@ -1,0 +1,2385 @@
+{
+  "schema_version": "1.0.0",
+  "matrix_id": "global_legal_source_capability_matrix_v1",
+  "generated_utc": "2026-12-20T18:00:00Z",
+  "consolidated_from": [
+    "docs/audit/reuse-decision.md",
+    "data/probes/reuse-probe-evidence.json",
+    "data/probes/cn-probes.json",
+    "data/fixtures/cn/PROVENANCE.json",
+    "data/probes/global-probes.json",
+    "data/fixtures/global/PROVENANCE.json",
+    "data/probes/regional-probes.json",
+    "data/fixtures/regional/PROVENANCE.json",
+    "data/probes/regional-wave2-probes.json",
+    "data/fixtures/regional-wave2/PROVENANCE.json",
+    "data/registry/global_source_catalog_v0_2.json",
+    "docs/architecture/online-corpus-and-lightweight-index.md"
+  ],
+  "honesty_policy": "Every source carries independent capability dimensions (never collapsed into a single score) and an honest lifecycle_status derived strictly from verified probe receipts. Unprobed regional sources remain strictly 'discovered' with probe_date=null and tested_doc_types=[]. Access blockers, robots.txt bans, Content-Signal reservations, history-mode ceilings, and separated text/database/editorial rights are explicitly preserved.",
+  "summary": {
+    "total_sources": 41,
+    "counts_by_lifecycle_status": {
+      "live_probe_passed": 24,
+      "adapter_implemented": 3,
+      "access_blocked": 7,
+      "documentation_reviewed": 5,
+      "discovered": 2
+    },
+    "counts_by_region": {
+      "Asia": 13,
+      "Europe": 5,
+      "North America": 3,
+      "International": 2,
+      "Global": 3,
+      "Africa": 4,
+      "Latin America & Caribbean": 5,
+      "Middle East": 3,
+      "Oceania": 3
+    },
+    "counts_by_ingestion_gate": {
+      "restricted_by_robots_txt": 6,
+      "permitted_with_polite_rate_limiting_and_attribution": 18,
+      "permitted_with_attribution_and_editorial_rights_separation": 3,
+      "permitted_with_api_key": 3,
+      "permitted_open": 1,
+      "blocked_by_authentication_and_database_copyright": 1,
+      "blocked_by_authentication": 2,
+      "secondary_reference_only": 2,
+      "unverified_pending_probe": 5
+    }
+  },
+  "sources": [
+    {
+      "source_id": "CN_NPC",
+      "name": "National Laws and Regulations Database (国家法律法规数据库)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "全国人民代表大会常务委员会办公厅",
+      "corpus_focus": "Constitution, national laws, administrative regulations, supervision regulations, local regulations, and judicial interpretations",
+      "source_url": "https://flk.npc.gov.cn/",
+      "documentation_url": "https://www.ljxq.gov.cn/bm/qsfj/zwgk/zfxxgkml/jczwgk/ggflfwly/zxcxsbfw/202602/t20260226_15457655.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/cn-probes.json",
+      "fixture_refs": [
+        "data/fixtures/cn/npc/raw_robots.txt",
+        "data/fixtures/cn/npc/raw_aggregateData.json",
+        "data/fixtures/cn/npc/raw_search_company_law.json",
+        "data/fixtures/cn/npc/raw_flfgDetails_civil_code.json",
+        "data/fixtures/cn/npc/raw_flfgDetails_company_law_2023.json",
+        "data/fixtures/cn/npc/raw_civil_code_20200528.docx",
+        "data/fixtures/cn/npc/parsed_civil_code_sample.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "public_json_api_blocked_for_automated_crawling_by_robots_txt",
+        "metadata": "json_flfgDetails_bbbs_gbrq_sxrq_sxx_lsyg_xgzl",
+        "full_text": "presigned_obs_docx_pdf_ofd_with_toc_in_flfgDetails",
+        "anchors": "bbbs_version_id_and_toc_node_uuid_article_labels",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "gbrq (promulgation/publication date) and sxrq (effective date) separate in JSON; enactment date/session embedded in DOCX header; pre-digitization revisions not guaranteed",
+        "legislative_status": "sxx_enum_verified_1_repealed_2_amended_3_in_force_4_not_yet_in_force",
+        "citations": "bbbs_detail_url_and_xgzl_related_legislative_documents",
+        "freshness_updates": "official_dynamic_portal_electronic_text_disclaimer_cite_standard_gazette_on_conflict",
+        "authentication": "none_for_read_endpoints_wangsu_waf_and_honeypot_observed",
+        "rights": {
+          "license_evidence_url": "https://flk.npc.gov.cn/robots.txt",
+          "text_rights": "Official PRC laws/regulations excluded from copyright under PRC Copyright Law Art. 5(1).",
+          "database_rights": "Footer claims '版权所有：全国人大常委会办公厅'; robots.txt explicitly forbids automated tools/scripts/crawlers from collecting or copying site data.",
+          "editorial_rights": "Platform TOC metadata, taxonomy trees, and database index compilation controlled by NPC Standing Committee Office.",
+          "robots_txt_policy": "HTTP 200: User-agent: * / Disallow: / (#禁止使用任何自动化工具、脚本、爬虫程序采集或复制网站数据)"
+        },
+        "observed_coverage_dates": {
+          "from": "2013-12-28",
+          "to": "2027-01-01",
+          "note": "Verified Civil Code (2020-05-28/2021-01-01), Company Law 3 versions (2013/2018/2023), prospective Trademark Law (effective 2027-01-01); pre-2013 Company Law revisions absent."
+        },
+        "tested_doc_types": [
+          "national_statute_docx",
+          "statute_detail_json_toc",
+          "multi_version_lsyg_chain",
+          "repealed_and_prospective_search_hits"
+        ],
+        "caveats": [
+          "Automated live crawling or mirroring of flk.npc.gov.cn is prohibited without explicit official authorization due to robots.txt Disallow: / and hidden honeypot link (/ics/cpf/hlink123939).",
+          "Phase 1 local storage operates strictly on SHA-256-verified fixture contracts (fixture_backed=true).",
+          "Site disclaimer directs citing the statutory standard text (e.g., NPC Standing Committee Gazette) if any electronic discrepancy exists."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_MOJ_REGULATIONS",
+      "name": "Ministry of Justice Administrative Regulations Platform (国家行政法规库)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "中华人民共和国司法部",
+      "corpus_focus": "State Council administrative regulations (current consolidated catalog + historical revision timeline for active regulations)",
+      "source_url": "https://xzfg.moj.gov.cn/",
+      "documentation_url": "https://xzfg.moj.gov.cn/",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/cn-probes.json",
+      "fixture_refs": [
+        "data/fixtures/cn/moj/raw_detail_lawid_1852.html",
+        "data/fixtures/cn/moj/raw_detail_lawid_324.html",
+        "data/fixtures/cn/moj/raw_detail_lawid_1146.html",
+        "data/fixtures/cn/moj/raw_lawid_1852.docx",
+        "data/fixtures/cn/moj/parsed_jiedu_tiaoli_sample.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "server_rendered_html_SearchTitleFront_and_SearchFront_public",
+        "metadata": "html_catalog_and_detail_LawID_publish_effective_dates_lsyg_timeline",
+        "full_text": "server_rendered_article_html_plus_direct_docx_and_pdf_downloads",
+        "anchors": "integer_LawID_per_version_and_chinese_article_labels",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Catalog exposes publish date (公布日期) and effective date (施行日期); historical detail pages highlight active revision date via span.month-title.on; decree numbers embedded in preamble",
+        "legislative_status": "catalog_filters_in_force_only_historical_status_inferred_from_lsyg_timeline_position",
+        "citations": "LawID_canonical_url_and_state_council_decree_numbers",
+        "freshness_updates": "official_dynamic_compilation_synchronized_with_gov_cn_and_moj",
+        "authentication": "none_alibaba_cloud_waf_acw_tc_cookie_observed_polite_rate_limit_required",
+        "rights": {
+          "license_evidence_url": "https://xzfg.moj.gov.cn/",
+          "text_rights": "State Council administrative regulations excluded from copyright under PRC Copyright Law Art. 5(1).",
+          "database_rights": "Footer states '中华人民共和国司法部 版权所有'; no robots.txt restriction observed (HTTP 404); polite rate limiting and source attribution required.",
+          "editorial_rights": "Site UI, compilation structure, and portal assets belong to Ministry of Justice.",
+          "robots_txt_policy": "HTTP 404 (no robots.txt present)"
+        },
+        "observed_coverage_dates": {
+          "from": "2011-06-26",
+          "to": "2026-10-29",
+          "note": "604 active administrative regulations in catalog; 《戒毒条例》 verified across 3 LawIDs (1146 [2011], 324 [2018], 1852 [2026]). Wholly repealed regulations are absent from the 604-item catalog."
+        },
+        "tested_doc_types": [
+          "administrative_regulation_html",
+          "administrative_regulation_docx",
+          "multi_version_lsyg_html_timeline"
+        ],
+        "caveats": [
+          "Individual historical detail pages do not display an explicit '已修改' badge; version currency MUST be determined by checking whether the active timeline tab (span.month-title.on) is the latest date in 历史沿革.",
+          "Wholly repealed administrative regulations are absent from the default 604-item catalog (4-item delta vs CN_NPC aggregateData 608 count)."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_SPC_CASE_LIBRARY",
+      "name": "Supreme People's Court Case Database (人民法院案例库)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official court",
+      "publisher_name": "中华人民共和国最高人民法院",
+      "corpus_focus": "Curated Guiding Cases (指导性案例) and Reference Cases (参考案例) inside rmfyalk.court.gov.cn",
+      "source_url": "https://rmfyalk.court.gov.cn/",
+      "documentation_url": "https://www.court.gov.cn/zixun/xiangqing/426222.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "blocked_by_authentication_and_database_copyright",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/cn-probes.json",
+      "fixture_refs": [
+        "data/fixtures/cn/spc/raw_rmfyalk_banquan.html",
+        "data/fixtures/cn/spc/raw_rmfyalk_indexTongji.json",
+        "data/fixtures/cn/spc/raw_rmfyalk_search_401.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_mandatory_spc_oauth2_sso_json_code_401",
+        "metadata": "blocked_only_aggregate_counter_indexTongji_5715_public",
+        "full_text": "blocked_mandatory_login_json_code_401",
+        "anchors": "unverified_live_frontend_references_albh_and_cpws_al_ajzh",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "unknown",
+        "date_semantics": "Frontend declares cprq (裁判日期); live case records unreadable anonymously due to 401 login gate",
+        "legislative_status": "unverified_live_due_to_401",
+        "citations": "unverified_live_due_to_401",
+        "freshness_updates": "aggregate_counter_updated_monthly_currMonth_2026-12",
+        "authentication": "mandatory_spc_oauth2_sso_account_court_gov_cn_client_id_CBS_FYALK_0",
+        "rights": {
+          "license_evidence_url": "https://rmfyalk.court.gov.cn/banquan.html",
+          "text_rights": "Underlying judicial judgments are official documents under PRC Copyright Law Art. 5(1), NOT directly retrievable anonymously here.",
+          "database_rights": "https://rmfyalk.court.gov.cn/banquan.html explicitly asserts PRC Copyright Law and international treaty copyright protection over the 人民法院案例库 database.",
+          "editorial_rights": "Curated 裁判要旨, case editing, indexing, and compilation are protected editorial works asserted by SPC.",
+          "robots_txt_policy": "HTTP 500 Internal Server Error"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": "2026-12",
+          "note": "Anonymous indexTongji reports allCount=5715 (currMonth=2026-12), but zero case records are accessible without login."
+        },
+        "tested_doc_types": [
+          "portal_copyright_statement_html",
+          "aggregate_counter_json",
+          "anonymous_search_401_blocker_receipt"
+        ],
+        "caveats": [
+          "Do NOT automate login or scrape rmfyalk.court.gov.cn; split from public CN_SPC_GUIDING_CASES channel.",
+          "All case search/detail endpoints return HTTP 200 with JSON code 401 ('未登录' / '用户未登录！').",
+          "Database compilation copyright is explicitly asserted on /banquan.html."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_SPC_GUIDING_CASES",
+      "name": "Supreme People's Court Public Guiding Cases & Notices (最高人民法院官网指导性案例)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official court",
+      "publisher_name": "中华人民共和国最高人民法院",
+      "corpus_focus": "Public SPC Guiding Cases (指导性案例) and official judicial notices including 不再参照 supersession notices on www.court.gov.cn",
+      "source_url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+      "documentation_url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+      "priority": "P0",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_attribution_and_editorial_rights_separation",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/cn-probes.json",
+      "fixture_refs": [
+        "data/fixtures/cn/spc/raw_court_guiding_case_279.html",
+        "data/fixtures/cn/spc/raw_court_guiding_repeal_notice_2026_119.html",
+        "data/fixtures/cn/spc/parsed_spc_guiding_case_sample.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "html_paginated_section_list_shenpan_gengduo_77_and_fabu_notices",
+        "metadata": "html_guiding_case_number_release_date_docket_numbers_related_statutes",
+        "full_text": "public_html_full_text_guiding_cases_and_supersession_notices",
+        "anchors": "guiding_case_number_section_headings_and_notice_doc_number",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Distinguishes SPC Trial Committee release date, underlying judgment/ruling dates, website publish timestamp, and notice effective date (e.g. 法〔2026〕119号 effective 2026-08-15)",
+        "legislative_status": "explicit_supersession_via_separate_spc_no_longer_referenced_notices_不再参照",
+        "citations": "guiding_case_number_docket_numbers_and_cited_statute_articles",
+        "freshness_updates": "official_spc_website_live_publication",
+        "authentication": "none_anonymous_http_200_wangsu_waf_present",
+        "rights": {
+          "license_evidence_url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+          "text_rights": "Official judicial decisions and SPC notices fall under PRC Copyright Law Art. 5(1).",
+          "database_rights": "No robots.txt restriction observed (www.court.gov.cn/robots.txt returns custom 404 HTML); polite attribution and link-back required.",
+          "editorial_rights": "Distinguish verbatim official holdings/notices from SPC editorial summaries/keywords; never conflate with rmfyalk.court.gov.cn database compilation.",
+          "robots_txt_policy": "Custom HTML 404 (no Disallow directive)"
+        },
+        "observed_coverage_dates": {
+          "from": "2019-10-17",
+          "to": "2026-08-15",
+          "note": "Verified Guiding Case No. 279 (published 2026-02-28) and Notice 法〔2026〕119号 (issued 2026-08-05, effective 2026-08-15 ceasing reference to Guiding Cases 123, 136, 139, 204). Does NOT cover 5,715 Reference Cases in rmfyalk.court.gov.cn."
+        },
+        "tested_doc_types": [
+          "guiding_case_html",
+          "guiding_case_supersession_notice_html"
+        ],
+        "caveats": [
+          "Covers public Guiding Cases (指导性案例) and official notices only; Reference Cases (参考案例) remain blocked inside CN_SPC_CASE_LIBRARY.",
+          "A '不再参照' notice ceases prospective reference to a Guiding Case while leaving the underlying judicial decision valid."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_GOV_POLICY",
+      "name": "State Council & Ministerial Official Policy Publications (中国政府网政策文件库)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "中华人民共和国中央人民政府（中国政府网）",
+      "corpus_focus": "State Council administrative regulations (国务院令) and ministerial departmental rules (部门规章) published on www.gov.cn",
+      "source_url": "https://www.gov.cn/zhengce/zhengceku/",
+      "documentation_url": "https://www.gov.cn/robots.txt",
+      "priority": "P0",
+      "seed_source": false,
+      "lifecycle_status": "adapter_implemented",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "docs/architecture/online-corpus-and-lightweight-index.md",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "official_url_and_fixture_catalog_retrieval",
+        "metadata": "decree_number_issuing_body_promulgation_and_effective_dates",
+        "full_text": "server_rendered_html_full_articles",
+        "anchors": "chinese_article_labels_and_paragraphs",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "as_enacted",
+        "date_semantics": "Separates enacted date, promulgation date (公布日期), and effective date (施行日期).",
+        "legislative_status": "publication_text_as_promulgated_requires_status_verification",
+        "citations": "state_council_decree_and_ministerial_order_numbers",
+        "freshness_updates": "official_government_publication_portal",
+        "authentication": "none_public_portal",
+        "rights": {
+          "license_evidence_url": "https://www.gov.cn/robots.txt",
+          "text_rights": "Official PRC regulations and departmental rules excluded from copyright under PRC Copyright Law Art. 5(1).",
+          "database_rights": "Respect www.gov.cn/robots.txt disallowed prefixes and polite rate limiting.",
+          "editorial_rights": "Portal layout and commentary belong to www.gov.cn.",
+          "robots_txt_policy": "Disallows /2016gov/, /2016zhengce/, /2014gov/, /2014zhengce/, /search/, /govweb/, /xhtml/, /images/."
+        },
+        "observed_coverage_dates": {
+          "from": "2010-12-01",
+          "to": "2025-09-15",
+          "note": "Covers State Council Order 812 (住房租赁条例, effective 2025-09-15) and MOHURD Order 6 (商品房屋租赁管理办法, effective 2011-02-01)."
+        },
+        "tested_doc_types": [
+          "administrative_regulation_html",
+          "departmental_rule_html"
+        ],
+        "caveats": [
+          "Distinguish administrative regulations (国务院令, higher tier) from ministerial departmental rules (部令, lower tier) under PRC Legislation Law Art. 99.",
+          "www.gov.cn/robots.txt disallowed prefixes are strictly enforced before issuing live requests."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_SPC_INTERPRETATIONS",
+      "name": "Supreme People's Court Judicial Interpretations (最高人民法院司法解释)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official court",
+      "publisher_name": "中华人民共和国最高人民法院",
+      "corpus_focus": "Public SPC judicial interpretations (法释) and republished amended texts on www.court.gov.cn",
+      "source_url": "https://www.court.gov.cn/fabu.html",
+      "documentation_url": "https://www.court.gov.cn/fabu.html",
+      "priority": "P0",
+      "seed_source": false,
+      "lifecycle_status": "adapter_implemented",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "docs/architecture/online-corpus-and-lightweight-index.md",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "official_url_and_fixture_catalog_retrieval",
+        "metadata": "fa_shi_document_number_amending_decision_and_effective_date",
+        "full_text": "server_rendered_html_isolated_republished_instruments",
+        "anchors": "chinese_article_labels",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "original_authoritative_chinese_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Separates original passage date, amending decision adoption date, and effective date (施行日期).",
+        "legislative_status": "tracks_amended_republished_text",
+        "citations": "fa_shi_document_numbers_and_article_anchors",
+        "freshness_updates": "official_court_publication_portal",
+        "authentication": "none_public_portal",
+        "rights": {
+          "license_evidence_url": "https://www.court.gov.cn/fabu.html",
+          "text_rights": "Official SPC judicial interpretations excluded from copyright under PRC Copyright Law Art. 5(1).",
+          "database_rights": "Polite rate limiting and source attribution to SPC required.",
+          "editorial_rights": "Website UI and editorial commentary belong to SPC.",
+          "robots_txt_policy": "No robots.txt restriction observed on www.court.gov.cn."
+        },
+        "observed_coverage_dates": {
+          "from": "2009-09-01",
+          "to": "2021-01-01",
+          "note": "Covers amended Urban Housing Lease Judicial Interpretation (法释〔2020〕17号, effective 2021-01-01, Arts. 1–16)."
+        },
+        "tested_doc_types": [
+          "judicial_interpretation_html",
+          "omnibus_amendment_announcement_html"
+        ],
+        "caveats": [
+          "Multi-decision omnibus announcements (such as 法释〔2020〕17号) republish multiple interpretations sequentially; parser strictly isolates each instrument."
+        ]
+      }
+    },
+    {
+      "source_id": "CN_LAW_CORPUS",
+      "name": "chinese-law-corpus CC0 Secondary JSON Mirror",
+      "region": "Asia",
+      "jurisdiction_id": "cn-mainland",
+      "jurisdiction_label": "People's Republic of China (Mainland)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Third-party CC0 secondary compilation (non-official)",
+      "publisher_name": "chinese-law-corpus (CC0 community curation)",
+      "corpus_focus": "Secondary structured JSON transcriptions of PRC statutes, administrative regulations, and judicial interpretations (CC0)",
+      "source_url": "https://lawpulse-data-1256098921.cos.ap-beijing.myqcloud.com/corpus/laws/index.json",
+      "documentation_url": "https://github.com/lttxzmj/chinese-law-corpus",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "adapter_implemented",
+      "operational_ingestion_gate": "secondary_reference_only",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "docs/architecture/online-corpus-and-lightweight-index.md",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "json_index_lookup_then_slug_fetch",
+        "metadata": "slug_title_category_effective_date_article_count",
+        "full_text": "secondary_cc0_json_transcription_not_official_publisher",
+        "anchors": "articleNumberBase_articleNumberSuffix_occurrence_and_path",
+        "languages": ["zh-Hans"],
+        "translation_semantics": "secondary_transcription_chinese_only",
+        "history_mode": "current_only",
+        "date_semantics": "Records publishDate/effectiveDate from mirror metadata; mirror retrievedAt may be null.",
+        "legislative_status": "secondary_mirror_status_unverified_against_official_gazette",
+        "citations": "slug_and_article_number_base",
+        "freshness_updates": "pinned_via_index_json_sha256",
+        "authentication": "none_public_cc0_object_storage",
+        "rights": {
+          "license_evidence_url": "https://github.com/lttxzmj/chinese-law-corpus/blob/master/LICENSE",
+          "text_rights": "CC0 1.0 Universal curation; underlying PRC statutory texts fall under Copyright Law Art. 5(1).",
+          "database_rights": "CC0 secondary compilation; never claim official publisher authenticity.",
+          "editorial_rights": "Secondary JSON schema and segmentation under CC0.",
+          "robots_txt_policy": "Static JSON object endpoint; bounded polite caching enforced."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": "2026-12-20",
+          "note": "1,512 works / 56,221 articles observed in secondary CC0 index; verify every citation against official publisher text."
+        },
+        "tested_doc_types": [
+          "secondary_cc0_statute_json",
+          "secondary_cc0_regulation_json"
+        ],
+        "caveats": [
+          "Secondary CC0 transcription from chinese-law-corpus; verify against official publisher text before formal citation."
+        ]
+      }
+    },
+    {
+      "source_id": "EU_EURLEX_CELLAR",
+      "name": "EUR-Lex / Publications Office CELLAR (SPARQL & REST)",
+      "region": "Europe",
+      "jurisdiction_id": "eu-union",
+      "jurisdiction_label": "European Union",
+      "jurisdiction_scope": "supranational",
+      "publisher_kind": "Official supranational publisher",
+      "publisher_name": "Publications Office of the European Union",
+      "corpus_focus": "EU treaties, regulations, directives, consolidated texts, CJEU case law",
+      "source_url": "https://publications.europa.eu/webapi/rdf/sparql",
+      "documentation_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/eu_eurlex_cellar_gdpr_sparql_metadata.json",
+        "data/fixtures/global/eu_eurlex_cellar_gdpr_sparql_languages.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "sparql_public_on_publications_europa_eu_eurlex_html_blocked_by_aws_waf_202",
+        "metadata": "rdf_sparql_cdm_ontology_and_cellar_xml_branch_notice",
+        "full_text": "cellar_rest_content_negotiation_xhtml_and_xml",
+        "anchors": "celex_eli_cellar_uuid_and_article_ids",
+        "languages": ["en", "fr", "de", "24_eu_official_languages"],
+        "translation_semantics": "equally_authentic_official_eu_language_expressions_via_frbr",
+        "history_mode": "in_force_timeline",
+        "date_semantics": "Separates work_date_document (adoption, e.g. 2016-04-27) from resource_legal_date_entry-into-force (2016-05-24 / application 2018-05-25) and links consolidated act versions via cdm:act_consolidated_consolidates_resource_legal",
+        "legislative_status": "cdm_in_force_and_entry_into_force_dates_plus_consolidation_graph",
+        "citations": "celex_eli_and_cdm_legal_links",
+        "freshness_updates": "live_cellar_sparql_and_etag_last_modified_on_rest",
+        "authentication": "none_for_cellar_sparql_and_rest_eurlex_soap_requires_registration",
+        "rights": {
+          "license_evidence_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+          "text_rights": "Official EU legal texts reusable under Commission Decision 2011/833/EU with source acknowledgement.",
+          "database_rights": "Publications Office open data / CELLAR SPARQL reuse permitted with attribution.",
+          "editorial_rights": "Consolidated texts are documentary tools without legal effect; check third-party notices on select annexes.",
+          "robots_txt_policy": "CELLAR SPARQL/REST open; eur-lex.europa.eu HTML triggers AWS WAF HTTP 202 (do not bypass)"
+        },
+        "observed_coverage_dates": {
+          "from": "2016-04-27",
+          "to": "2026-01-29",
+          "note": "Verified GDPR CELEX 32016R0679 with EN/FR/DE authentic expressions and 12 consolidation links."
+        },
+        "tested_doc_types": [
+          "eu_regulation_metadata",
+          "eu_regulation_multilingual_xhtml",
+          "eu_consolidation_links"
+        ],
+        "caveats": [
+          "eur-lex.europa.eu web HTML pages returned HTTP 202 AWS WAF challenge; use publications.europa.eu CELLAR SPARQL and REST content negotiation exclusively.",
+          "Consolidated EU texts carry no formal legal force compared to Official Journal texts."
+        ]
+      }
+    },
+    {
+      "source_id": "US_GOVINFO",
+      "name": "U.S. GPO GovInfo (Bulk Data & REST API)",
+      "region": "North America",
+      "jurisdiction_id": "us-federal",
+      "jurisdiction_label": "United States (Federal)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "U.S. Government Publishing Office (GPO)",
+      "corpus_focus": "Federal statutes, US Code (via API), CFR, Federal Register, bills, bill status, Congressional records",
+      "source_url": "https://www.govinfo.gov/bulkdata/json",
+      "documentation_url": "https://www.govinfo.gov/developers",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_api_key",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/us_govinfo_bulkdata_root.json",
+        "data/fixtures/global/us_govinfo_bulkdata_cfr.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "rest_api_requires_api_data_gov_key_bulkdata_directory_public",
+        "metadata": "bulkdata_json_15_collections_and_api_42_collections_packages",
+        "full_text": "bulkdata_xml_public_15_collections_and_api_uslm_html_pdf",
+        "anchors": "collection_package_granule_and_uslm_xml_section_ids",
+        "languages": ["en"],
+        "translation_semantics": "original_authoritative_english_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Collection-specific: annual CFR snapshots (1996-2026), dateIssued vs lastModified on REST API; USCODE not exposed under /bulkdata/json/USCODE (HTTP 404)",
+        "legislative_status": "collection_specific_bill_status_and_public_law_metadata",
+        "citations": "uslm_cfr_public_law_and_govinfo_package_ids",
+        "freshness_updates": "daily_incremental_sync_via_api_lastModifiedStartDate_and_bulkdata_timestamps",
+        "authentication": "none_for_bulkdata_api_data_gov_key_required_for_api_govinfo_gov",
+        "rights": {
+          "license_evidence_url": "https://www.govinfo.gov/about/policies#copyright",
+          "text_rights": "U.S. federal government works generally in the public domain under 17 U.S.C. 105.",
+          "database_rights": "Public bulk data and free api.data.gov REST API permitted subject to rate limits (36,000 req/hr).",
+          "editorial_rights": "Check collection-specific third-party copyrighted standards incorporated by reference.",
+          "robots_txt_policy": "Official developer API & bulkdata endpoints explicitly published for automated access"
+        },
+        "observed_coverage_dates": {
+          "from": "1937",
+          "to": "2026-12-19",
+          "note": "Verified 15 public bulkdata collections (incl. CFR 1996-2026) and 42 REST API collections via DEMO_KEY in T010; USCODE requires API key or OLRC."
+        },
+        "tested_doc_types": [
+          "bulkdata_collection_index",
+          "cfr_directory",
+          "bills_directory"
+        ],
+        "caveats": [
+          "api.govinfo.gov returns HTTP 401 API_KEY_MISSING without an api.data.gov key.",
+          "GovInfo Official MCP Preview (api.govinfo.gov/mcp) is rejected as a primary backend due to 2-tool MVP limits; build direct REST + Bulk XML connector.",
+          "USCODE is absent from /bulkdata/json/USCODE (HTTP 404); retrieve via REST API or OLRC USLM."
+        ]
+      }
+    },
+    {
+      "source_id": "US_ECFR",
+      "name": "eCFR — Electronic Code of Federal Regulations (Search API + GovInfo bulk eCFR XML)",
+      "region": "North America",
+      "jurisdiction_id": "us-federal",
+      "jurisdiction_label": "United States (Federal)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government editorial compilation",
+      "publisher_name": "Office of the Federal Register (NARA) & U.S. Government Publishing Office",
+      "corpus_focus": "Current U.S. federal regulations (Code of Federal Regulations, eCFR editorial compilation)",
+      "source_url": "https://www.ecfr.gov/",
+      "documentation_url": "https://www.ecfr.gov/developers/documentation/api/v1",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_open",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "docs/architecture/online-corpus-and-lightweight-index.md",
+      "fixture_refs": [
+        "embedded://US_ECFR/ecfr_title45_164_520_excerpt.xml"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "ecfr_search_api_v1_results_zero_key_with_hierarchy_title_and_part_filters",
+        "metadata": "search_hit_hierarchy_title_part_subpart_section_and_headings",
+        "full_text": "govinfo_bulk_ecfr_xml_per_title_div8_section_search_excerpts_never_full_text",
+        "anchors": "cfr_section_and_paragraph_label_paths_e_g_45_cfr_164_520_a_1",
+        "languages": ["en"],
+        "translation_semantics": "original_authoritative_english_only",
+        "history_mode": "current_only",
+        "date_semantics": "Bulk eCFR XML reflects the current daily editorial compilation; point-in-time historical versions are not served by this adapter.",
+        "legislative_status": "current_editorial_compilation_reserved_and_removed_flags_from_search_metadata",
+        "citations": "title_cfr_section_and_cita_federal_register_source_notes",
+        "freshness_updates": "daily_ofr_gpo_updates",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.govinfo.gov/about/policies",
+          "text_rights": "U.S. federal government works generally in the public domain under 17 U.S.C. 105.",
+          "database_rights": "Open eCFR Search API v1 and GovInfo public bulk eCFR XML.",
+          "editorial_rights": "eCFR is an unofficial editorial compilation; the annual GPO CFR edition and the Federal Register remain the official legal editions.",
+          "robots_txt_policy": "ecfr.gov robots.txt disallows /api/renderer/v1/content/ and /api/versioner/v1/full/; adapter strictly refuses those paths before any request."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": "2026-12-20",
+          "note": "Probed /api/search/v1/results (Title 45 Part 164 -> 45 CFR § 164.520) and GovInfo bulk ECFR-title45.xml. Current editorial compilation only."
+        },
+        "tested_doc_types": [
+          "ecfr_search_api_v1_json",
+          "govinfo_bulk_ecfr_xml_div8_section"
+        ],
+        "caveats": [
+          "eCFR is an editorial compilation of the Code of Federal Regulations maintained by OFR and GPO; it is NOT an official legal edition of the CFR.",
+          "U.S. federal privacy rules are sectoral (e.g., HIPAA 45 CFR Parts 160/164, GLBA, COPPA, FERPA) with separate state privacy laws."
+        ]
+      }
+    },
+    {
+      "source_id": "US_COURTLISTENER",
+      "name": "CourtListener (Free Law Project REST API v4)",
+      "region": "North America",
+      "jurisdiction_id": "us-all",
+      "jurisdiction_label": "United States (Federal & State)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "publisher_name": "Free Law Project",
+      "corpus_focus": "Federal and state judicial opinions, dockets, RECAP filings, courts directory",
+      "source_url": "https://www.courtlistener.com/api/rest/v4/",
+      "documentation_url": "https://wiki.free.law/c/courtlistener/help/api/rest/v4/search",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "blocked_by_authentication",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/us_courtlistener_v4_courts_sample.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_without_auth_token_http_401",
+        "metadata": "partial_public_v4_root_51_endpoints_and_courts_directory_3365_courts",
+        "full_text": "requires_bearer_or_token_auth",
+        "anchors": "cluster_and_opinion_ids_unverified_live_due_to_401",
+        "languages": ["en"],
+        "translation_semantics": "original_english_judicial_opinions",
+        "history_mode": "metadata_only",
+        "date_semantics": "Courts directory exposes start_date/end_date/date_modified; opinion dateFiled and posture unverified live due to HTTP 401",
+        "legislative_status": "precedential_status_unverified_live_due_to_401",
+        "citations": "opinions_cited_endpoint_requires_auth",
+        "freshness_updates": "live_api_authenticated_quotas_apply",
+        "authentication": "bearer_or_token_required_for_v4_search_public_for_courts_directory",
+        "rights": {
+          "license_evidence_url": "https://www.courtlistener.com/terms/",
+          "text_rights": "U.S. judicial opinions are public domain as government edicts.",
+          "database_rights": "CourtListener API, bulk datasets, and search index subject to Free Law Project Terms and attribution.",
+          "editorial_rights": "Free Law Project metadata enrichments, court taxonomies, and citation graphs carry attribution requirements.",
+          "robots_txt_policy": "API token required for /api/rest/v4/search/; do not bypass authentication"
+        },
+        "observed_coverage_dates": {
+          "from": "1789-09-24",
+          "to": "2026-11-12",
+          "note": "Verified 3,365 courts metadata publicly (SCOTUS start_date 1789-09-24); opinion search blocked with HTTP 401 without user token."
+        },
+        "tested_doc_types": [
+          "courts_metadata_directory"
+        ],
+        "caveats": [
+          "Anonymous /api/rest/v4/search/ returned HTTP 401 (WWW-Authenticate: Bearer realm=\"api\").",
+          "Only public courts metadata is ingested in Phase 1; opinion retrieval activates only when user supplies a valid CourtListener API token."
+        ]
+      }
+    },
+    {
+      "source_id": "UK_LEGISLATION",
+      "name": "legislation.gov.uk (The National Archives)",
+      "region": "Europe",
+      "jurisdiction_id": "uk-national",
+      "jurisdiction_label": "United Kingdom (E+W+S+N.I. and devolved legislatures)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "The National Archives (UK)",
+      "corpus_focus": "UK Public General Acts, devolved legislation, statutory instruments, revised & point-in-time historical versions",
+      "source_url": "https://www.legislation.gov.uk/",
+      "documentation_url": "https://www.legislation.gov.uk/openapi",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/uk_legislation_dpa2018_search.atom.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_revised.clml.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_enacted.clml.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_pit_20180525.clml.xml",
+        "data/fixtures/global/uk_legislation_hra1998_s1.akn.xml"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "atom_feed_public_all_data_feed",
+        "metadata": "clml_xml_and_akoma_ntoso_3_0_with_unapplied_effects_and_extent",
+        "full_text": "clml_xml_akn_xhtml_pdf",
+        "anchors": "persistent_uri_section_level_and_xml_id_anchors",
+        "languages": ["en", "cy"],
+        "translation_semantics": "original_authoritative_english_and_bilingual_welsh_where_enacted",
+        "history_mode": "point_in_time_uri",
+        "date_semantics": "Explicitly separates EnactmentDate, RestrictStartDate, RestrictEndDate, dct:valid, /enacted URI, /YYYY-MM-DD point-in-time URI, and revised current URI; RestrictExtent tracks territorial reach (E+W+S+N.I.)",
+        "legislative_status": "ukm_document_status_revised_or_final_plus_unapplied_effects_elements",
+        "citations": "persistent_legislation_gov_uk_uris_and_chapter_numbers",
+        "freshness_updates": "cdn_cached_xml_1h_atom_7d_explicit_unapplied_effects_warn_of_pending_edits",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+          "text_rights": "Crown Copyright licensed under Open Government Licence v3.0 (OGL v3.0) requiring attribution and non-endorsement notice.",
+          "database_rights": "Open public API under OGL v3.0.",
+          "editorial_rights": "Explanatory notes and editorial revision annotations under OGL v3.0; exclude third-party crests/logos.",
+          "robots_txt_policy": "OpenAPI and XML/AKN feeds explicitly provided for machine access"
+        },
+        "observed_coverage_dates": {
+          "from": "1998-11-09",
+          "to": "2026-11-18",
+          "note": "Verified DPA 2018 s.1 across enacted, 2018-05-25 point-in-time, and 2026-09-30 revised versions + HRA 1998 s.1 Akoma Ntoso 3.0 XML."
+        },
+        "tested_doc_types": [
+          "ukpga_atom_search",
+          "ukpga_revised_section_clml",
+          "ukpga_enacted_section_clml",
+          "ukpga_point_in_time_clml",
+          "ukpga_section_akoma_ntoso"
+        ],
+        "caveats": [
+          "Always inspect ukm:UnappliedEffects for outstanding amendments not yet folded into revised text.",
+          "Akoma Ntoso (/data.akn) transformation can occasionally exceed 18s on large/heavily amended sections; fall back to CLML (/data.xml)."
+        ]
+      }
+    },
+    {
+      "source_id": "FR_LEGIFRANCE",
+      "name": "Légifrance / DILA API via PISTE",
+      "region": "Europe",
+      "jurisdiction_id": "fr-national",
+      "jurisdiction_label": "France",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "DILA (Direction de l'information légale et administrative)",
+      "corpus_focus": "Codes, statutes, decrees, JORF, administrative and judicial jurisprudence",
+      "source_url": "https://www.legifrance.gouv.fr/",
+      "documentation_url": "https://www.data.gouv.fr/dataservices/legifrance",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "blocked_by_authentication",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_piste_oauth2_http_400_and_web_cloudflare_403",
+        "metadata": "blocked_without_piste_credentials",
+        "full_text": "blocked_without_piste_credentials",
+        "anchors": "unverified_live",
+        "languages": ["fr"],
+        "translation_semantics": "original_authoritative_french_only",
+        "history_mode": "unknown",
+        "date_semantics": "Unverified at record level pending user-authorized PISTE OAuth2 credentials",
+        "legislative_status": "unverified_live",
+        "citations": "unverified_live",
+        "freshness_updates": "unverified_live",
+        "authentication": "piste_registration_and_oauth2_bearer_token_required",
+        "rights": {
+          "license_evidence_url": "https://www.data.gouv.fr/dataservices/legifrance",
+          "text_rights": "Licence Ouverte 2.0 (Etalab) for public legislative data.",
+          "database_rights": "Subject to PISTE API registration, quotas, and DILA terms of service.",
+          "editorial_rights": "Check DILA reuse terms for jurisprudence anonymization and editorial summaries.",
+          "robots_txt_policy": "Web portal protected by Cloudflare challenge (HTTP 403 cf-mitigated: challenge); do not bypass"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Blocked anonymously: PISTE API returned HTTP 400 missing Bearer token; legifrance.gouv.fr returned HTTP 403 Cloudflare challenge."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "Requires registered PISTE OAuth2 client credentials to unblock.",
+          "Never attempt to bypass Cloudflare challenge on www.legifrance.gouv.fr."
+        ]
+      }
+    },
+    {
+      "source_id": "DE_GII",
+      "name": "Gesetze im Internet (BMJ / juris GmbH)",
+      "region": "Europe",
+      "jurisdiction_id": "de-federal",
+      "jurisdiction_label": "Germany (Federal)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Bundesministerium der Justiz (BMJ) / juris GmbH",
+      "corpus_focus": "German federal statutes and statutory ordinances (current consolidated text only)",
+      "source_url": "https://www.gesetze-im-internet.de/",
+      "documentation_url": "https://www.gesetze-im-internet.de/hinweise.html",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/de_gii_gg_BJNR000010949.xml"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "daily_xml_toc_index_6160_statutes_local_search_after_fetch",
+        "metadata": "xml_metadaten_jurabk_doknr_ausfertigung_datum_standangabe",
+        "full_text": "per_statute_xml_zip_html_pdf_epub",
+        "anchors": "doknr_and_norm_enbez_article_paragraph_nodes",
+        "languages": ["de"],
+        "translation_semantics": "original_authoritative_german_only_select_english_translations_non_authoritative",
+        "history_mode": "current_only",
+        "date_semantics": "Exposes ausfertigung-datum (enactment/signature, e.g. 1949-05-23), builddate (XML build timestamp), and standangabe (last amendment note, e.g. 22.3.2025). NO point-in-time historical versions.",
+        "legislative_status": "standangabe_last_amended_note_only_current_consolidated_only",
+        "citations": "doknr_and_jurabk_abbreviations_e_g_GG_Art_1",
+        "freshness_updates": "daily_toc_xml_with_etag_and_last_modified",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.gesetze-im-internet.de/hinweise.html",
+          "text_rights": "Official German federal statutory texts exempt from copyright under § 5 Abs. 1-2 UrhG (must not be altered; source attribution required).",
+          "database_rights": "Static XML/ZIP downloads openly published by BMJ/juris GmbH; respect portal branding/notices.",
+          "editorial_rights": "Non-official footnotes/headnotes and portal branding remain subject to juris GmbH / BMJ notices.",
+          "robots_txt_policy": "Static gii-toc.xml and per-statute xml.zip openly published"
+        },
+        "observed_coverage_dates": {
+          "from": "1949-05-23",
+          "to": "2026-05-06",
+          "note": "6,160 federal statutes in gii-toc.xml; verified Grundgesetz (GG, BJNR000010949, 220 <norm> nodes, builddate 20260506174650). Current consolidated text ONLY."
+        },
+        "tested_doc_types": [
+          "gii_toc_xml",
+          "federal_constitution_gg_xml"
+        ],
+        "caveats": [
+          "CONFIRMED CURRENT-ONLY: Gesetze im Internet provides NO historical version archive. Any as_of historical date query MUST surface an explicit current_only warning rather than claiming point-in-time accuracy."
+        ]
+      }
+    },
+    {
+      "source_id": "JP_EGOV",
+      "name": "e-Gov Law API v2 (Digital Agency Japan)",
+      "region": "Asia",
+      "jurisdiction_id": "jp-national",
+      "jurisdiction_label": "Japan",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Digital Agency of Japan (デジタル庁)",
+      "corpus_focus": "Japanese Constitution, Acts, Cabinet Orders, Ministerial Ordinances, recorded revisions",
+      "source_url": "https://laws.e-gov.go.jp/api/2/",
+      "documentation_url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/jp_egov_laws_civil_code.json",
+        "data/fixtures/global/jp_egov_revisions_civil_code.json",
+        "data/fixtures/global/jp_egov_law_data_constitution.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "rest_v2_laws_and_keyword_endpoints_public",
+        "metadata": "json_and_xml_law_info_and_revision_info",
+        "full_text": "structured_json_and_xml_article_tree",
+        "anchors": "law_id_law_revision_id_and_article_num_nodes",
+        "languages": ["ja"],
+        "translation_semantics": "original_authoritative_japanese_only_no_english_in_api_v2",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Separates promulgation_date, amendment_promulgate_date, amendment_enforcement_date, and amendment_scheduled_enforcement_date; distinguishes CurrentEnforced, PreviousEnforced, and prospective UnEnforced revisions; historical floor around 2016-2017 for most acts",
+        "legislative_status": "current_revision_status_and_repeal_status_fields",
+        "citations": "law_id_law_revision_id_and_japanese_era_law_num",
+        "freshness_updates": "live_no_cache_rest_v2_with_updated_timestamps",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+          "text_rights": "Japanese national statutes and ordinances are excluded from copyright under Art. 13 of the Japanese Copyright Act.",
+          "database_rights": "Published under Public Data License 1.0 (PDL 1.0, Digital Agency) requiring source attribution and derivative-modification disclosure.",
+          "editorial_rights": "API metadata normalization/derivative transformations require PDL 1.0 attribution notice.",
+          "robots_txt_policy": "Official public REST API v2 with Swagger specification"
+        },
+        "observed_coverage_dates": {
+          "from": "1946-11-03",
+          "to": "2029-06-23",
+          "note": "Verified Constitution (321CONSTITUTION, enforced 1947-05-03) and Civil Code (129AC0000000089) with 37 revisions from 2016-10-13 through 2026-06-24 (CurrentEnforced) and prospective 2029-06-23 (UnEnforced)."
+        },
+        "tested_doc_types": [
+          "act_metadata",
+          "act_revision_history",
+          "constitution_full_json",
+          "constitution_full_xml"
+        ],
+        "caveats": [
+          "Historical revision floor is typically ~2016-2017 in API v2 (pre-2016 revisions of Civil Code are not stored as separate revision snapshots).",
+          "Prospective UnEnforced revisions appear in /law_revisions; always filter by current_revision_status and enforcement date."
+        ]
+      }
+    },
+    {
+      "source_id": "CH_FEDLEX",
+      "name": "Fedlex (Swiss Federal Chancellery Linked Open Data)",
+      "region": "Europe",
+      "jurisdiction_id": "ch-federal",
+      "jurisdiction_label": "Switzerland (Federal)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Swiss Federal Chancellery (Bundeskanzlei)",
+      "corpus_focus": "Systematic Compilation (SR/RS), Official Compilation (AS/RO), Federal Gazette, treaties",
+      "source_url": "https://fedlex.data.admin.ch/sparqlendpoint",
+      "documentation_url": "https://www.fedlex.admin.ch/en/legal-information",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/ch_fedlex_sparql_sr101.json",
+        "data/fixtures/global/ch_fedlex_sparql_sr101_files.json",
+        "data/fixtures/global/ch_fedlex_sr101_20260308_de_akn_head.xml"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "sparql_public_jolux_ontology",
+        "metadata": "rdf_sparql_frbr_eli_and_sr_taxonomies",
+        "full_text": "filestore_akoma_ntoso_3_0_xml_html_pdf_docx",
+        "anchors": "eli_consolidation_uris_and_akn_article_eids",
+        "languages": ["de", "fr", "it", "rm", "en"],
+        "translation_semantics": "de_fr_it_equally_authoritative_rm_and_en_official_non_binding_translations",
+        "history_mode": "in_force_timeline",
+        "date_semantics": "Separates jolux:dateDocument (1999-04-18), jolux:dateEntryInForce (2000-01-01), and per-consolidation jolux:dateApplicability including historical and prospective consolidations (e.g. 2024-01-01, 2024-03-03, 2026-03-08, prospective 2029-01-01)",
+        "legislative_status": "jolux_date_entry_in_force_and_consolidation_applicability",
+        "citations": "eli_uris_and_sr_numbers",
+        "freshness_updates": "live_sparql_no_cache_and_filestore_last_modified",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.fedlex.admin.ch/en/legal-information",
+          "text_rights": "Swiss federal laws and ordinances are excluded from copyright under Art. 5 Swiss Copyright Act (CopA).",
+          "database_rights": "Official Linked Open Data SPARQL and filestore explicitly published for reuse.",
+          "editorial_rights": "English translations on Fedlex are official informational translations without legal force.",
+          "robots_txt_policy": "Open Linked Data SPARQL and filestore; note www.fedlex.admin.ch/eli/... is an Angular SPA shell"
+        },
+        "observed_coverage_dates": {
+          "from": "1999-04-18",
+          "to": "2029-01-01",
+          "note": "Verified SR 101 Federal Constitution in DE/FR/IT/RM/EN and Akoma Ntoso 3.0 XML for consolidation 2026-03-08."
+        },
+        "tested_doc_types": [
+          "sparql_multilingual_metadata",
+          "sparql_filestore_manifestations",
+          "sr101_akoma_ntoso_xml"
+        ],
+        "caveats": [
+          "www.fedlex.admin.ch/eli/... serves an identical Angular SPA HTML shell across languages; machine retrieval MUST resolve jolux:isExemplifiedBy filestore URLs via SPARQL."
+        ]
+      }
+    },
+    {
+      "source_id": "INT_UNTC",
+      "name": "United Nations Treaty Collection (UNTC)",
+      "region": "International",
+      "jurisdiction_id": "int-un-treaties",
+      "jurisdiction_label": "International (UN Multilateral Treaties)",
+      "jurisdiction_scope": "international",
+      "publisher_kind": "Official intergovernmental organization",
+      "publisher_name": "United Nations Office of Legal Affairs (Treaty Section)",
+      "corpus_focus": "Multilateral treaties deposited with the UN Secretary-General, participation status, dates, declarations & reservations",
+      "source_url": "https://treaties.un.org/",
+      "documentation_url": "https://treaties.un.org/Pages/DB.aspx?path=overview%2Foverview%2Fpage1_en.xml",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_attribution_and_editorial_rights_separation",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/int_untc_vclt_1969_parsed.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "html_portal_chapter_and_mtdsg_lookup_no_public_json_api",
+        "metadata": "html_depositary_tables_entry_into_force_registration_signatories_parties",
+        "full_text": "html_status_and_reservations_pdf_certified_true_copies",
+        "anchors": "chapter_and_mtdsg_no_e_g_XXIII-1",
+        "languages": ["en", "fr"],
+        "translation_semantics": "depositary_status_in_en_and_fr_treaty_texts_in_authentic_un_languages",
+        "history_mode": "in_force_timeline",
+        "date_semantics": "Strictly separates adoption date, general entry into force date, UN registration date, and per-participant signature vs ratification/accession(a)/succession(d) dates plus declarations/reservations",
+        "legislative_status": "signatories_parties_counts_and_entry_into_force_clauses",
+        "citations": "un_registration_no_and_mtdsg_chapter_no",
+        "freshness_updates": "asp_net_cached_pages_with_last_modified_header",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://treaties.un.org/Pages/TermsAndConditions.aspx",
+          "text_rights": "International treaties are intergovernmental legal instruments; cite official depositary records.",
+          "database_rights": "UNTC Terms & Conditions govern database compilation and bulk redistribution; verify terms before bulk republishing.",
+          "editorial_rights": "UN Treaty Section editorial notes and endnotes retain UN attribution requirements.",
+          "robots_txt_policy": "Read-only bounded lookups only; no official public bulk JSON API observed"
+        },
+        "observed_coverage_dates": {
+          "from": "1969-05-23",
+          "to": "2026-12-19",
+          "note": "Verified VCLT 1969 (XXIII-1: 45 signatories, 119 parties, 134 participant rows, reservations/declarations) and CISG 1980 (X-10)."
+        },
+        "tested_doc_types": [
+          "multilateral_treaty_status_html",
+          "participant_table",
+          "declarations_and_reservations"
+        ],
+        "caveats": [
+          "No public JSON/REST API exposed; HTML parser must handle ASP.NET markup and footnote indices on participant names."
+        ]
+      }
+    },
+    {
+      "source_id": "INT_ICJ",
+      "name": "International Court of Justice (ICJ-CIJ)",
+      "region": "International",
+      "jurisdiction_id": "int-icj",
+      "jurisdiction_label": "International Adjudication (ICJ)",
+      "jurisdiction_scope": "international",
+      "publisher_kind": "Official international court",
+      "publisher_name": "International Court of Justice",
+      "corpus_focus": "Contentious cases, advisory opinions, judgments, orders, pleadings",
+      "source_url": "https://www.icj-cij.org/list-of-all-cases",
+      "documentation_url": "https://www.icj-cij.org/copyright",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_attribution_and_editorial_rights_separation",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/int_icj_cases_and_case1_parsed.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "html_case_list_177_cases_and_case_pages",
+        "metadata": "html_case_ids_titles_judgment_dates_and_pdf_document_links",
+        "full_text": "official_pdf_judgments_orders_and_pleadings",
+        "anchors": "numeric_general_list_case_id_urls",
+        "languages": ["en", "fr"],
+        "translation_semantics": "bilingual_official_court_languages_en_and_fr_authoritative_text_declared_per_judgment",
+        "history_mode": "in_force_timeline",
+        "date_semantics": "Chronological procedural milestones and judgment/order decision dates (e.g. Corfu Channel Judgments of 1948-03-25, 1949-04-09, 1949-12-15)",
+        "legislative_status": "pending_vs_concluded_case_lists",
+        "citations": "icj_general_list_case_id_and_icj_reports_pdf_urls",
+        "freshness_updates": "cloudflare_cached_html_1h_with_last_modified",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.icj-cij.org/copyright",
+          "text_rights": "Official ICJ judgments and orders are public international judicial decisions; cite official ICJ URLs.",
+          "database_rights": "ICJ copyright notice applies to website/publications; check reproduction terms before bulk redistribution.",
+          "editorial_rights": "ICJ press releases and summaries are non-authoritative editorial summaries.",
+          "robots_txt_policy": "HTTP 200 robots.txt present and respected"
+        },
+        "observed_coverage_dates": {
+          "from": "1948-03-25",
+          "to": "2026-12-18",
+          "note": "Verified 177 unique cases (Case 1 Corfu Channel through Case 199) with 104 unique PDF links on Case 1."
+        },
+        "tested_doc_types": [
+          "case_index_html",
+          "case_detail_html_and_pdf_links"
+        ],
+        "caveats": [
+          "Full judgment text resides in official PDF files; HTML case pages provide metadata, procedural dates, and PDF links."
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_CROSSREF",
+      "name": "Crossref REST API",
+      "region": "Global",
+      "jurisdiction_id": "global-scholarship",
+      "jurisdiction_label": "Global Legal Scholarship",
+      "jurisdiction_scope": "global",
+      "publisher_kind": "Scholarly infrastructure provider",
+      "publisher_name": "Crossref",
+      "corpus_focus": "Legal & interdisciplinary journal articles, books, book chapters, reference entries, DOI metadata",
+      "source_url": "https://api.crossref.org/works",
+      "documentation_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/global_crossref_works.json",
+        "data/fixtures/global/global_crossref_works_license_link.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "rest_api_full_query_and_structured_filters",
+        "metadata": "rich_bibliographic_json_doi_authors_license_and_tdm_link_arrays",
+        "full_text": "metadata_only_links_do_not_imply_open_full_text",
+        "anchors": "doi",
+        "languages": ["multilingual"],
+        "translation_semantics": "scholarly_publication_original_language_varies_by_record",
+        "history_mode": "metadata_only",
+        "date_semantics": "Bibliographic created, deposited, indexed, issued, published-print, and published-online dates (NOT legal effective dates)",
+        "legislative_status": "not_applicable_scholarly_work_type_and_license_url",
+        "citations": "is_referenced_by_count_and_reference_arrays",
+        "freshness_updates": "live_rest_api_with_indexed_timestamps",
+        "authentication": "none_polite_pool_mailto_recommended_public_pool_1_req_per_sec",
+        "rights": {
+          "license_evidence_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+          "text_rights": "Full text is NOT hosted by Crossref and remains subject to each publisher's copyright/license.",
+          "database_rights": "Bibliographic facts returned by Crossref REST API are CC0/public facts.",
+          "editorial_rights": "Abstract fields and linked PDFs/HTML often carry proprietary publisher terms (e.g. Cambridge Core terms / similarity-checking links); must never be misrepresented as open full text.",
+          "robots_txt_policy": "Official REST API; observed x-rate-limit-limit: 1 per 1s on public pool"
+        },
+        "observed_coverage_dates": {
+          "from": "2009-07-31",
+          "to": "2026-05-18",
+          "note": "Verified 6 works across unfiltered & filtered queries distinguishing no-license OUP works, proprietary Cambridge similarity-checking links, and CC BY-NC 4.0 PDF."
+        },
+        "tested_doc_types": [
+          "bibliographic_work_metadata",
+          "license_and_tdm_link_metadata"
+        ],
+        "caveats": [
+          "Presence of Crossref link[] entries does NOT imply open full-text access; inspect license URL and intended-application per record."
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_OPENALEX",
+      "name": "OpenAlex REST API",
+      "region": "Global",
+      "jurisdiction_id": "global-scholarship",
+      "jurisdiction_label": "Global Legal Scholarship",
+      "jurisdiction_scope": "global",
+      "publisher_kind": "Scholarly infrastructure provider",
+      "publisher_name": "OurResearch (OpenAlex)",
+      "corpus_focus": "Global scholarly works, legal journals, open-access locations, citation graph",
+      "source_url": "https://api.openalex.org/works",
+      "documentation_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/global-probes.json",
+      "fixture_refs": [
+        "data/fixtures/global/global_openalex_works.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "rest_api_search_and_faceted_filters",
+        "metadata": "cc0_bibliographic_oa_status_primary_location_and_inverted_abstract",
+        "full_text": "oa_links_when_available_per_record_license_never_assumed_open",
+        "anchors": "openalex_id_and_doi",
+        "languages": ["multilingual"],
+        "translation_semantics": "scholarly_publication_original_language_varies_by_record",
+        "history_mode": "metadata_only",
+        "date_semantics": "Scholarly publication_year, publication_date, and updated_date (NOT legislative version history)",
+        "legislative_status": "not_applicable_open_access_oa_status_and_is_oa",
+        "citations": "cited_by_count_and_referenced_works_graph",
+        "freshness_updates": "live_rest_api_with_updated_date",
+        "authentication": "anonymous_credit_capped_usd_0_10_per_day_free_api_key_recommended",
+        "rights": {
+          "license_evidence_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+          "text_rights": "Linked full-text PDFs/HTML retain independent publisher/OA licenses (green, diamond CC-BY, closed observed).",
+          "database_rights": "OpenAlex bibliographic metadata is CC0.",
+          "editorial_rights": "Reconstructed abstracts and linked full texts must respect per-record OA and publisher license terms.",
+          "robots_txt_policy": "Official REST API with credit/USD rate-limit headers (x-ratelimit-cost-usd: 0.001 per search)"
+        },
+        "observed_coverage_dates": {
+          "from": "2016-08-24",
+          "to": "2026-12-14",
+          "note": "Verified 3 works spanning green OA (SSRN), diamond CC-BY PDF, and closed Cambridge chapter."
+        },
+        "tested_doc_types": [
+          "scholarly_work_metadata_and_oa_locations"
+        ],
+        "caveats": [
+          "Anonymous IP pool shares a $0.10/day credit cap; configure an OpenAlex API key for sustained live queries.",
+          "Always separate metadata_available=true from full_text_access_status (open_full_text vs repository_green_oa vs publisher_paywalled_or_restricted)."
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_LEXIFINA",
+      "name": "Lexifina Global Law Corpus (Secondary Reference Only)",
+      "region": "Global",
+      "jurisdiction_id": "global-multi",
+      "jurisdiction_label": "Multiple national/subnational/institutional jurisdictions",
+      "jurisdiction_scope": "global",
+      "publisher_kind": "Third-party open-data project",
+      "publisher_name": "Lexifina",
+      "corpus_focus": "Third-party git-submodule legislation histories and hosted MCP (secondary historical reference only; rejected as primary backend)",
+      "source_url": "https://github.com/lexifina/global-law",
+      "documentation_url": "https://github.com/lexifina/global-law/blob/main/MCP.md",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "secondary_reference_only",
+      "probe_date": "2026-12-19",
+      "probe_evidence_ref": "data/probes/reuse-probe-evidence.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "hosted_streamable_http_mcp_secondary_only_noisy_ranking_and_truncation",
+        "metadata": "manifest_json_1118_corpora_with_observed_staleness_and_drift",
+        "full_text": "markdown_provisions_via_hosted_mcp_or_multi_gb_git_submodules",
+        "anchors": "git_file_paths_inconsistent_citation_rules_across_corpora",
+        "languages": ["multilingual"],
+        "translation_semantics": "corpus_specific_usually_original_language_only",
+        "history_mode": "corpus_specific",
+        "date_semantics": "In-force git trailer varies heavily by corpus: Germany mixes observed/published dates (Beobachtet), UK conflates Royal Assent on first commit, China uses third-party mirrors & Redates patches, Japan has mishiko future-branch drift",
+        "legislative_status": "corpus_specific_high_staleness_only_1_2_pct_national_current",
+        "citations": "partial_broken_for_cn_civil_code_uk_dpa_and_de_bgb_in_t010_probes",
+        "freshness_updates": "hosted_refreshed_0300_1500_utc_but_95_6_pct_corpora_pending_or_stale",
+        "authentication": "none_60_calls_per_min_10000_per_day_1_concurrent",
+        "rights": {
+          "license_evidence_url": "https://github.com/lexifina/global-law",
+          "text_rights": "Underlying statutory texts remain governed by each jurisdiction's copyright law (PRC Art. 5, OGL v3.0, § 5 UrhG, PDL 1.0).",
+          "database_rights": "Top-level repo is CC0-1.0, BUT individual submodules impose distinct licenses (UK history is CC BY 4.0 + MIT; China mirrors mix MIT/Apache-2.0/unlicensed repos).",
+          "editorial_rights": "Git history arrangements and commit messages in UK corpus require CC BY 4.0 attribution; JP requires PDL 1.0 modification disclosure.",
+          "robots_txt_policy": "Hosted MCP rate limit 60/min, 10,000/day, 1 concurrent; do not clone 13.8 GB DE repo"
+        },
+        "observed_coverage_dates": {
+          "from": "1801-06-20",
+          "to": "2026-12-19",
+          "note": "T010 live audit of hosted MCP (972/991 served vs 1,118 manifest) and 4 submodules (CN, UK, DE, JP)."
+        },
+        "tested_doc_types": [
+          "hosted_mcp_initialize_and_tools_list",
+          "hosted_mcp_read_law_find_provision_search_law_resolve_citations",
+          "submodule_manifest_and_freshness_audit"
+        ],
+        "caveats": [
+          "REJECTED as primary backend (T010): only 1.2% of national corpora are current; China collection paused 2026-11-21 and relies on third-party mirrors for flk.npc.gov.cn.",
+          "UK corpus holds current-only text for 4,375 Acts despite claiming history='in-force'; Japan hosted MCP drops 92 in-force amendments due to mishiko branch drift.",
+          "Permitted ONLY as an opt-in secondary historical reference with explicit source_authority='secondary_third_party' labeling and corpus-specific license attribution."
+        ]
+      }
+    },
+    {
+      "source_id": "SG_SSO",
+      "name": "Singapore Statutes Online (SSO)",
+      "region": "Asia",
+      "jurisdiction_id": "sg-national",
+      "jurisdiction_label": "Singapore",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Attorney-General's Chambers Singapore",
+      "corpus_focus": "Acts of Parliament, Subsidiary Legislation, Bills, Revised Editions",
+      "source_url": "https://sso.agc.gov.sg/",
+      "documentation_url": "https://sso.agc.gov.sg/Terms-Of-Use",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "unverified",
+        "live_search": "blocked_cloudfront_http_403_on_observed_egress",
+        "metadata": "blocked_cloudfront_http_403",
+        "full_text": "blocked_cloudfront_http_403",
+        "anchors": "unverified_blocked_403",
+        "languages": ["en"],
+        "translation_semantics": "unverified_blocked_403",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_blocked_403",
+        "legislative_status": "unverified_blocked_403",
+        "citations": "unverified_blocked_403",
+        "freshness_updates": "unverified_blocked_403",
+        "authentication": "unverified_cloudfront_403_edge_block",
+        "rights": {
+          "license_evidence_url": "https://sso.agc.gov.sg/Terms-Of-Use",
+          "text_rights": "Not verified — all requests returned CloudFront HTTP 403 'Request blocked'.",
+          "database_rights": "Not verified — Terms of Use unreachable due to CloudFront HTTP 403.",
+          "editorial_rights": "Not verified — blocked at CloudFront edge.",
+          "robots_txt_policy": "Unreadable: https://sso.agc.gov.sg/robots.txt returned CloudFront HTTP 403 'Request blocked'"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Blocked at CloudFront edge (HTTP 403) on robots.txt and homepage from observed non-SG proxy egress in T100; re-test from a non-proxied or Singapore network."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "CloudFront HTTP 403 'Request blocked' returned on every tested path (may be geo/IP-reputation specific to the probe host proxy exit).",
+          "Re-test from a non-proxied / Singapore network before final classification; never bypass edge blocks."
+        ]
+      }
+    },
+    {
+      "source_id": "KR_MOLEG_KLRI",
+      "name": "South Korea National Law Information Center (MOLEG) & KLRI Statutes",
+      "region": "Asia",
+      "jurisdiction_id": "kr-national",
+      "jurisdiction_label": "South Korea",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Ministry of Government Legislation (MOLEG) / KLRI",
+      "corpus_focus": "Korean national statutes, presidential decrees, administrative rules, official English translations (KLRI)",
+      "source_url": "https://www.law.go.kr/",
+      "documentation_url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_api_key",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "drf_open_api_191_endpoints_requires_free_oc_key_and_ip_registration_public_html_reachable",
+        "metadata": "public_html_version_headers_lsiSeq_efYd_and_oc_gated_drf_xml_json",
+        "full_text": "public_law_go_kr_lsInfoR_html_fragment_fallback_or_oc_gated_drf_api",
+        "anchors": "lsiSeq_efYd_and_korean_article_labels_제1조",
+        "languages": ["ko"],
+        "translation_semantics": "original_authoritative_korean_only_klri_english_translations_copyrighted_never_reproduced",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Exposes effective date (efYd / [시행 2026. 9. 11.]) and promulgation date/act number ([법률 제21445호, 2026. 3. 10., 일부개정]) per lsiSeq version; full 연혁 history requires OC API key",
+        "legislative_status": "version_header_enforcement_date_and_act_number_drf_history_requires_oc_key",
+        "citations": "lsiSeq_efYd_korean_statute_name_and_act_number",
+        "freshness_updates": "live_law_go_kr_html_and_oc_gated_open_api",
+        "authentication": "oc_api_key_and_ip_registration_required_for_drf_open_api_public_html_unauthenticated",
+        "rights": {
+          "license_evidence_url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+          "text_rights": "Korean statutory texts from MOLEG are publicly served and generally excluded from copyright under Korean Copyright Act Art. 7 (legal-basis note; no machine-readable site licence page located during T100 probe — confirm before production ingestion).",
+          "database_rights": "DRF Open API requires free OC credential and IP registration via open.law.go.kr; law.go.kr robots.txt allows all (Allow: /).",
+          "editorial_rights": "KLRI English translations on elaw.klri.re.kr are strictly © KLRI with NO reproduction or distribution without authorization (https://elaw.klri.re.kr/eng_service/askCopyright.do) — NEVER ingest or reproduce KLRI English translations.",
+          "robots_txt_policy": "www.law.go.kr HTTP 200: User-agent:* Allow: /; elaw.klri.re.kr HTTP 200: Googlebot-specific disallows only (excluded for copyright)"
+        },
+        "observed_coverage_dates": {
+          "from": "2026-03-10",
+          "to": "2026-09-11",
+          "note": "Verified 개인정보 보호법 (Personal Information Protection Act, lsiSeq=283839, [시행 2026. 9. 11.][법률 제21445호, 2026. 3. 10., 일부개정]) 제1조 from public HTML fragment; DRF Open API verified as OC-credential-gated."
+        },
+        "tested_doc_types": [
+          "statute_html_fragment",
+          "open_api_error_response",
+          "translation_portal"
+        ],
+        "caveats": [
+          "Structured DRF Open API (/DRF/lawSearch.do) requires an OC credential (free registration + IP registration on open.law.go.kr); unauthenticated calls return '필수 입력값이 존재하지 않습니다'.",
+          "Public HTML fragment endpoint (LSW/lsInfoR.do) is undocumented and should be used only as a fixture/fallback.",
+          "NEVER ingest or reproduce KLRI English translations (© KLRI, reproduction prohibited without authorization per https://elaw.klri.re.kr/eng_service/askCopyright.do).",
+          "No machine-readable site licence page was located for law.go.kr during T100 probe; Korean Copyright Act Art. 7 note should be confirmed before production ingestion."
+        ]
+      }
+    },
+    {
+      "source_id": "IN_INDIACODE",
+      "name": "India Code (Digital Repository of All Central and State Acts)",
+      "region": "Asia",
+      "jurisdiction_id": "in-national",
+      "jurisdiction_label": "India",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Ministry of Law and Justice, Government of India",
+      "corpus_focus": "Central Acts, State Acts, Subordinate Legislation",
+      "source_url": "https://indiacode.gov.in/",
+      "documentation_url": "https://indiacode.gov.in/server/api",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional/in_indiacode_it_act_2000_dspace_item.json",
+        "data/fixtures/regional/in_indiacode_it_act_2000_s1_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "dspace_9_1_rest_discover_search_objects_public_requires_central_community_scope",
+        "metadata": "dspace_dublin_core_item_json_act_id_act_number_enact_enforcement_dates_ministry",
+        "full_text": "dspace_text_bundle_extracted_txt_and_original_pdf_bitstreams",
+        "anchors": "dspace_item_uuid_handle_act_id_and_section_numbers_in_text_bitstream",
+        "languages": ["en", "hi"],
+        "translation_semantics": "english_authoritative_central_acts_hindi_pdf_text_bitstreams_also_present",
+        "history_mode": "current_only",
+        "date_semantics": "Separates dc.date.enact_date (2000-06-09), dc.date.enforcement_date (17-10-2000), dc.date.last_modified, and bitstream consolidation header ('As on the 27th June, 2025'); NO point-in-time historical versions observed",
+        "legislative_status": "dc_identifier_repealed_boolean_flag_latest_consolidation_only",
+        "citations": "dc_identifier_act_id_act_number_year_and_dspace_handle",
+        "freshness_updates": "live_dspace_9_1_rest_api_with_item_lastModified_timestamps",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://indiacode.gov.in/",
+          "text_rights": "Official Government of India legislation; no machine-readable site licence/terms page was located during T100 probe — confirm Government of India website copyright policy before production bulk ingestion.",
+          "database_rights": "DSpace 9.1 REST API publicly accessible without auth; site licence unverified pending legal review.",
+          "editorial_rights": "dc.description.abstract and dc.legislation.history appear editorial summaries — do NOT treat as authoritative statutory text.",
+          "robots_txt_policy": "Not served: www.indiacode.nic.in/robots.txt redirects to HTML home; indiacode.gov.in/robots.txt returns HTTP 500"
+        },
+        "observed_coverage_dates": {
+          "from": "2000-06-09",
+          "to": "2025-06-27",
+          "note": "Verified Information Technology Act, 2000 (Central, Act 21 of 2000, act_id AC_CEN_45_76_00001_200021_1517807324077) DSpace item metadata + s. 1 TEXT bitstream ('As on the 27th June, 2025'). Latest consolidation only."
+        },
+        "tested_doc_types": [
+          "dspace_discovery_search",
+          "item_metadata",
+          "bitstream_text",
+          "pdf_bitstream_listing"
+        ],
+        "caveats": [
+          "Latest consolidation only observed (history_mode=current_only); no point-in-time version API observed.",
+          "Domain migrated to indiacode.gov.in (DSpace 9.1); old www.indiacode.nic.in/server/api failed at network level.",
+          "Discovery search MUST scope to the CENTRAL community (scope=f467b316-98f0-4c08-a722-a2627e45bc19) to avoid state-level duplicates of Central Acts.",
+          "dc.description.abstract is editorial commentary and must not be treated as official statutory text; inline PDF footnote markers occur in TEXT bitstreams.",
+          "No machine-readable site licence page was located during T100 probe; reuse basis must be confirmed before production ingestion."
+        ]
+      }
+    },
+    {
+      "source_id": "HK_ELEG",
+      "name": "Hong Kong e-Legislation (HKeL)",
+      "region": "Asia",
+      "jurisdiction_id": "cn-hk",
+      "jurisdiction_label": "Hong Kong SAR",
+      "jurisdiction_scope": "subnational",
+      "publisher_kind": "Official government",
+      "publisher_name": "Department of Justice, Government of the HKSAR",
+      "corpus_focus": "Ordinances, Subsidiary Legislation, Constitutional Instruments (bilingual English/Traditional Chinese)",
+      "source_url": "https://www.elegislation.gov.hk/",
+      "documentation_url": "https://www.elegislation.gov.hk/important-notices",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "probe_date": null,
+      "probe_evidence_ref": null,
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "unverified",
+        "live_search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": ["en", "zh-Hant"],
+        "translation_semantics": "unverified_bilingual_authentic_ordinances",
+        "history_mode": "unknown",
+        "date_semantics": "unverified",
+        "legislative_status": "unverified",
+        "citations": "unverified",
+        "freshness_updates": "unverified",
+        "authentication": "unverified",
+        "rights": {
+          "license_evidence_url": "https://www.elegislation.gov.hk/important-notices",
+          "text_rights": "unverified_pending_probe",
+          "database_rights": "unverified_pending_probe",
+          "editorial_rights": "unverified_pending_probe",
+          "robots_txt_policy": "unverified_pending_probe"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Regional expansion entry discovered in T012; not yet live-probed."
+        },
+        "tested_doc_types": [],
+        "caveats": ["Unprobed regional expansion candidate; do not claim live coverage."]
+      }
+    },
+    {
+      "source_id": "TW_LAWS_MOJ",
+      "name": "Laws & Regulations Database of the Republic of China (Taiwan MOJ)",
+      "region": "Asia",
+      "jurisdiction_id": "tw-region",
+      "jurisdiction_label": "Taiwan",
+      "jurisdiction_scope": "subnational",
+      "publisher_kind": "Official government",
+      "publisher_name": "Ministry of Justice (Taiwan)",
+      "corpus_focus": "Statutes, regulations, judicial interpretations, official English translations",
+      "source_url": "https://law.moj.gov.tw/",
+      "documentation_url": "https://law.moj.gov.tw/Eng/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "probe_date": null,
+      "probe_evidence_ref": null,
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "unverified",
+        "live_search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": ["zh-Hant", "en"],
+        "translation_semantics": "unverified",
+        "history_mode": "unknown",
+        "date_semantics": "unverified",
+        "legislative_status": "unverified",
+        "citations": "unverified",
+        "freshness_updates": "unverified",
+        "authentication": "unverified",
+        "rights": {
+          "license_evidence_url": "https://law.moj.gov.tw/",
+          "text_rights": "unverified_pending_probe",
+          "database_rights": "unverified_pending_probe",
+          "editorial_rights": "unverified_pending_probe",
+          "robots_txt_policy": "unverified_pending_probe"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Regional expansion entry discovered in T012; not yet live-probed."
+        },
+        "tested_doc_types": [],
+        "caveats": ["Unprobed regional expansion candidate; do not claim live coverage."]
+      }
+    },
+    {
+      "source_id": "AF_AFRICANLII",
+      "name": "AfricanLII (Pan-African Legal Information Institute)",
+      "region": "Africa",
+      "jurisdiction_id": "af-pan-african",
+      "jurisdiction_label": "Pan-African (multi-country)",
+      "jurisdiction_scope": "supranational",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "publisher_name": "AfricanLII / Laws.Africa",
+      "corpus_focus": "African regional court judgments, national legislation, gazettes (Akoma Ntoso ecosystem)",
+      "source_url": "https://africanlii.org/",
+      "documentation_url": "https://laws.africa/platform/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_by_robots_txt_content_signal_ai_input_no_and_ai_agent_disallow",
+        "metadata": "unverified_stopped_at_robots_txt",
+        "full_text": "blocked_without_laws_africa_license_or_api",
+        "anchors": "unverified_stopped_at_robots_txt",
+        "languages": ["en", "fr", "pt", "sw"],
+        "translation_semantics": "unverified_stopped_at_robots_txt",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_stopped_at_robots_txt",
+        "legislative_status": "unverified_stopped_at_robots_txt",
+        "citations": "unverified_stopped_at_robots_txt",
+        "freshness_updates": "unverified_stopped_at_robots_txt",
+        "authentication": "laws_africa_platform_api_license_required",
+        "rights": {
+          "license_evidence_url": "https://africanlii.org/terms-of-use/",
+          "text_rights": "Content pages not fetched due to robots.txt AI-agent disallow and Content-Signal: ai-input=no, ai-train=no.",
+          "database_rights": "robots.txt directs API/commercial licensing to the Laws.Africa Legal Knowledge Platform (https://laws.africa/platform/).",
+          "editorial_rights": "AfricanLII / Laws.Africa editorial and Akoma Ntoso enrichments require a Laws.Africa licence agreement.",
+          "robots_txt_policy": "HTTP 200: User-agent: * Content-Signal: search=yes, ai-train=no, ai-input=no (Laws.Africa block); Claude-User, ChatGPT-User & other AI agents Disallow: /; /api/, /search/, judgments and gazettes disallowed"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "T100 stopped strictly at robots.txt (HTTP 200); zero content pages requested to honor Content-Signal: ai-input=no and AI-agent Disallow."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "robots.txt declares Content-Signal: ai-input=no, ai-train=no and Disallow: / for AI agents; automated LLM/MCP ingestion is prohibited without a Laws.Africa Legal Knowledge Platform API/licence agreement.",
+          "No content fixtures were collected."
+        ]
+      }
+    },
+    {
+      "source_id": "ZA_SAFLII",
+      "name": "SAFLII (Southern African Legal Information Institute)",
+      "region": "Africa",
+      "jurisdiction_id": "za-southern-africa",
+      "jurisdiction_label": "South Africa and Southern/Eastern Africa",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "publisher_name": "SAFLII",
+      "corpus_focus": "South African Constitutional Court, Supreme Court of Appeal, High Court judgments, consolidated legislation",
+      "source_url": "https://www.saflii.org/",
+      "documentation_url": "https://www.saflii.org/content/about-saflii",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_by_robots_txt_ai_agent_disallow_and_cloudflare_challenge",
+        "metadata": "unverified_stopped_at_robots_txt",
+        "full_text": "blocked_without_saflii_or_laws_africa_agreement",
+        "anchors": "unverified_stopped_at_robots_txt",
+        "languages": ["en"],
+        "translation_semantics": "unverified_stopped_at_robots_txt",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_stopped_at_robots_txt",
+        "legislative_status": "unverified_stopped_at_robots_txt",
+        "citations": "unverified_stopped_at_robots_txt",
+        "freshness_updates": "unverified_stopped_at_robots_txt",
+        "authentication": "written_permission_or_licensed_upstream_required",
+        "rights": {
+          "license_evidence_url": "https://www.saflii.org/content/terms-use",
+          "text_rights": "Terms page not fetched because robots.txt disallows anthropic-ai/Claude-Web/ClaudeBot; Content-Signal reserves EU DSM Art. 4 rights.",
+          "database_rights": "Written permission/data agreement with SAFLII (Wits Law School) or licensed upstream required.",
+          "editorial_rights": "Unverified — stopped strictly after robots.txt (0 content fetches).",
+          "robots_txt_policy": "HTTP 200 Cloudflare-managed robots.txt: User-agent * Content-Signal: search=yes, ai-train=no, use=reference; ClaudeBot, anthropic-ai, Claude-Web Disallow: /; cf-mitigated: challenge."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "T120 stopped strictly after robots.txt (HTTP 200, 0 content fetches) to honor AI-agent Disallow and Cloudflare challenge."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "robots.txt disallows anthropic-ai / Claude-Web / ClaudeBot and declares Content-Signal ai-train=no, use=reference with cf-mitigated: challenge.",
+          "Zero content or terms pages were fetched; lawful access requires written permission from SAFLII or a licensed upstream."
+        ]
+      }
+    },
+    {
+      "source_id": "KE_KENYALAW",
+      "name": "Kenya Law (National Council for Law Reporting)",
+      "region": "Africa",
+      "jurisdiction_id": "ke-national",
+      "jurisdiction_label": "Kenya",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "National Council for Law Reporting (Kenya Law)",
+      "corpus_focus": "Laws of Kenya (Akoma Ntoso consolidated legislation), Kenya Law Reports, Gazettes",
+      "source_url": "https://new.kenyalaw.org/",
+      "documentation_url": "https://kenyalaw.org/terms-of-use/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_by_robots_txt_content_signal_ai_input_no_and_disallowed_paths",
+        "metadata": "unverified_no_content_requested",
+        "full_text": "blocked_without_nclr_licensing_agreement",
+        "anchors": "unverified_akn_provisions_disallowed_by_robots_txt",
+        "languages": ["en"],
+        "translation_semantics": "unverified_no_content_requested",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_akn_expression_dates_expected_not_probed",
+        "legislative_status": "unverified_no_content_requested",
+        "citations": "unverified_no_content_requested",
+        "freshness_updates": "unverified_no_content_requested",
+        "authentication": "nclr_licensing_agreement_or_laws_africa_api_required",
+        "rights": {
+          "license_evidence_url": "https://kenyalaw.org/terms-of-use/",
+          "text_rights": "Terms of Use state raw unannotated documents are CC BY-NC 4.0, BUT automated scraping, bulk extraction, commercial redistribution, and AI training are prohibited without an NCLR Licensing Agreement.",
+          "database_rights": "NCLR Licensing Agreement or Laws.Africa platform API required; automated crawling of /api/, /search/, /judgments/, /akn/ke/judgment/, and /akn/*/provision/* is disallowed.",
+          "editorial_rights": "Kenya Law Reports annotations and editorial enhancements are protected by NCLR.",
+          "robots_txt_policy": "HTTP 200: User-agent: * Content-Signal: ai-train=no, search=yes, ai-input=no; Disallow: /api/, /search/, /judgments/, /akn/ke/judgment/, /akn/*/provision/*; Crawl-delay: 5; ClaudeBot/anthropic-ai/Claude-Web disallowed"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "T100 read only robots.txt and terms-of-use for compliance; zero legislation or judgment content requested."
+        },
+        "tested_doc_types": [
+          "robots_txt",
+          "terms_of_use"
+        ],
+        "caveats": [
+          "robots.txt sets Content-Signal: ai-input=no and disallows /api/, /search/, /judgments/, and /akn/*/provision/*; Terms of Use prohibit automated scraping and AI training without an NCLR Licensing Agreement.",
+          "Lawful route: obtain an NCLR Licensing Agreement or Laws.Africa platform API credential."
+        ]
+      }
+    },
+    {
+      "source_id": "NG_PLAC_GAZETTES",
+      "name": "Nigeria PLAC Laws of the Federation & Post-2002 Federal Acts Listing",
+      "region": "Africa",
+      "jurisdiction_id": "ng-national",
+      "jurisdiction_label": "Nigeria",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Non-official NGO secondary legal compilation",
+      "publisher_name": "Policy and Legal Advocacy Centre (PLAC)",
+      "corpus_focus": "Laws of the Federation of Nigeria 2004 (HTML view2.php & PDFs, frozen at 2002-12-31) plus post-2002 federal Act PDF index (placng.org/i/acts/)",
+      "source_url": "https://placng.org/lawsofnigeria/",
+      "documentation_url": "https://placng.org/lawsofnigeria/faq.php",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/ng_plac_lfn2004_acts_authentication_act_view2_sn14.html",
+        "data/fixtures/regional-wave2/ng_plac_post2002_acts_listing_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "html_index_and_post2002_wordpress_act_listing",
+        "metadata": "lfn2004_statute_titles_commencement_and_post2002_pdf_links",
+        "full_text": "secondary_ngo_html_for_select_lfn2004_acts_mostly_scanned_pdfs",
+        "anchors": "view2_sn_and_section_numbers_in_lfn2004_html",
+        "languages": ["en"],
+        "translation_semantics": "original_english_secondary_ngo_compilation",
+        "history_mode": "as_enacted",
+        "date_semantics": "LFN 2004 revised edition is frozen as at 2002-12-31 per PLAC FAQ; post-2002 Acts are standalone PDF listings without consolidation.",
+        "legislative_status": "non_official_frozen_2002_12_31_cutoff_requires_official_gazette_verification",
+        "citations": "lfn2004_chapter_numbers_and_act_titles",
+        "freshness_updates": "static_lfn2004_plus_periodic_post2002_pdf_uploads",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://placng.org/lawsofnigeria/faq.php",
+          "text_rights": "Underlying text is Nigerian federal legislation; PLAC compilation carries '© Copyright Policy and Legal Advocacy Centre 2026' with no explicit reuse licence — attribute PLAC and treat as secondary non-official compilation.",
+          "database_rights": "No robots.txt served on placng.org (HTTP 404); Gazettes.Africa has closed and NigeriaLII successor is excluded due to robots.txt ai-input=no and Claude-User Disallow.",
+          "editorial_rights": "PLAC NGO compilation and formatting remain © PLAC 2026.",
+          "robots_txt_policy": "placng.org HTTP 404 (no restriction declared); nigerialii.org excluded (ai-input=no, Claude-User Disallow: /); gazettes.africa closed."
+        },
+        "observed_coverage_dates": {
+          "from": "1962-01-01",
+          "to": "2026-11",
+          "note": "Verified Acts Authentication Act (LFN 2004, commencement 1962-01-01, frozen at 2002-12-31) verbatim HTML and 20 post-2002 Act PDF links incl. Electoral Act 2026."
+        },
+        "tested_doc_types": [
+          "statute_index_html",
+          "statute_full_text_html(LFN 2004)",
+          "statute_pdf(HEAD only)",
+          "post_2002_act_pdf_listing",
+          "faq_scope_statement"
+        ],
+        "caveats": [
+          "Non-official NGO compilation (© PLAC 2026); LFN 2004 is frozen at 2002-12-31 and MUST NOT be presented as current consolidated Nigerian law.",
+          "Gazettes.Africa has closed; successor NigeriaLII is strictly excluded (robots.txt ai-input=no and Claude-User Disallow: /)."
+        ]
+      }
+    },
+    {
+      "source_id": "BR_PLANALTO_LEXML",
+      "name": "Brazil Planalto Portal da Legislação & LexML Brasil",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "br-federal",
+      "jurisdiction_label": "Brazil",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Presidência da República / Senado Federal (LexML)",
+      "corpus_focus": "Federal Constitution, Codes, Federal Laws, Decrees, LexML URN legislative/judicial discovery network",
+      "source_url": "https://www.lexml.gov.br/",
+      "documentation_url": "https://www2.camara.leg.br/legin/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional/br_lexml_urn_lei_13709_2018.html",
+        "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "urn_resolver_allowed_at_lexml_urn_path_busca_sru_disallowed_by_robots_txt",
+        "metadata": "lexml_urn_html_ementa_apelidos_legislative_history_and_official_publication_links",
+        "full_text": "camara_legin_html_original_publication_via_lexml_links_planalto_tls_unreachable_in_probe",
+        "anchors": "urn_lex_identifiers_and_portuguese_article_labels_art_1_art_2",
+        "languages": ["pt"],
+        "translation_semantics": "original_authoritative_portuguese_only",
+        "history_mode": "as_enacted",
+        "date_semantics": "URN LEX embeds enactment date (2018-08-14) and LexML separates enactment date from DOU Official Publication date (2018-08-15, DOU Seção 1 p. 59); Planalto consolidated/multivigente versions not reachable in T100 probe",
+        "legislative_status": "lexml_links_original_publication_and_planalto_multivigente_status_unverified_when_planalto_unreachable",
+        "citations": "urn_lex_br_standard_and_camara_senado_legislative_links",
+        "freshness_updates": "nginx_cached_urn_pages_and_camara_legin_html",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.lexml.gov.br/",
+          "text_rights": "Official Brazilian legislative texts are excluded from copyright under Lei nº 9.610/1998 art. 8º, IV (statutory legal-basis note; no machine-readable site licence page located during T100 probe — confirm before production ingestion).",
+          "database_rights": "No site licence page located on lexml.gov.br; obey robots.txt strictly (Allow: /urn, Crawl-delay: 5; Disallow: /busca/, /doc/, /linker/).",
+          "editorial_rights": "Distinguish official statutory text from LexML referenced doctrine tables (Doutrina Referenciada) and experimental Linker annotations.",
+          "robots_txt_policy": "lexml.gov.br HTTP 200: Disallow: /busca/ /doc/ /linker/; Allow: /urn /sru; Crawl-delay: 5 (/busca/SRU disallowed & NOT requested; lowercase /sru HTTP 404). www2.camara.leg.br HTTP 200: /legin/ allowed. www.planalto.gov.br TLS closed."
+        },
+        "observed_coverage_dates": {
+          "from": "2018-08-14",
+          "to": "2018-08-15",
+          "note": "Verified Lei nº 13.709/2018 (LGPD, urn:lex:br:federal:lei:2018-08-14;13709): LexML URN metadata page + Câmara LegIn original publication Arts. 1-2 excerpt (DOU 2018-08-15)."
+        },
+        "tested_doc_types": [
+          "urn_lex_record",
+          "original_publication_text"
+        ],
+        "caveats": [
+          "LexML SRU endpoint (/busca/SRU) falls under robots.txt Disallow: /busca/ and MUST NOT be called without explicit LexML permission; robots-allowed lowercase /sru returns HTTP 404.",
+          "Respect Crawl-delay: 5 on www.lexml.gov.br.",
+          "www.planalto.gov.br closed TLS connections on 3 attempts from the probe host (possibly egress-specific); re-test from a non-proxied network for consolidated multivigente texts.",
+          "Observed full text fixture is original publication (Câmara LegIn, history_mode=as_enacted), not later consolidated amendments.",
+          "No machine-readable site licence page was located during T100 probe; Lei 9.610/1998 art. 8 IV is a statutory legal-basis note to confirm before production ingestion."
+        ]
+      }
+    },
+    {
+      "source_id": "MX_DIPUTADOS_DOF",
+      "name": "Mexico Cámara de Diputados (Leyes Federales) & Diario Oficial de la Federación (DOF)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "mx-federal",
+      "jurisdiction_label": "Mexico",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Cámara de Diputados / Secretaría de Gobernación (DOF)",
+      "corpus_focus": "Federal Constitution, Federal Laws, Codes (321 laws in force index, consolidated PDF/DOC links, and per-law DOF reform decree histories)",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+      "documentation_url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/mx_diputados_leyesbiblio_index_excerpt.json",
+        "data/fixtures/regional-wave2/mx_diputados_lft_reform_history_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "iso_8859_1_html_index_table_321_federal_laws_in_force",
+        "metadata": "law_titles_original_dof_dates_last_reform_dof_dates_status_flags_and_ref_decree_tables",
+        "full_text": "consolidated_pdf_and_doc_links_on_diputados_dof_detail_pages_excluded",
+        "anchors": "index_row_numbers_slug_ref_pages_and_reform_decree_numbers",
+        "languages": ["es"],
+        "translation_semantics": "original_authoritative_spanish_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Tracks original DOF publication date, last-reform DOF date, and numbered reform decree dates (ref/*.htm); no point-in-time historical statutory text API.",
+        "legislative_status": "in_force_index_with_row_flags_nueva_reforma_and_abrogado_plazo",
+        "citations": "federal_law_titles_and_dof_publication_dates",
+        "freshness_updates": "http_last_modified_on_leyesbiblio_index_and_ref_pages",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+          "text_rights": "Official Mexican federal legal texts (LFDA art. 14 legal-basis note; no site licence page located during T120 probe — confirm reuse terms and attribute Cámara de Diputados & DOF).",
+          "database_rights": "www.diputados.gob.mx serves no robots.txt (HTTP 404); dof.gob.mx robots.txt disallows /nota_detalle.php?, /nota_to_doc.php?, /copias_cert.php? (never fetched).",
+          "editorial_rights": "Attribute Cámara de Diputados (LeyesBiblio) and Diario Oficial de la Federación.",
+          "robots_txt_policy": "www.diputados.gob.mx HTTP 404 (no restriction); dof.gob.mx disallows /nota_detalle.php?, /nota_to_doc.php?, /copias_cert.php?; www.dof.gob.mx TLS cert mismatch (never bypassed)."
+        },
+        "observed_coverage_dates": {
+          "from": "1889-10-07",
+          "to": "2026-12-19",
+          "note": "Verified 321 federal laws in force (index Last-Modified 2026-12-19); CPEUM last reform DOF 2026-10-07; Ley Federal del Trabajo 54 reform decrees through DOF 2026-05-14."
+        },
+        "tested_doc_types": [
+          "federal_law_index_html",
+          "reform_history_html",
+          "consolidated_text_pdf(HEAD only)"
+        ],
+        "caveats": [
+          "HTML is ISO-8859-1 table markup without a JSON API; no point-in-time historical statutory text reconstruction.",
+          "DOF gazette detail pages (/nota_detalle.php?) are strictly excluded per dof.gob.mx/robots.txt and www.dof.gob.mx TLS mismatch is never bypassed."
+        ]
+      }
+    },
+    {
+      "source_id": "CL_BCN_LEYCHILE",
+      "name": "Chile BCN LeyChile (Biblioteca del Congreso Nacional)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "cl-national",
+      "jurisdiction_label": "Chile",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Biblioteca del Congreso Nacional de Chile",
+      "corpus_focus": "Chilean statutes, decrees, historical consolidated versions, XML legal web services",
+      "source_url": "https://www.bcn.cl/leychile/",
+      "documentation_url": "https://www.leychile.cl/Consulta/obtxml",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "obtxml_webservice_by_idNorma_subject_to_strict_origin_http_429_rate_quota",
+        "metadata": "esquema_intercambio_norma_v1_xml_idNorma_fechaVersion_promulgacion_publicacion_derogado",
+        "full_text": "obtxml_opt7_xml_structured_provisions_with_verbatim_margin_amendment_notes",
+        "anchors": "idNorma_idParte_and_spanish_article_labels",
+        "languages": ["es"],
+        "translation_semantics": "original_authoritative_spanish_only",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Separates fecha_promulgacion (2005-09-17), fecha_publicacion (2005-09-22), norm-level fechaVersion (2026-04-16), and part-level fechaVersion (47 distinct part versions observed across 2005-09-22..2026-04-16); historical idVersion fetch unverified due to HTTP 429",
+        "legislative_status": "xml_derogado_attribute_no_derogado_and_part_level_fechaVersion",
+        "citations": "idNorma_idParte_and_inline_margin_amending_law_references",
+        "freshness_updates": "cloudfront_cached_obtxml_xml_origin_strictly_rate_limited_429",
+        "authentication": "none_strict_origin_http_429_service_limit_with_retry_after_300",
+        "rights": {
+          "license_evidence_url": "https://www.bcn.cl/leychile/",
+          "text_rights": "Official Chilean legislation XML served by BCN LeyChile; no machine-readable site licence statement was located on bcn.cl or datos.bcn.cl during T100 probe — confirm with BCN before production ingestion.",
+          "database_rights": "No licence statement located; origin enforces strict HTTP 429 quota ('Service limit has been reached', Retry-After: 300) requiring BCN-agreed quota or aggressive caching.",
+          "editorial_rights": "XML Texto includes official right-margin amendment citations verbatim.",
+          "robots_txt_policy": "Not served: www.leychile.cl/robots.txt and www.bcn.cl/robots.txt redirect to HTML pages (no robots.txt policy declared)"
+        },
+        "observed_coverage_dates": {
+          "from": "2005-09-17",
+          "to": "2026-04-16",
+          "note": "Verified Constitución Política de la República de Chile (Decreto 100/2005, idNorma=242302, norm fechaVersion 2026-04-16, 47 part versions 2005-09-22..2026-04-16, Artículo 1 excerpt)."
+        },
+        "tested_doc_types": [
+          "norma_xml_full_text"
+        ],
+        "caveats": [
+          "Only one HTTP 200 succeeded (CloudFront cache hit, Age 23801 s); 3 subsequent origin requests returned HTTP 429 ('Service limit has been reached', Retry-After: 300), including after waiting >300 s.",
+          "Historical retrieval via idVersion could not be verified because of HTTP 429 throttling.",
+          "Production adapter MUST enforce aggressive local caching, honor Retry-After headers, and obtain a BCN-agreed quota.",
+          "No machine-readable site licence statement was located during T100 probe; confirm reuse terms with BCN before production ingestion."
+        ]
+      }
+    },
+    {
+      "source_id": "AR_INFOLEG",
+      "name": "Argentina InfoLEG (Información Legislativa y Documental)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "ar-national",
+      "jurisdiction_label": "Argentina",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Ministerio de Justicia (Argentina)",
+      "corpus_focus": "National laws, decrees, resolutions, Boletín Oficial summaries, original texts (norma.htm), non-authentic consolidated texts (texact.htm), and modification links",
+      "source_url": "https://servicios.infoleg.gob.ar/infolegInternet/",
+      "documentation_url": "https://www.argentina.gob.ar/normativa",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/ar_infoleg_ley_25326_vernorma_64790.html",
+        "data/fixtures/regional-wave2/ar_infoleg_ley_25326_texact_art1_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "direct_infoleg_id_lookup_verNorma_and_texact_html",
+        "metadata": "verNorma_html_sanction_date_boletin_oficial_citation_and_verVinculos_counts",
+        "full_text": "original_norma_htm_and_non_authentic_consolidated_texact_htm",
+        "anchors": "infoleg_numeric_id_and_spanish_articulo_labels",
+        "languages": ["es"],
+        "translation_semantics": "original_spanish_boletin_oficial_authentic_vs_non_authentic_consolidated_text",
+        "history_mode": "partial_revisions",
+        "date_semantics": "Separates sanction date (04-oct-2000), Boletín Oficial publication date (02-nov-2000), original text vs single current consolidated text (texact.htm), and bidirectional verVinculos counts; no dated point-in-time versions.",
+        "legislative_status": "bidirectional_modification_links_verVinculos_modo_1_and_2",
+        "citations": "infoleg_id_law_number_and_boletin_oficial_issue_page",
+        "freshness_updates": "live_infoleg_html_and_normativa_portal",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.argentina.gob.ar/normativa/aviso-legal",
+          "text_rights": "Official Argentine legal text; Aviso legal states ONLY Boletín Oficial texts are authentic (Decretos 659/1947, 207/2016) and disclaims accuracy of updated texts.",
+          "database_rights": "No verified open reuse licence (CC BY 4.0 footer exists only in an unrendered HTML comment — do not rely on it; InfoLEG footer states 'Copyright 2005 Ministerio de Justicia').",
+          "editorial_rights": "Consolidated texts (texact.htm) carry InfoLEG accuracy disclaimer and must be labeled non-authentic.",
+          "robots_txt_policy": "www.argentina.gob.ar Crawl-delay: 10; Disallow: /search, /buscar, /servicios, /tramitar, /sites/default/files/infoleg/, /*.pdf$, /*.doc$; servicios.infoleg.gob.ar HTTP 404 (no restriction)."
+        },
+        "observed_coverage_dates": {
+          "from": "2000-10-04",
+          "to": "2026-12-20",
+          "note": "Verified Ley 25.326 (InfoLEG id=64790, sanctioned 2000-10-04, BO 2000-11-02 No 29517 p. 1; Art. 1 consolidated excerpt; 4 modified / 145 modifying norms)."
+        },
+        "tested_doc_types": [
+          "norm_summary_html",
+          "consolidated_text_html",
+          "legal_notice",
+          "portal_landing"
+        ],
+        "caveats": [
+          "Consolidated text (texact.htm) is NOT legally authentic per Aviso legal — Boletín Oficial is authentic.",
+          "Adapter strips server-issued ;jsessionid tokens, handles iso-8859-1/windows-1252 encodings, and enforces Crawl-delay: 10 plus disallowed paths on www.argentina.gob.ar."
+        ]
+      }
+    },
+    {
+      "source_id": "CB_CARICOM_COMMONLII",
+      "name": "Caribbean Legal Resources (CARICOM Treaties/Model Laws & CommonLII Caribbean)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "cb-caricom",
+      "jurisdiction_label": "Caribbean (CARICOM Member States)",
+      "jurisdiction_scope": "supranational",
+      "publisher_kind": "Official intergovernmental organization and legal information institute",
+      "publisher_name": "CARICOM Secretariat / CommonLII",
+      "corpus_focus": "CARICOM treaties, model legislation, Caribbean Court of Justice and Commonwealth Caribbean legal databases",
+      "source_url": "https://caricom.org/",
+      "documentation_url": "https://www.commonlii.org/resources/267.html",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_by_robots_txt_ai_agent_disallow_on_both_hosts",
+        "metadata": "unverified_stopped_at_robots_txt",
+        "full_text": "blocked_without_caricom_secretariat_or_commonlii_permission",
+        "anchors": "unverified_stopped_at_robots_txt",
+        "languages": ["en"],
+        "translation_semantics": "unverified_stopped_at_robots_txt",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_stopped_at_robots_txt",
+        "legislative_status": "unverified_stopped_at_robots_txt",
+        "citations": "unverified_stopped_at_robots_txt",
+        "freshness_updates": "unverified_stopped_at_robots_txt",
+        "authentication": "written_permission_required",
+        "rights": {
+          "license_evidence_url": "https://caricom.org/",
+          "text_rights": "Not verified — both caricom.org and commonlii.org disallow anthropic-ai in robots.txt (0 content fetches).",
+          "database_rights": "Lawful route requires CARICOM Secretariat permission or direct unprobed court sources (e.g. ccj.org).",
+          "editorial_rights": "Unverified — stopped strictly after robots.txt.",
+          "robots_txt_policy": "caricom.org Disallow: / for anthropic-ai (Node TLS UNABLE_TO_VERIFY_LEAF_SIGNATURE not bypassed); commonlii.org Cloudflare-managed robots.txt Disallow: / for anthropic-ai/Claude-Web/ClaudeBot + Content-Signal ai-train=no, use=reference + cf-mitigated: challenge."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "T120 stopped strictly after robots.txt on both hosts (0 content fetches)."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "Both caricom.org and commonlii.org explicitly disallow anthropic-ai in robots.txt; caricom.org also fails Node TLS chain verification.",
+          "Zero content pages were fetched."
+        ]
+      }
+    },
+    {
+      "source_id": "AE_UAE_LEGISLATION",
+      "name": "UAE Official Legislation Portal",
+      "region": "Middle East",
+      "jurisdiction_id": "ae-federal",
+      "jurisdiction_label": "United Arab Emirates",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "UAE General Secretariat of the Cabinet",
+      "corpus_focus": "Federal Constitution, Federal Decree-Laws, Cabinet Resolutions (Arabic & English)",
+      "source_url": "https://uaelegislation.gov.ae/",
+      "documentation_url": "https://uaelegislation.gov.ae/en",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "unverified",
+        "live_search": "blocked_cloudflare_http_403_on_en_and_ar",
+        "metadata": "blocked_cloudflare_http_403",
+        "full_text": "blocked_cloudflare_http_403",
+        "anchors": "unverified_blocked_403",
+        "languages": ["ar", "en"],
+        "translation_semantics": "unverified_blocked_403",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_blocked_403",
+        "legislative_status": "unverified_blocked_403",
+        "citations": "unverified_blocked_403",
+        "freshness_updates": "unverified_blocked_403",
+        "authentication": "unverified_cloudflare_403_edge_block",
+        "rights": {
+          "license_evidence_url": "https://uaelegislation.gov.ae/en",
+          "text_rights": "Not verified — content pages (/en and /ar) returned Cloudflare HTTP 403 'Sorry, you have been blocked'.",
+          "database_rights": "Not verified — requires official API/data-sharing arrangement or allow-listing.",
+          "editorial_rights": "Not verified — blocked at Cloudflare edge.",
+          "robots_txt_policy": "HTTP 200: User-agent: * Disallow: (empty — permits all), but Cloudflare returns HTTP 403 block on /en and /ar (not bypassed)"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Blocked in T100: robots.txt HTTP 200 allows all, but Cloudflare returned HTTP 403 block on /en and /ar (cf-ray ...-DXB)."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "Cloudflare HTTP 403 'Sorry, you have been blocked' returned on both /en and /ar despite permissive robots.txt; never bypass.",
+          "Requires an official API/data-sharing agreement or allow-listing."
+        ]
+      }
+    },
+    {
+      "source_id": "IL_KNESSET_NLD",
+      "name": "Israel Knesset National Legislation Database (Open OData Metadata)",
+      "region": "Middle East",
+      "jurisdiction_id": "il-national",
+      "jurisdiction_label": "Israel",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "The Knesset",
+      "corpus_focus": "Basic Laws and Knesset primary statute metadata (KNS_IsraelLaw) and amendment bindings (KNS_LawBinding) via public OData; metadata-only",
+      "source_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/",
+      "documentation_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/$metadata",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/il_knesset_odata_basic_laws_top3.json",
+        "data/fixtures/regional-wave2/il_knesset_odata_lawbinding_basic_law_the_knesset_top5.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "public_wcf_odata_v1_v3_json_filter_on_kns_israellaw",
+        "metadata": "odata_kns_israellaw_basic_law_flags_publication_dates_validity_and_kns_lawbinding",
+        "full_text": "unavailable_metadata_only_document_entities_empty_portal_js_challenged",
+        "anchors": "israellawid_and_lawbindingid_metadata_records_only",
+        "languages": ["he"],
+        "translation_semantics": "hebrew_metadata_only_english_and_arabic_not_observed_in_odata",
+        "history_mode": "metadata_only",
+        "date_semantics": "Exposes PublicationDate, LatestPublicationDate, ValidityStartDate, LastUpdatedDate, and direct/indirect amendment binding rows with Reshumot page numbers; no consolidated full text.",
+        "legislative_status": "law_validity_desc_hebrew_and_kns_lawbinding_amendment_graph",
+        "citations": "israellawid_lawid_and_reshumot_page_numbers",
+        "freshness_updates": "live_odata_service_lastupdateddate_timestamps",
+        "authentication": "none_for_odata_portal_behind_reblaze_js_challenge",
+        "rights": {
+          "license_evidence_url": "https://main.knesset.gov.il/EN/activity/Pages/Laws.aspx",
+          "text_rights": "Portal terms on main.knesset.gov.il are behind HTTP 247 Reblaze JS anti-bot challenge and were NOT bypassed; OData is published openly without auth — confirm reuse terms with the Knesset.",
+          "database_rights": "knesset.gov.il/Odata/ParliamentInfo.svc/ serves no robots.txt (HTTP 404); main.knesset.gov.il is strictly never requested.",
+          "editorial_rights": "Metadata-only OData records (text_authority=publisher_summary); never present as statutory full text.",
+          "robots_txt_policy": "knesset.gov.il HTTP 404 (no restriction); main.knesset.gov.il returns HTTP 247 Reblaze JS challenge (never bypassed)."
+        },
+        "observed_coverage_dates": {
+          "from": "1958-02-20",
+          "to": "2025-09-14",
+          "note": "Verified Basic Law: The Knesset (IsraelLawID 2000037, published 1958-02-20, latest 2025-05-13, valid) and 5 recent KNS_LawBinding amendment rows via OData."
+        },
+        "tested_doc_types": [
+          "odata_service_document",
+          "odata_edmx_metadata",
+          "israel_law_metadata_json",
+          "law_binding_amendments_json",
+          "portal_html(JS-challenged)"
+        ],
+        "caveats": [
+          "Strictly metadata-only (history_mode=metadata_only): KNS_DocumentIsraelLaw and KNS_DocumentLaw returned empty for tested IDs.",
+          "main.knesset.gov.il serves HTTP 247 Reblaze anti-bot JS challenge and is strictly blocked from requests."
+        ]
+      }
+    },
+    {
+      "source_id": "SA_BOE_LAWS",
+      "name": "Saudi Arabia Bureau of Experts at the Council of Ministers (Laws Portal)",
+      "region": "Middle East",
+      "jurisdiction_id": "sa-national",
+      "jurisdiction_label": "Saudi Arabia",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Bureau of Experts at the Council of Ministers (BOE)",
+      "corpus_focus": "Basic Law of Governance, Royal Decrees, Laws and Implementing Regulations",
+      "source_url": "https://laws.boe.gov.sa/",
+      "documentation_url": "https://laws.boe.gov.sa/BoeLaws/Laws/Folders/1",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "unverified",
+        "live_search": "unreachable_tcp_connect_timeout_on_observed_egress",
+        "metadata": "unverified_unreachable",
+        "full_text": "unverified_unreachable",
+        "anchors": "unverified_unreachable",
+        "languages": ["ar", "en"],
+        "translation_semantics": "unverified_unreachable",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_unreachable",
+        "legislative_status": "unverified_unreachable",
+        "citations": "unverified_unreachable",
+        "freshness_updates": "unverified_unreachable",
+        "authentication": "unverified_unreachable",
+        "rights": {
+          "license_evidence_url": "https://laws.boe.gov.sa/",
+          "text_rights": "Not verified — all 6 TCP connect attempts to laws.boe.gov.sa and www.boe.gov.sa timed out from probe egress.",
+          "database_rights": "Not verified — host unreachable from probe egress.",
+          "editorial_rights": "Not verified — host unreachable from probe egress.",
+          "robots_txt_policy": "Unreadable: TCP connect timeout (x6 attempts across Node and curl 20s timeout)."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Blocked/unreachable in T120: all 6 TCP connect attempts timed out (likely egress/geo-specific); re-test from a direct network."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "All 6 TCP connection attempts to *.boe.gov.sa timed out from the T120 probe egress; re-test from a direct/Gulf network before reclassification."
+        ]
+      }
+    },
+    {
+      "source_id": "AU_FRL",
+      "name": "Australia Federal Register of Legislation (FRL)",
+      "region": "Oceania",
+      "jurisdiction_id": "au-commonwealth",
+      "jurisdiction_label": "Australia (Commonwealth)",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Office of Parliamentary Counsel (Australia)",
+      "corpus_focus": "Authoritative Commonwealth Acts, Legislative Instruments, Compilations, Bills",
+      "source_url": "https://www.legislation.gov.au/",
+      "documentation_url": "https://api.prod.legislation.gov.au/v1/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [
+        "data/fixtures/regional/au_frl_privacy_act_1988_versions_odata.json",
+        "data/fixtures/regional/au_frl_privacy_act_1988_s1_s2_excerpt.json"
+      ],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "public_odata_v1_api_titles_versions_documents_fulltextversionsearch",
+        "metadata": "odata_v1_json_titleId_registerId_compilationNumber_start_end_reasons",
+        "full_text": "epub_html_docx_authorised_pdf_via_www_legislation_gov_au",
+        "anchors": "titleId_registerId_and_section_numbers_in_epub_html",
+        "languages": ["en"],
+        "translation_semantics": "original_authoritative_english_only",
+        "history_mode": "in_force_timeline",
+        "date_semantics": "OData Versions exposes start, retrospectiveStart, end, retrospectiveEnd, registeredAt, compilationNumber, and future-dated scheduled versions (e.g., 2026-12-10 Compilation 105 C2026C00555 and scheduled 2027-01-01 / 2027-12-02 amending versions)",
+        "legislative_status": "odata_status_InForce_isCurrent_isLatest_hasUnincorporatedAmendments",
+        "citations": "titleId_registerId_and_amending_act_affectedByTitle_links",
+        "freshness_updates": "live_odata_v1_api_and_cloudfront_cached_epub_html",
+        "authentication": "none",
+        "rights": {
+          "license_evidence_url": "https://www.legislation.gov.au/terms-of-use",
+          "text_rights": "Register content licensed under CC BY 4.0 (except Commonwealth Coat of Arms and where otherwise noted); attribution required.",
+          "database_rights": "Public OData v1 API (api.prod.legislation.gov.au/v1/) and Register content under CC BY 4.0; no robots.txt on API host (HTTP 404).",
+          "editorial_rights": "Exclude Commonwealth Coat of Arms and any third-party material marked otherwise; attribute Office of Parliamentary Counsel / FRL.",
+          "robots_txt_policy": "www.legislation.gov.au HTTP 200: User-agent: * Crawl-delay: 10, Disallow: /assets/ only; api.prod.legislation.gov.au/robots.txt HTTP 404 (no restriction declared)"
+        },
+        "observed_coverage_dates": {
+          "from": "2026-12-10",
+          "to": "2027-12-02",
+          "note": "Verified Privacy Act 1988 (C2004A03712): Compilation 105 (C2026C00555, start 2026-12-10, ss. 1-2 EPUB-HTML excerpt) plus scheduled 2027-01-01 and 2027-12-02 amending versions in OData Versions."
+        },
+        "tested_doc_types": [
+          "act_title_metadata",
+          "compilation_versions",
+          "document_formats(Word/PDF/EPUB)",
+          "provision_text(EPUB-HTML)"
+        ],
+        "caveats": [
+          "Respect Crawl-delay: 10 on www.legislation.gov.au (EPUB/text host); api.prod.legislation.gov.au has no declared delay.",
+          "versions/find(titleId, asAtSpecification='<date>') returned HTTP 404; use Versions $filter on start/end for point-in-time lookups.",
+          "Web /latest/text page is an Angular SPA shell; provision text must be retrieved from the EPUB-HTML document URL."
+        ]
+      }
+    },
+    {
+      "source_id": "AU_AUSTLII",
+      "name": "Australasian Legal Information Institute (AustLII)",
+      "region": "Oceania",
+      "jurisdiction_id": "oc-australasia",
+      "jurisdiction_label": "Australia and New Zealand",
+      "jurisdiction_scope": "supranational",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "publisher_name": "AustLII",
+      "corpus_focus": "Commonwealth, state, and territory case law, tribunals, legislation, treaties",
+      "source_url": "https://www.austlii.edu.au/",
+      "documentation_url": "https://www.austlii.edu.au/about.html",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-wave2-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "verified",
+        "live_search": "blocked_by_robots_txt_ai_agent_disallow_and_cloudflare_challenge",
+        "metadata": "unverified_stopped_at_robots_txt",
+        "full_text": "blocked_without_austlii_written_agreement",
+        "anchors": "unverified_stopped_at_robots_txt",
+        "languages": ["en"],
+        "translation_semantics": "unverified_stopped_at_robots_txt",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_stopped_at_robots_txt",
+        "legislative_status": "unverified_stopped_at_robots_txt",
+        "citations": "unverified_stopped_at_robots_txt",
+        "freshness_updates": "unverified_stopped_at_robots_txt",
+        "authentication": "written_agreement_required",
+        "rights": {
+          "license_evidence_url": "https://www.austlii.edu.au/austlii/copyright.html",
+          "text_rights": "Not verified — stopped strictly after robots.txt (0 content or copyright pages fetched).",
+          "database_rights": "Written agreement with AustLII required; Australian Commonwealth legislation is already lawfully covered by AU_FRL (CC BY 4.0).",
+          "editorial_rights": "Unverified — stopped strictly after robots.txt.",
+          "robots_txt_policy": "HTTP 200 Cloudflare-managed robots.txt (identical to SAFLII/CommonLII): Content-Signal search=yes, ai-train=no, use=reference; ClaudeBot, anthropic-ai, Claude-Web Disallow: /; cf-mitigated: challenge."
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "T120 stopped strictly after robots.txt (HTTP 200, 0 content fetches)."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "robots.txt disallows anthropic-ai / Claude-Web / ClaudeBot with Content-Signal ai-train=no, use=reference and Cloudflare challenge.",
+          "Use AU_FRL (CC BY 4.0) for Australian Commonwealth legislation; AustLII case law requires a written agreement."
+        ]
+      }
+    },
+    {
+      "source_id": "NZ_PCO_LEGISLATION",
+      "name": "New Zealand Legislation (Parliamentary Counsel Office)",
+      "region": "Oceania",
+      "jurisdiction_id": "nz-national",
+      "jurisdiction_label": "New Zealand",
+      "jurisdiction_scope": "national",
+      "publisher_kind": "Official government",
+      "publisher_name": "Parliamentary Counsel Office (New Zealand)",
+      "corpus_focus": "Official Acts, Secondary Legislation, Bills, Supplementary Order Papers, point-in-time versions",
+      "source_url": "https://www.legislation.govt.nz/",
+      "documentation_url": "https://api.legislation.govt.nz/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "permitted_with_api_key",
+      "probe_date": "2026-12-20",
+      "probe_evidence_ref": "data/probes/regional-probes.json",
+      "fixture_refs": [],
+      "capabilities": {
+        "discovery_doc_review": "partial",
+        "live_search": "blocked_web_aws_waf_202_and_api_v0_works_http_401_api_key_required",
+        "metadata": "blocked_without_api_key",
+        "full_text": "blocked_without_api_key",
+        "anchors": "unverified_live",
+        "languages": ["en", "mi"],
+        "translation_semantics": "unverified_web_behind_aws_waf",
+        "history_mode": "unknown",
+        "date_semantics": "unverified_point_in_time_versions_not_observable_without_api_key",
+        "legislative_status": "unverified_live",
+        "citations": "unverified_live",
+        "freshness_updates": "unverified_live",
+        "authentication": "api_key_required_for_api_legislation_govt_nz_v0_http_401",
+        "rights": {
+          "license_evidence_url": "https://www.legislation.govt.nz/copyright.aspx",
+          "text_rights": "Not verified live — www.legislation.govt.nz served AWS WAF challenge (HTTP 202) and was not bypassed.",
+          "database_rights": "api.legislation.govt.nz/v0/works reachable (no WAF) and returned HTTP 401 {\"error\":\"API key is required\"}.",
+          "editorial_rights": "Unverified pending API key registration and terms review.",
+          "robots_txt_policy": "Unreadable: www.legislation.govt.nz/robots.txt returned HTTP 202 with x-amzn-waf-action: challenge (not solved)"
+        },
+        "observed_coverage_dates": {
+          "from": null,
+          "to": null,
+          "note": "Blocked anonymously in T100: AWS WAF HTTP 202 challenge on www.legislation.govt.nz; api.legislation.govt.nz/v0/works returned HTTP 401 API key required."
+        },
+        "tested_doc_types": [],
+        "caveats": [
+          "www.legislation.govt.nz is protected by an AWS WAF JS challenge (HTTP 202 x-amzn-waf-action: challenge) even on robots.txt; never bypass.",
+          "api.legislation.govt.nz/v0/works exists without WAF but requires a registered API key (HTTP 401).",
+          "Licence terms (CC BY 4.0 / NZGOAL) could not be verified from the primary page due to WAF."
+        ]
+      }
+    }
+  ]
+}

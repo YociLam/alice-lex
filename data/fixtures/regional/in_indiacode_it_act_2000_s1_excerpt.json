@@ -1,0 +1,24 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "IN_INDIACODE",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/311b1d76-f80a-445b-9d77-bfe96305d3c3/content",
+  "final_url": "https://indiacode.gov.in/server/api/core/bitstreams/311b1d76-f80a-445b-9d77-bfe96305d3c3/content",
+  "retrieved_at_utc": "2026-12-20T06:40:21Z",
+  "http_status": 200,
+  "content_type": "text/plain;charset=UTF-8",
+  "raw_payload_byte_length": 139967,
+  "raw_payload_sha256": "de4f3e7f6b388a7f63f610aa3e6102f3ffee991e7be79107978efe4b2b419611",
+  "extraction_method": "plain_text_excerpt",
+  "text_normalization": "whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "act_title": "The Information Technology Act, 2000",
+  "act_number": "21 of 2000",
+  "consolidation_note": "[As on the 27th June, 2025]",
+  "bitstream_uuid": "311b1d76-f80a-445b-9d77-bfe96305d3c3",
+  "provisions": [
+    {
+      "label": "s 1",
+      "text": "1. Short title, extent, commencement and application.–(1) This Act may be called the Information\nTechnology Act, 2000.\n(2) It shall extend to the whole of India and, save as otherwise provided in this Act, it applies also to\nany offence or contravention thereunder committed outside India by any person.\n(3) It shall come into force on such date1 as the Central Government may, by notification, appoint and\ndifferent dates may be appointed for different provisions of this Act and any reference in any such\nprovision to the commencement of this Act shall be construed as a reference to the commencement of that\nprovision.\n2[(4) Nothing in this Act shall apply to documents or transactions specified in the First Schedule:\nProvided that the Central Government may, by notification in the Official Gazette, amend the First\nSchedule by way of addition or deletion of entries thereto.\n(5) Every notification issued under sub-section (4) shall be laid before each House of Parliament.]"
+    }
+  ]
+}

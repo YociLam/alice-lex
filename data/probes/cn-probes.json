@@ -1,0 +1,1005 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "T011",
+  "probe_date": "2026-12-20",
+  "probe_window_utc": {
+    "start": "2026-12-19T16:27:42.591Z",
+    "end": "2026-12-19T16:35:22Z"
+  },
+  "user_agent": "GlobalLegalMCP/0.1-research-probe (+read-only legal metadata research)",
+  "request_timeout_seconds": 18,
+  "compliance_policy": {
+    "captcha_bypassed": false,
+    "login_wall_bypassed": false,
+    "waf_or_js_challenge_bypassed": false,
+    "honeypot_links_followed": false,
+    "read_only_bounded_requests": true
+  },
+  "sources": [
+    {
+      "source_id": "CN_NPC",
+      "name": "国家法律法规数据库 (National Laws and Regulations Database)",
+      "publisher": "全国人民代表大会常务委员会办公厅",
+      "base_url": "https://flk.npc.gov.cn/",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "summary": "Public SPA + JSON API (/law-search/*) and presigned OBS Word/PDF/OFD downloads responded HTTP 200 anonymously without login or CAPTCHA (captchaImage is only used for error-correction form /law-search/index/fljc). However, robots.txt explicitly declares 'Disallow: /' with '#禁止使用任何自动化工具、脚本、爬虫程序采集或复制网站数据', HTML embeds a hidden honeypot link (/ics/cpf/hlink123939), and Wangsu WAF (WZWS-RAY) is active — therefore automated bulk crawling/mirroring is NOT cleared without official authorization.",
+      "accessibility": {
+        "anonymous_read_access": true,
+        "login_required": false,
+        "captcha_required_for_search_or_download": false,
+        "captcha_observed_for_other_route": "/law-search/index/captchaImage (used for /law-search/index/fljc error-correction submission)",
+        "waf_observed": "Wangsu WAF (header: WZWS-RAY)",
+        "honeypot_observed": "Hidden link <a href=\"/ics/cpf/hlink123939\"> in root HTML (not followed)",
+        "robots_txt_status": 200,
+        "robots_txt_policy": "Disallow: / for User-agent: *; comment '#禁止使用任何自动化工具、脚本、爬虫程序采集或复制网站数据'"
+      },
+      "api_and_document_structure": {
+        "frontend_architecture": "Vite/Vue SPA (/assets/index-BZ9XHUiV.js + lazy route chunks)",
+        "observed_public_endpoints": [
+          {
+            "method": "GET",
+            "path": "/law-search/index/aggregateData",
+            "purpose": "Corpus counts by category (宪法:1, 法律:305, 行政法规:608, 监察法规:2, 地方法规:15808, 司法解释:563), newest promulgations (xfsd), popularSearch"
+          },
+          {
+            "method": "GET",
+            "path": "/law-search/search/enumData",
+            "purpose": "Taxonomy trees for flfgfl (legislation categories), zdjgfl (issuing bodies), flcaStatus"
+          },
+          {
+            "method": "POST",
+            "path": "/law-search/search/list",
+            "purpose": "JSON search returning total, rows[] with bbbs, title, gbrq, sxrq, sxx, zdjgName, flxz, zdjgCodeId, flfgCodeId"
+          },
+          {
+            "method": "GET",
+            "path": "/law-search/search/flfgDetails?bbbs=<bbbs>",
+            "purpose": "Document detail JSON returning metadata, ossFile (.docx/.pdf/.ofd paths), hierarchical TOC tree (content), lsyg (historical versions), xgwj/xgzl (related documents)"
+          },
+          {
+            "method": "GET",
+            "path": "/law-search/download/pc?format=docx|pdf&bbbs=<bbbs>&fileId=",
+            "purpose": "Returns temporary 3600s AWSv4 presigned download URL on flkoss.obs-bj2.cucloud.cn"
+          }
+        ],
+        "original_file_formats": [
+          "docx",
+          "pdf",
+          "ofd"
+        ],
+        "full_text_location": "flfgDetails.data.content provides structured hierarchical TOC nodes (UUID id, parentId, title, index), while full verbatim article prose resides in the downloadable .docx / .pdf / .ofd original files."
+      },
+      "identifiers_dates_and_versions": {
+        "primary_identifier": "bbbs (32-char hex string, e.g., ff808081729d1efe01729d50b5c500bf for Civil Code; distinct per statute version)",
+        "canonical_web_url_pattern": "https://flk.npc.gov.cn/detail?id=<bbbs>",
+        "date_fields": {
+          "gbrq": "公布日期 (promulgation/publication date, YYYY-MM-DD, e.g., 2020-05-28)",
+          "sxrq": "施行日期 (effective date, YYYY-MM-DD, e.g., 2021-01-01)",
+          "enactment_date_in_text": "Present in DOCX header/enactment line (e.g., '2020年5月28日第十三届全国人民代表大会第三次会议通过'), not a separate JSON field"
+        },
+        "status_field_sxx": {
+          "1": "已废止 (verified: 13 repealed laws in flfgCodeId=120, e.g., 中华人民共和国民法总则)",
+          "2": "已修改 (verified: Company Law 2018-10-26 & 2013-12-28 versions)",
+          "3": "有效 (verified: Civil Code 2020-05-28, Company Law 2023-12-29)",
+          "4": "尚未生效 (verified: Trademark Law 2026-06-26, sxrq 2027-01-01)"
+        },
+        "historical_versions_distinguishable": true,
+        "history_semantics_evidence": "Each revision carries its own unique bbbs, gbrq, sxrq, and sxx. Revised statutes include a structured lsyg array in flfgDetails linking versions chronologically (verified on Company Law: 2023-12-29 -> 2018-10-26 -> 2013-12-28). Note: the site footer disclaimer says it provides '现行有效' texts, but live API probes prove historical 已修改 (sxx=2), 已废止 (sxx=1), and 尚未生效 (sxx=4) records are retained for major laws, though historical completeness prior to database digitization (e.g., pre-2013 Company Law revisions) is NOT guaranteed."
+      },
+      "rights_and_provenance_assessment": {
+        "statutory_text_status": "Under PRC Copyright Law Art. 5(1), laws, regulations, resolutions, decisions, orders of state organs and their official translations are excluded from copyright protection.",
+        "official_electronic_text_disclaimer": "Site states: '国家法律法规数据库提供的电子文本与法律规定的标准文本不一致的，使用时请引用标准文本。' (Must cite statutory standard text such as NPC Standing Committee Gazette if any discrepancy arises.)",
+        "platform_terms_and_robots": "Footer asserts '版权所有：全国人大常委会办公厅'; robots.txt explicitly forbids any automated tools, scripts, or crawlers from collecting or copying site data ('Disallow: /').",
+        "caching_and_redistribution_constraints": "Verbatim statutory text itself is free of copyright under Art. 5(1), but automated scraping, database mirroring, or copying platform-added metadata/TOC indices from flk.npc.gov.cn conflicts with robots.txt and platform terms; production use requires institutional authorization or an officially permitted distribution channel."
+      },
+      "http_receipts": [
+        {
+          "probe_id": "cn_npc_root",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/",
+          "retrieved_at": "2026-12-19T16:27:42.591Z",
+          "http_status": 200,
+          "byte_length": 552,
+          "sha256": "d3f541c9c9a16c8a9a4b3fa36a7f16980b7974647f71fc24cc88fc99302938a7",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "last-modified": "Wed, 16 Sep 2026 01:44:01 GMT",
+            "etag": "W/\"6aa9f461-1c7\"",
+            "wzws-ray": "1129-1797726469.425-s3bjbgp-waf02zzst"
+          }
+        },
+        {
+          "probe_id": "cn_npc_robots",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/robots.txt",
+          "retrieved_at": "2026-12-19T16:27:42.850Z",
+          "http_status": 200,
+          "byte_length": 206,
+          "sha256": "69af1c653106e97435ff756e86a8baefd9876c656fe5828fe692744d48fafe9d",
+          "headers": {
+            "content-type": "text/plain; charset=utf-8",
+            "content-length": "206",
+            "last-modified": "Tue, 01 Sep 2026 08:46:59 GMT",
+            "etag": "\"6a969103-ce\"",
+            "wzws-ray": "1129-1797726469.587-s1bjbgp-w-cache04zzst-waf02zzst",
+            "cache-control": "max-age=14400"
+          }
+        },
+        {
+          "probe_id": "npc_aggregateData",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/index/aggregateData",
+          "retrieved_at": "2026-12-19T16:30:28.001Z",
+          "http_status": 200,
+          "byte_length": 3195,
+          "sha256": "feba562250ea7ac95488bacafff4efaabcd5528e7dfc5ed04bfbe0bebc168b8c",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726634.721-s3bjbgp-waf02zzst"
+          }
+        },
+        {
+          "probe_id": "npc_enumData",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/search/enumData",
+          "retrieved_at": "2026-12-19T16:30:27.653Z",
+          "http_status": 200,
+          "byte_length": 7936,
+          "sha256": "910dff8c504334db211dc53f527c1f4b9d39ea8233f0a4af087b6a1a6835719e",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726634.555-s3bjbgp-waf02zzst"
+          }
+        },
+        {
+          "probe_id": "npc_search_civil_code",
+          "method": "POST",
+          "url": "https://flk.npc.gov.cn/law-search/search/list",
+          "retrieved_at": "2026-12-19T16:32:19.108Z",
+          "http_status": 200,
+          "byte_length": 4662,
+          "sha256": "51ec9e53639d5d46904c7ba7396ea4e9463c6eff21a7425bd107c13f14dc9a8e",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726745.987-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_search_company_law",
+          "method": "POST",
+          "url": "https://flk.npc.gov.cn/law-search/search/list",
+          "retrieved_at": "2026-12-19T16:32:19.413Z",
+          "http_status": 200,
+          "byte_length": 4487,
+          "sha256": "5646a0b6c67940ef6ac98d741844bf0edc60e3d37acd37295362b52c64dc94b3",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726746.104-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_search_sxx_1_repealed",
+          "method": "POST",
+          "url": "https://flk.npc.gov.cn/law-search/search/list",
+          "retrieved_at": "2026-12-19T16:33:48.925Z",
+          "http_status": 200,
+          "byte_length": 1901,
+          "sha256": "9ac128c07abb8dd1dbf28203f17972c493a28ecd99df5fd8298d489de5f3a8cf",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726835.612-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_search_sxx_4_prospective",
+          "method": "POST",
+          "url": "https://flk.npc.gov.cn/law-search/search/list",
+          "retrieved_at": "2026-12-19T16:33:49.038Z",
+          "http_status": 200,
+          "byte_length": 442,
+          "sha256": "8e76a02a5d0d2269a8e4a1ea7268eea0d421ae7fbd6d0dfd40083cc14ec054de",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726835.735-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_detail_civil_code",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/search/flfgDetails?bbbs=ff808081729d1efe01729d50b5c500bf",
+          "retrieved_at": "2026-12-19T16:32:19.529Z",
+          "http_status": 200,
+          "byte_length": 217002,
+          "sha256": "e7f9f5402f6dc8a05f7bc4486b685b19b290c84a2a509b18034ef36704a612e3",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726746.206-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_detail_company_law_2023",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/search/flfgDetails?bbbs=ff8081818c9108eb018cb6922f750c07",
+          "retrieved_at": "2026-12-19T16:33:48.059Z",
+          "http_status": 200,
+          "byte_length": 48607,
+          "sha256": "b633bd8b4ab18811b0a2549e8f6687321d8e96d187c5239464be6bdcf880412f",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726834.948-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_detail_company_law_2018",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/search/flfgDetails?bbbs=ff8080816f135f46016f1cc98ad81134",
+          "retrieved_at": "2026-12-19T16:33:48.630Z",
+          "http_status": 200,
+          "byte_length": 38081,
+          "sha256": "e855a2308108c19706740d9b1613d6a2b4dfb3383e15879f67603c15dc340548",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726835.333-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_download_civil_code_docx",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs=ff808081729d1efe01729d50b5c500bf&fileId=",
+          "retrieved_at": "2026-12-19T16:32:20.375Z",
+          "http_status": 200,
+          "byte_length": 907,
+          "sha256": "557054eaaf527aa11d0b25c38f41c2c3ef8b3d3813b8d4acd11a80234f7c4218",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726747.054-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_download_civil_code_pdf",
+          "method": "GET",
+          "url": "https://flk.npc.gov.cn/law-search/download/pc?format=pdf&bbbs=ff808081729d1efe01729d50b5c500bf&fileId=",
+          "retrieved_at": "2026-12-19T16:32:20.473Z",
+          "http_status": 200,
+          "byte_length": 902,
+          "sha256": "64a1715a7e6b7552b21173dcdb537b7ff2dea8718875fb8f3f80710e1191f5bd",
+          "headers": {
+            "content-type": "application/json",
+            "wzws-ray": "1129-1797726747.147-s3bjbgp-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "npc_civil_code_docx",
+          "method": "GET",
+          "url": "https://flkoss.obs-bj2.cucloud.cn/prod/20200528/827f65fcb68f40cb941eed996c5212b0.docx",
+          "retrieved_at": "2026-12-19T16:33:49.163Z",
+          "http_status": 200,
+          "byte_length": 197879,
+          "sha256": "6926a597a66c5aad4803591ce9a51a8eebe847260f5ba2805210b608ded78353",
+          "headers": {
+            "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "content-length": "197879",
+            "content-disposition": "attachment; filename=\"%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E6%B3%95%E5%85%B8_20200528.docx\"",
+            "last-modified": "Fri, 15 Aug 2025 01:15:34 GMT",
+            "etag": "\"5c3f289302ef1bdea6fe51a6402d47d7\"",
+            "server": "nginx",
+            "cache-control": "no-store"
+          }
+        }
+      ],
+      "captured_fixtures": [
+        "data/fixtures/cn/npc/raw_robots.txt",
+        "data/fixtures/cn/npc/raw_aggregateData.json",
+        "data/fixtures/cn/npc/raw_search_company_law.json",
+        "data/fixtures/cn/npc/raw_flfgDetails_civil_code.json",
+        "data/fixtures/cn/npc/raw_flfgDetails_company_law_2023.json",
+        "data/fixtures/cn/npc/raw_civil_code_20200528.docx",
+        "data/fixtures/cn/npc/parsed_civil_code_sample.json"
+      ]
+    },
+    {
+      "source_id": "CN_MOJ_REGULATIONS",
+      "name": "国家行政法规库 (Ministry of Justice Administrative Regulations Platform)",
+      "publisher": "中华人民共和国司法部",
+      "base_url": "https://xzfg.moj.gov.cn/",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "summary": "Server-rendered HTML catalog, search endpoints (/SearchTitleFront, /SearchFront), regulation detail pages (/front/law/detail?LawID=<id>), historical revision pages via 历史沿革, and direct Word/PDF downloads (/law/download?LawID=<id>) all returned HTTP 200 anonymously without login, CAPTCHA, or robots.txt disallow (robots.txt returned 404). Catalog covers 604 currently effective administrative regulations; historical prior versions of active regulations are accessible by LawID, but repealed regulations are excluded from the default catalog.",
+      "accessibility": {
+        "anonymous_read_access": true,
+        "login_required": false,
+        "captcha_required": false,
+        "waf_observed": "Alibaba Cloud WAF session cookie (acw_tc) observed alongside JSESSIONID; no blocking encountered",
+        "cors_header_observed": "Access-Control-Allow-Origin: *",
+        "robots_txt_status": 404,
+        "robots_txt_policy": "No robots.txt present (HTTP 404)"
+      },
+      "api_and_document_structure": {
+        "frontend_architecture": "Server-rendered HTML (ZCMS-style) + jQuery pagination; root '/' redirects via JS window.location.href='./search2.html'",
+        "observed_public_endpoints": [
+          {
+            "method": "GET",
+            "path": "/search2.html?PageIndex=<n>&SortData=...&SortType=...",
+            "purpose": "Paginated catalog (10 items/page, 604 total observed) with titles, LawIDs, publish/effective dates, download links, and embedded 历史沿革 links"
+          },
+          {
+            "method": "GET",
+            "path": "/SearchTitleFront?SiteID=122&Query=<q>&Type=1",
+            "purpose": "Title search HTML"
+          },
+          {
+            "method": "GET",
+            "path": "/SearchFront?SiteID=122&Query=<q>&Type=2",
+            "purpose": "Full-text search HTML"
+          },
+          {
+            "method": "GET",
+            "path": "/front/law/detail?LawID=<int>",
+            "purpose": "Full-text HTML detail view with 历史沿革 timeline bar and download links"
+          },
+          {
+            "method": "GET",
+            "path": "/law/download?LawID=<int>",
+            "purpose": "302 redirect to timestamped URL serving official .docx (文字版)"
+          },
+          {
+            "method": "GET",
+            "path": "/law/download?LawID=<int>&type=pdf",
+            "purpose": "302 redirect to timestamped URL serving official PDF (图片版)"
+          }
+        ],
+        "original_file_formats": [
+          "html",
+          "docx",
+          "pdf"
+        ],
+        "full_text_location": "Full article-by-article prose is directly rendered in server-side HTML at /front/law/detail?LawID=<id> AND matches the downloadable .docx file."
+      },
+      "identifiers_dates_and_versions": {
+        "primary_identifier": "Integer LawID (distinct per regulation version, e.g., 《戒毒条例》: 1146 [2011], 324 [2018], 1852 [2026])",
+        "canonical_web_url_pattern": "https://xzfg.moj.gov.cn/front/law/detail?LawID=<LawID>",
+        "date_fields": {
+          "publish_date": "公布日期 (e.g., 2026-10-29公布 in catalog list)",
+          "effective_date": "施行日期 (e.g., 2026-10-29施行 in catalog list)",
+          "decree_number_and_revision_history": "Embedded in opening enactment/revision note inside HTML/DOCX text (e.g., 国务院令第597号 + 2018/2026 State Council revision decisions); advanced search also supports publishFileNumber (公布文号)"
+        },
+        "status_field": "Advanced search exposes only a single option: 时效性 = 现行有效 (dataKey='1'). Individual historical detail pages do NOT print an explicit '已修改' / '已废止' status badge; version currency must be inferred from whether the active timeline tab (span.month-title.on) is the latest date in 历史沿革.",
+        "historical_versions_distinguishable": true,
+        "history_semantics_evidence": "Verified on 《戒毒条例》 across 3 distinct LawIDs: 1146 (2011-06-26 original), 324 (2018-09-18 1st revision), and 1852 (2026-10-29 2nd revision). Each page highlights its own date with class='month-title on'. However, wholly repealed administrative regulations do not appear in the 604-item current catalog (cross-check: NPC aggregateData lists 608 administrative regulations vs MOJ's 604)."
+      },
+      "rights_and_provenance_assessment": {
+        "statutory_text_status": "Administrative regulations promulgated by the State Council are excluded from copyright under PRC Copyright Law Art. 5(1).",
+        "official_version_statement": "Header explicitly states: '根据《行政法规制定程序条例》汇编国家正式版本并动态更新，中国政府网与中国政府法制信息网(司法部官网)同步公布'.",
+        "platform_terms_and_robots": "Footer states '中华人民共和国司法部 版权所有'; no robots.txt (HTTP 404) and no explicit anti-scraping clause observed on probed pages.",
+        "caching_and_redistribution_constraints": "Regulation texts may be cached and cited under Art. 5(1) with clear source URL and retrieval timestamp attribution; respect polite rate limiting (avoid triggering Alibaba Cloud WAF acw_tc throttling) and do not misrepresent platform editorial/UI assets as original content."
+      },
+      "http_receipts": [
+        {
+          "probe_id": "cn_moj_root",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/",
+          "retrieved_at": "2026-12-19T16:27:43.010Z",
+          "http_status": 200,
+          "byte_length": 364,
+          "sha256": "b7d3cac1f2c6edab38f3f1c570efa120a4957283419cd43bb5204b22070e6ece",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "content-length": "364",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "JSESSIONID"
+            ]
+          }
+        },
+        {
+          "probe_id": "cn_moj_robots",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/robots.txt",
+          "retrieved_at": "2026-12-19T16:27:43.260Z",
+          "http_status": 404,
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-length": "0",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "cn_moj_search2",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/search2.html",
+          "retrieved_at": "2026-12-19T16:28:37.771Z",
+          "http_status": 200,
+          "byte_length": 53850,
+          "sha256": "687dfd3e9ee2af7663f88019c7bf630edf0e2bad1754d19929019880d49feea0",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_search_title",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/SearchTitleFront?SiteID=122&Query=%E6%88%92%E6%AF%92&Type=1",
+          "retrieved_at": "2026-12-19T16:30:28.964Z",
+          "http_status": 200,
+          "byte_length": 58123,
+          "sha256": "30470c01872e07dd784b125e627e4bf259c2c1a6bb1960d9227f7a24f4139655",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_search_front_full",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/SearchFront?SiteID=122&Query=%E6%88%92%E6%AF%92&Type=2",
+          "retrieved_at": "2026-12-19T16:32:20.760Z",
+          "http_status": 200,
+          "byte_length": 70461,
+          "sha256": "32a5481cb0e674551b7f7dec72270f027a4cce2998249a06037f5da8c3c9c0bd",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_detail_1852",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1852",
+          "retrieved_at": "2026-12-19T16:30:28.681Z",
+          "http_status": 200,
+          "byte_length": 54830,
+          "sha256": "20f04f2cd79ab8caa4c91ff6982d864a60d882f8821147588a8019ea6c1f4530",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_detail_324",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=324",
+          "retrieved_at": "2026-12-19T16:30:28.841Z",
+          "http_status": 200,
+          "byte_length": 62161,
+          "sha256": "cf4e164329ae2b37576a86257afb22f9ae2039d52dc157b3bceaebeb940c536f",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_detail_1146",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1146",
+          "retrieved_at": "2026-12-19T16:32:20.580Z",
+          "http_status": 200,
+          "byte_length": 62313,
+          "sha256": "779ff4521652c813cd1f4a7a91d4abb5de8454c0ca574ced5f4acb5f520bdcf7",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_dl_word_head",
+          "method": "HEAD",
+          "url": "https://xzfg.moj.gov.cn/law/download?LawID=1852",
+          "retrieved_at": "2026-12-19T16:30:29.352Z",
+          "http_status": 302,
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "location": "download?LawID=1852&t=1797697835986",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_dl_pdf_head",
+          "method": "HEAD",
+          "url": "https://xzfg.moj.gov.cn/law/download?LawID=1852&type=pdf",
+          "retrieved_at": "2026-12-19T16:30:29.381Z",
+          "http_status": 302,
+          "byte_length": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers": {
+            "content-type": "text/html;charset=UTF-8",
+            "location": "download?LawID=1852&type=pdf&t=1797697836072",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_dl_word_follow",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/law/download?LawID=1852",
+          "retrieved_at": "2026-12-19T16:32:21.145Z",
+          "http_status": 200,
+          "byte_length": 28643,
+          "sha256": "1f2a98dba22f47d211e59f9fba80c0d5108e37c4f4255b2614aa9c55ecb66236",
+          "headers": {
+            "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document;charset=UTF-8",
+            "content-disposition": "attachment;filename=\"%E6%88%92%E6%AF%92%E6%9D%A1%E4%BE%8B.docx\"",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "cache-control": "No-Cache",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        },
+        {
+          "probe_id": "moj_law_common_js",
+          "method": "GET",
+          "url": "https://xzfg.moj.gov.cn/law/js/law_common.js",
+          "retrieved_at": "2026-12-19T16:34:51.452Z",
+          "http_status": 200,
+          "byte_length": 3481,
+          "sha256": "b8dd12ebe9f000529ba9345f529918ae9eba338199fdf66b932d2415dee54ab7",
+          "headers": {
+            "content-type": "application/javascript;charset=UTF-8",
+            "content-length": "3481",
+            "last-modified": "Fri, 31 May 2024 09:21:23",
+            "server": "WebServer",
+            "access-control-allow-origin": "*",
+            "set-cookie-names": [
+              "acw_tc"
+            ]
+          }
+        }
+      ],
+      "captured_fixtures": [
+        "data/fixtures/cn/moj/raw_detail_lawid_1852.html",
+        "data/fixtures/cn/moj/raw_detail_lawid_324.html",
+        "data/fixtures/cn/moj/raw_detail_lawid_1146.html",
+        "data/fixtures/cn/moj/raw_lawid_1852.docx",
+        "data/fixtures/cn/moj/parsed_jiedu_tiaoli_sample.json"
+      ]
+    },
+    {
+      "source_id": "CN_SPC_CASE_LIBRARY",
+      "name": "人民法院案例库 (SPC People's Courts Case Database)",
+      "publisher": "中华人民共和国最高人民法院",
+      "base_url": "https://rmfyalk.court.gov.cn/",
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "blocked_by_authentication_and_database_copyright",
+      "summary": "Public anonymous access to case search, clustering, and case detail APIs on rmfyalk.court.gov.cn is blocked by mandatory login via SPC OAuth SSO (account.court.gov.cn/oauth/authorize, client_id=CBS_FYALK_0): all data APIs return HTTP 200 with application JSON code 401 ('未登录' / '用户未登录！'). Only the static HTML shell, copyright statement (/banquan.html), help manual (/helper.html), and aggregate counter (indexTongji: 5,715 total cases as of 2026-12) are anonymous. As a partial public official fallback, www.court.gov.cn/shenpan/gengduo/77.html publicly publishes SPC Guiding Cases (指导性案例) and supersession notices (e.g., 法〔2026〕119号) without login, though it does NOT cover Reference Cases (参考案例).",
+      "accessibility": {
+        "anonymous_read_access": false,
+        "login_required": true,
+        "auth_mechanism": "SPC Unified OAuth2 SSO at account.court.gov.cn/oauth/authorize (client_id=CBS_FYALK_0, scope=userinfo), discovered via POST /cpws_al_api/api/user/getGdLoginUrl",
+        "observed_blocker_endpoints": [
+          {
+            "endpoint": "/cpws_al_api/api/user/getUserInfo",
+            "http_status": 200,
+            "json_code": 401,
+            "json_msg": "用户未登录！"
+          },
+          {
+            "endpoint": "/cpws_al_api/api/cpwsAl/search",
+            "http_status": 200,
+            "json_code": 401,
+            "json_msg": "未登录"
+          },
+          {
+            "endpoint": "/cpws_al_api/api/cpwsAl/searchTop10",
+            "http_status": 200,
+            "json_code": 401,
+            "json_msg": "未登录"
+          },
+          {
+            "endpoint": "/cpws_al_api/api/cpwsAl/getGroupDatas",
+            "http_status": 200,
+            "json_code": 401,
+            "json_msg": "未登录"
+          },
+          {
+            "endpoint": "/cpws_al_api/api/cpwsAl/content",
+            "http_status": 200,
+            "json_code": 401,
+            "json_msg": "用户未登录！"
+          }
+        ],
+        "anonymous_accessible_non_case_endpoints": [
+          {
+            "endpoint": "/",
+            "http_status": 200,
+            "purpose": "Homepage shell"
+          },
+          {
+            "endpoint": "/banquan.html",
+            "http_status": 200,
+            "purpose": "Copyright statement"
+          },
+          {
+            "endpoint": "/helper.html",
+            "http_status": 200,
+            "purpose": "User manual"
+          },
+          {
+            "endpoint": "/cpws_al_api/api/cpwsAl/indexTongji",
+            "http_status": 200,
+            "purpose": "Aggregate case count (allCount=5715, currMonth='2026-12')"
+          }
+        ],
+        "waf_observed": "Wangsu WAF (header: WZWS-RAY)",
+        "robots_txt_status": 500,
+        "robots_txt_policy": "Returns HTTP 500 Internal Server Error"
+      },
+      "public_official_fallback_observed": {
+        "portal_url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+        "announcement_url": "https://www.court.gov.cn/zixun/xiangqing/426222.html",
+        "sample_guiding_case_url": "https://www.court.gov.cn/shenpan/xiangqing/490521.html",
+        "sample_supersession_notice_url": "https://www.court.gov.cn/fabu/xiangqing/508031.html",
+        "anonymous_read_access": true,
+        "scope_limitation": "Covers SPC Guiding Cases (指导性案例, e.g., No. 279 published 2026-02-28) and official notices (e.g., 法〔2026〕119号 declaring Guiding Cases 123, 136, 139, 204 no longer referenced as of 2026-08-15). Does NOT provide the 5,715 Reference Cases (参考案例) or case-ID search of rmfyalk.court.gov.cn."
+      },
+      "identifiers_dates_and_versions": {
+        "portal_case_identifiers_observed_in_frontend": "Search form exposes 案例编号 (albh / cpws_al_no), 案号 (cpws_al_ajzh), 裁判日期 (cprq), 案由, 审理法院, 法院级别, 审理程序, 文书类型, and two sub-libraries: cpwsAl_01 (指导性案例) & cpwsAl_02 (参考案例). Exact live case JSON fields could not be observed due to 401 login wall.",
+        "guiding_case_identifiers_on_court_gov_cn": "Sequential Guiding Case number (e.g., 指导性案例279号) plus underlying docket numbers in 裁判结果 (e.g., （2018）粤73民初1099号, （2020）最高法知民终155号, （2021）最高法民申4246号), approval/release date (2026-02-28), and separate supersession notices (e.g., 法〔2026〕119号).",
+        "status_and_revision_semantics": "Guiding Cases can be formally ceased from reference via SPC notice (不再参照), while underlying judgments remain valid. Reference Case revision/withdrawal mechanics inside rmfyalk.court.gov.cn remain unverified due to login gating."
+      },
+      "rights_and_provenance_assessment": {
+        "statutory_text_status": "Official judicial decisions and notices are excluded from copyright under PRC Copyright Law Art. 5(1). However, curated case library entries (裁判要旨/案例编写/分类标引/数据库汇编) involve editorial selection and compilation.",
+        "platform_terms_and_robots": "https://rmfyalk.court.gov.cn/banquan.html explicitly states: '人民法院案例库的著作权受《中华人民共和国著作权法》等相关法律法规及国际条约的保护。任何组织或者个人不得实施侵犯上述权利的行为。' (©中华人民共和国最高人民法院 版权所有). robots.txt returns HTTP 500.",
+        "caching_and_redistribution_constraints": "Do NOT automate login or scrape rmfyalk.court.gov.cn; treat the portal as access_blocked pending official data-sharing/API authorization. Public www.court.gov.cn Guiding Case notices may be referenced as official judicial publications with link-back and conservative handling of editorial headnotes."
+      },
+      "http_receipts": [
+        {
+          "probe_id": "cn_spc_root",
+          "method": "GET",
+          "url": "https://rmfyalk.court.gov.cn/",
+          "retrieved_at": "2026-12-19T16:27:43.284Z",
+          "http_status": 200,
+          "byte_length": 8555,
+          "sha256": "e6cd8f9ab0f0a450b780f4e45984439bea7b8e98870ef276dbfb5a1c7929b718",
+          "headers": {
+            "content-type": "text/html",
+            "last-modified": "Thu, 29 Oct 2026 09:08:27 GMT",
+            "etag": "\"6ae30d0b-216b\"",
+            "wzws-ray": "1129-1797726470.478-w-waf05yzm",
+            "cache-control": "no-cache"
+          }
+        },
+        {
+          "probe_id": "cn_spc_robots",
+          "method": "GET",
+          "url": "https://rmfyalk.court.gov.cn/robots.txt",
+          "retrieved_at": "2026-12-19T16:27:43.916Z",
+          "http_status": 500,
+          "byte_length": 186,
+          "sha256": "10ac7c7095b3a58ef882ba4ac0dae35fdd36f8657e80d0705be12ba17f261688",
+          "headers": {
+            "content-type": "text/html",
+            "wzws-ray": "1159-1797726470.654-w-waf05yzm"
+          }
+        },
+        {
+          "probe_id": "cn_spc_banquan",
+          "method": "GET",
+          "url": "https://rmfyalk.court.gov.cn/banquan.html",
+          "retrieved_at": "2026-12-19T16:28:37.972Z",
+          "http_status": 200,
+          "byte_length": 8035,
+          "sha256": "2c9fdb94a23261f2a73a1098f4b2cad2ed18db88637a2a0b66aafbf60fce901f",
+          "headers": {
+            "content-type": "text/html",
+            "last-modified": "Thu, 29 Oct 2026 09:07:51 GMT",
+            "etag": "\"6ae30ce7-1f63\"",
+            "wzws-ray": "1129-1797726524.799-w-waf05yzm",
+            "cache-control": "no-cache"
+          }
+        },
+        {
+          "probe_id": "cn_spc_helper",
+          "method": "GET",
+          "url": "https://rmfyalk.court.gov.cn/helper.html",
+          "retrieved_at": "2026-12-19T16:28:38.237Z",
+          "http_status": 200,
+          "byte_length": 24341,
+          "sha256": "4af4fb9e746b6446aae93133f1a543e8ee2896cd72aa8972ee8348c43b8d6b00",
+          "headers": {
+            "content-type": "text/html",
+            "last-modified": "Thu, 29 Oct 2026 09:08:30 GMT",
+            "etag": "\"6ae30d0e-5f15\"",
+            "wzws-ray": "1129-1797726524.984-w-waf05yzm",
+            "cache-control": "no-cache"
+          }
+        },
+        {
+          "probe_id": "cn_spc_list",
+          "method": "GET",
+          "url": "https://rmfyalk.court.gov.cn/view/list.html",
+          "retrieved_at": "2026-12-19T16:28:38.486Z",
+          "http_status": 200,
+          "byte_length": 11261,
+          "sha256": "a81c91fe7b4889195fc22868ea471a8d1861b8dac94c2c26aafc648adf106e97",
+          "headers": {
+            "content-type": "text/html",
+            "last-modified": "Thu, 29 Oct 2026 09:08:29 GMT",
+            "etag": "\"6ae30d0d-2bfd\"",
+            "wzws-ray": "1129-1797726525.213-w-waf05yzm",
+            "cache-control": "no-cache"
+          }
+        },
+        {
+          "probe_id": "spc_indexTongji",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/cpwsAl/indexTongji",
+          "retrieved_at": "2026-12-19T16:30:29.725Z",
+          "http_status": 200,
+          "byte_length": 104,
+          "sha256": "1a83700cc8f0f160a342eb9021cd8c42779a8b41723a9d845fd42596610ea982",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "104",
+            "wzws-ray": "1129-1797726636.45-w-waf07yzm"
+          }
+        },
+        {
+          "probe_id": "spc_getUserInfo",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/user/getUserInfo",
+          "retrieved_at": "2026-12-19T16:30:29.865Z",
+          "http_status": 200,
+          "byte_length": 39,
+          "sha256": "a75d297baee9469049e09fd96c6b129fa4f36e77d02ef728aa1d92f04c74705f",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "39",
+            "wzws-ray": "1129-1797726636.59-w-waf07yzm"
+          }
+        },
+        {
+          "probe_id": "spc_search_anon",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/cpwsAl/search",
+          "retrieved_at": "2026-12-19T16:32:21.300Z",
+          "http_status": 200,
+          "byte_length": 30,
+          "sha256": "5cae2fac3e68e11ebc9ff604e0bdfa0dab2b9fda8f0727608f4628eb601d0bae",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "30",
+            "wzws-ray": "1129-1797726748.229-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "spc_searchTop10_anon",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/cpwsAl/searchTop10",
+          "retrieved_at": "2026-12-19T16:32:21.647Z",
+          "http_status": 200,
+          "byte_length": 30,
+          "sha256": "5cae2fac3e68e11ebc9ff604e0bdfa0dab2b9fda8f0727608f4628eb601d0bae",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "30",
+            "wzws-ray": "1129-1797726748.414-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "spc_getGroupDatas_anon",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/cpwsAl/getGroupDatas",
+          "retrieved_at": "2026-12-19T16:32:22.070Z",
+          "http_status": 200,
+          "byte_length": 30,
+          "sha256": "5cae2fac3e68e11ebc9ff604e0bdfa0dab2b9fda8f0727608f4628eb601d0bae",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "30",
+            "wzws-ray": "1129-1797726748.874-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "spc_getGdLoginUrl",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/user/getGdLoginUrl",
+          "retrieved_at": "2026-12-19T16:32:21.833Z",
+          "http_status": 200,
+          "byte_length": 396,
+          "sha256": "803093d5a238d5d51e106f969a911783b483d391771f9f1b361fe0e4a995616d",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "396",
+            "wzws-ray": "1129-1797726748.647-waf03zzst"
+          }
+        },
+        {
+          "probe_id": "spc_content_anon_curl",
+          "method": "POST",
+          "url": "https://rmfyalk.court.gov.cn/cpws_al_api/api/cpwsAl/content",
+          "retrieved_at": "2026-12-19T16:35:22Z",
+          "http_status": 200,
+          "byte_length": 39,
+          "sha256": "a75d297baee9469049e09fd96c6b129fa4f36e77d02ef728aa1d92f04c74705f",
+          "headers": {
+            "content-type": "application/json",
+            "content-length": "39",
+            "wzws-ray": "1129-1797726922.369-s8zzuc"
+          },
+          "response_body": {
+            "msg": "用户未登录！",
+            "code": 401
+          }
+        },
+        {
+          "probe_id": "cn_court_announce",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/zixun/xiangqing/426222.html",
+          "retrieved_at": "2026-12-19T16:27:44.062Z",
+          "http_status": 200,
+          "byte_length": 14924,
+          "sha256": "957c65e46a91697bede38414beedd7b9327f633fab124e4c6fb570b70bf8e1a5",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "14924",
+            "last-modified": "Thu, 21 May 2026 07:04:22 GMT",
+            "etag": "\"6a0eae76-3a4c\"",
+            "wzws-ray": "012-1797697671.239-src-w-cache01zzst-waf03zzst",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "cn_court_robots",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/robots.txt",
+          "retrieved_at": "2026-12-19T16:27:44.705Z",
+          "http_status": 200,
+          "byte_length": 3144,
+          "sha256": "ee40e4c1bdab81e044b67f18e71d1bd613354b5f2b3d631020c907cffc4adbcb",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "3144",
+            "last-modified": "Fri, 21 Nov 2025 06:50:32 GMT",
+            "etag": "\"69200bb8-c48\"",
+            "wzws-ray": "1129-1797726471.5-waf03zzst",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "court_fabu",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/fabu.html",
+          "retrieved_at": "2026-12-19T16:32:22.305Z",
+          "http_status": 200,
+          "byte_length": 38726,
+          "sha256": "c98ade989dc34d65935772731f2e8bb6bdc00c502a17777214647044b8f023b0",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "38726",
+            "last-modified": "Sat, 19 Dec 2026 16:32:08 GMT",
+            "etag": "\"6b26b188-9746\"",
+            "wzws-ray": "012-1797697949.173-src-w-cache03zzst-waf02zzst",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "court_shenpan",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/shenpan.html",
+          "retrieved_at": "2026-12-19T16:33:50.109Z",
+          "http_status": 200,
+          "byte_length": 44085,
+          "sha256": "fc73f5bf964fdad173be8bb2a87477dcf41358c661e0f3043a48e0d35a45ae37",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "44085",
+            "last-modified": "Sat, 19 Dec 2026 16:32:10 GMT",
+            "etag": "\"6b26b18a-ac35\"",
+            "wzws-ray": "012-1797698036.879-src-w-cache02zzst-waf02zzst",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "court_guiding_list",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+          "retrieved_at": "2026-12-19T16:34:51.049Z",
+          "http_status": 200,
+          "byte_length": 16582,
+          "sha256": "cb46a030f822b1dded6606dccc440157936dd0ce8378b0936e2ca253f2e2da9f",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "16582",
+            "last-modified": "Fri, 18 Dec 2026 19:53:21 GMT",
+            "etag": "\"6b258f31-40c6\"",
+            "wzws-ray": "012-1797698097.859-src-w-cache05yzm-w-waf07yzm",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "court_guiding_279",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/shenpan/xiangqing/490521.html",
+          "retrieved_at": "2026-12-19T16:34:51.288Z",
+          "http_status": 200,
+          "byte_length": 19558,
+          "sha256": "9561ff2c7826f3c39b7f56226d99a2b0f4e4907068526d112c61f497be39c55c",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "19558",
+            "last-modified": "Fri, 27 Mar 2026 05:33:26 GMT",
+            "etag": "\"69c616a6-4c66\"",
+            "wzws-ray": "012-1797698098.021-src-w-cache01yzm-w-waf07yzm",
+            "set-cookie-names": []
+          }
+        },
+        {
+          "probe_id": "court_guiding_repeal_notice",
+          "method": "GET",
+          "url": "https://www.court.gov.cn/fabu/xiangqing/508031.html",
+          "retrieved_at": "2026-12-19T16:33:49.828Z",
+          "http_status": 200,
+          "byte_length": 12605,
+          "sha256": "8883c3b1caf8ecdf0acd5a52953a7d8f77c4d81e986502d0a3db6ffed4d33516",
+          "headers": {
+            "content-type": "text/html; charset=utf-8",
+            "content-length": "12605",
+            "last-modified": "Thu, 06 Aug 2026 08:29:25 GMT",
+            "etag": "\"6a7445e5-313d\"",
+            "wzws-ray": "012-1797698036.702-src-w-cache04zzst-waf02zzst",
+            "set-cookie-names": []
+          }
+        }
+      ],
+      "captured_fixtures": [
+        "data/fixtures/cn/spc/raw_rmfyalk_banquan.html",
+        "data/fixtures/cn/spc/raw_rmfyalk_indexTongji.json",
+        "data/fixtures/cn/spc/raw_rmfyalk_search_401.json",
+        "data/fixtures/cn/spc/raw_court_guiding_case_279.html",
+        "data/fixtures/cn/spc/raw_court_guiding_repeal_notice_2026_119.html",
+        "data/fixtures/cn/spc/parsed_spc_guiding_case_sample.json"
+      ]
+    }
+  ]
+}

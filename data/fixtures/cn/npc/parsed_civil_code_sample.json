@@ -1,0 +1,231 @@
+{
+  "source_id": "CN_NPC",
+  "generated_at": "2026-12-19T16:39:12Z",
+  "derived_from": [
+    "data/fixtures/cn/npc/raw_flfgDetails_civil_code.json",
+    "data/fixtures/cn/npc/raw_civil_code_20200528.docx",
+    "data/fixtures/cn/npc/raw_flfgDetails_company_law_2023.json",
+    "data/fixtures/cn/npc/raw_search_company_law.json"
+  ],
+  "primary_statute_sample": {
+    "bbbs": "ff808081729d1efe01729d50b5c500bf",
+    "title": "中华人民共和国民法典",
+    "official_detail_url": "https://flk.npc.gov.cn/detail?id=ff808081729d1efe01729d50b5c500bf",
+    "api_detail_url": "https://flk.npc.gov.cn/law-search/search/flfgDetails?bbbs=ff808081729d1efe01729d50b5c500bf",
+    "category_flxz": "法律",
+    "issuing_body_zdjgName": "全国人民代表大会",
+    "enactment_clause_from_docx": "（2020年5月28日第十三届全国人民代表大会第三次会议通过）",
+    "promulgation_date_gbrq": "2020-05-28",
+    "effective_date_sxrq": "2021-01-01",
+    "status_code_sxx": 3,
+    "status_label": "有效",
+    "oss_file_paths": {
+      "ossWordPath": "prod/20200528/827f65fcb68f40cb941eed996c5212b0.docx",
+      "ossWordOfdPath": "prod/20200528/827f65fcb68f40cb941eed996c5212b0.ofd",
+      "ossWordOfdSize": 814829,
+      "ossPdfPath": "prod/20200528/bd53dd912c1048f2aecbaa229238334b.pdf",
+      "ossPdfOfdPath": "prod/20200528/bd53dd912c1048f2aecbaa229238334b.ofd",
+      "ossPdfOfdSize": 1532977
+    },
+    "docx_total_non_empty_paragraphs": 2403,
+    "sample_passages": [
+      {
+        "article_number": 1,
+        "article_label": "第一条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-2cd7-08dd7af76249",
+        "toc_index": 5,
+        "verbatim_text": "第一条　为了保护民事主体的合法权益，调整民事关系，维护社会和经济秩序，适应中国特色社会主义发展要求，弘扬社会主义核心价值观，根据宪法，制定本法。",
+        "body_text": "为了保护民事主体的合法权益，调整民事关系，维护社会和经济秩序，适应中国特色社会主义发展要求，弘扬社会主义核心价值观，根据宪法，制定本法。"
+      },
+      {
+        "article_number": 2,
+        "article_label": "第二条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-b347-08dd7af76249",
+        "toc_index": 6,
+        "verbatim_text": "第二条　民法调整平等主体的自然人、法人和非法人组织之间的人身关系和财产关系。",
+        "body_text": "民法调整平等主体的自然人、法人和非法人组织之间的人身关系和财产关系。"
+      },
+      {
+        "article_number": 3,
+        "article_label": "第三条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-35b0-08dd7af7624a",
+        "toc_index": 7,
+        "verbatim_text": "第三条　民事主体的人身权利、财产权利以及其他合法权益受法律保护，任何组织或者个人不得侵犯。",
+        "body_text": "民事主体的人身权利、财产权利以及其他合法权益受法律保护，任何组织或者个人不得侵犯。"
+      },
+      {
+        "article_number": 4,
+        "article_label": "第四条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-c218-08dd7af7624a",
+        "toc_index": 8,
+        "verbatim_text": "第四条　民事主体在民事活动中的法律地位一律平等。",
+        "body_text": "民事主体在民事活动中的法律地位一律平等。"
+      },
+      {
+        "article_number": 5,
+        "article_label": "第五条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-4664-08dd7af7624b",
+        "toc_index": 9,
+        "verbatim_text": "第五条　民事主体从事民事活动，应当遵循自愿原则，按照自己的意思设立、变更、终止民事法律关系。",
+        "body_text": "民事主体从事民事活动，应当遵循自愿原则，按照自己的意思设立、变更、终止民事法律关系。"
+      },
+      {
+        "article_number": 6,
+        "article_label": "第六条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-c7af-08dd7af7624b",
+        "toc_index": 10,
+        "verbatim_text": "第六条　民事主体从事民事活动，应当遵循公平原则，合理确定各方的权利和义务。",
+        "body_text": "民事主体从事民事活动，应当遵循公平原则，合理确定各方的权利和义务。"
+      },
+      {
+        "article_number": 7,
+        "article_label": "第七条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-740e-08dd7af7624c",
+        "toc_index": 11,
+        "verbatim_text": "第七条　民事主体从事民事活动，应当遵循诚信原则，秉持诚实，恪守承诺。",
+        "body_text": "民事主体从事民事活动，应当遵循诚信原则，秉持诚实，恪守承诺。"
+      },
+      {
+        "article_number": 8,
+        "article_label": "第八条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-e0c9-08dd7af7624d",
+        "toc_index": 12,
+        "verbatim_text": "第八条　民事主体从事民事活动，不得违反法律，不得违背公序良俗。",
+        "body_text": "民事主体从事民事活动，不得违反法律，不得违背公序良俗。"
+      },
+      {
+        "article_number": 9,
+        "article_label": "第九条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-66f7-08dd7af7624e",
+        "toc_index": 13,
+        "verbatim_text": "第九条　民事主体从事民事活动，应当有利于节约资源、保护生态环境。",
+        "body_text": "民事主体从事民事活动，应当有利于节约资源、保护生态环境。"
+      },
+      {
+        "article_number": 10,
+        "article_label": "第十条",
+        "book": "第一编 总则",
+        "chapter": "第一章 基本规定",
+        "toc_node_id": "79890000-3e3b-0016-e942-08dd7af7624e",
+        "toc_index": 14,
+        "verbatim_text": "第十条　处理民事纠纷，应当依照法律；法律没有规定的，可以适用习惯，但是不得违背公序良俗。",
+        "body_text": "处理民事纠纷，应当依照法律；法律没有规定的，可以适用习惯，但是不得违背公序良俗。"
+      }
+    ]
+  },
+  "multi_version_history_sample": {
+    "statute_title": "中华人民共和国公司法",
+    "current_bbbs": "ff8081818c9108eb018cb6922f750c07",
+    "lsyg_chain_from_flfgDetails": [
+      {
+        "bbbs": "ff8081818c9108eb018cb6922f750c07",
+        "title": "中华人民共和国公司法",
+        "gbrq": "2023-12-29",
+        "highLight": true
+      },
+      {
+        "bbbs": "ff8080816f135f46016f1cc98ad81134",
+        "title": "中华人民共和国公司法",
+        "gbrq": "2018-10-26",
+        "highLight": false
+      },
+      {
+        "bbbs": "2c909fdd678bf17901678bf76abb070d",
+        "title": "中华人民共和国公司法",
+        "gbrq": "2013-12-28",
+        "highLight": false
+      }
+    ],
+    "versions_from_search_list": [
+      {
+        "bbbs": "ff8081818c9108eb018cb6922f750c07",
+        "title": "中华人民共和国公司法",
+        "official_detail_url": "https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07",
+        "promulgation_date_gbrq": "2023-12-29",
+        "effective_date_sxrq": "2024-07-01",
+        "status_code_sxx": 3,
+        "status_label": "有效",
+        "issuing_body_zdjgName": "全国人民代表大会常务委员会",
+        "category_flxz": "法律"
+      },
+      {
+        "bbbs": "ff8080816f135f46016f1cc98ad81134",
+        "title": "中华人民共和国公司法",
+        "official_detail_url": "https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1cc98ad81134",
+        "promulgation_date_gbrq": "2018-10-26",
+        "effective_date_sxrq": "2018-10-26",
+        "status_code_sxx": 2,
+        "status_label": "已修改",
+        "issuing_body_zdjgName": "全国人民代表大会常务委员会",
+        "category_flxz": "法律"
+      },
+      {
+        "bbbs": "2c909fdd678bf17901678bf76abb070d",
+        "title": "中华人民共和国公司法",
+        "official_detail_url": "https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf76abb070d",
+        "promulgation_date_gbrq": "2013-12-28",
+        "effective_date_sxrq": "2014-03-01",
+        "status_code_sxx": 2,
+        "status_label": "已修改",
+        "issuing_body_zdjgName": "全国人民代表大会常务委员会",
+        "category_flxz": "法律"
+      }
+    ],
+    "related_documents_xgzl_sample": [
+      {
+        "fileId": "ff8081818d6a424b018e092277921789",
+        "title": "中华人民共和国主席令（第十五号）",
+        "busiType": "主席令",
+        "fileType": "docx"
+      },
+      {
+        "fileId": "ff8081818d6a4639018df3e902951208",
+        "title": "中华人民共和国主席令（第十五号）",
+        "busiType": "主席令",
+        "fileType": "pdf"
+      },
+      {
+        "fileId": "ff8081818d6a4639018e08f4ea3e1707",
+        "title": "关于《中华人民共和国公司法（修订草案）》的说明",
+        "busiType": "草案的说明",
+        "fileType": "docx"
+      },
+      {
+        "fileId": "ff8081818d6a4639018df3e960d8120c",
+        "title": "关于《中华人民共和国公司法（修订草案）》的说明",
+        "busiType": "草案的说明",
+        "fileType": "pdf"
+      },
+      {
+        "fileId": "ff8081818d6a4639018df3ea25fe1213",
+        "title": "全国人民代表大会宪法和法律委员会关于《中华人民共和国公司法（修订草案）》修改情况的汇报",
+        "busiType": "修改情况的汇报",
+        "fileType": "docx"
+      },
+      {
+        "fileId": "ff8081818d6a4639018df3eb9111121c",
+        "title": "全国人民代表大会宪法和法律委员会关于《中华人民共和国公司法（修订草案）》修改情况的汇报",
+        "busiType": "修改情况的汇报",
+        "fileType": "docx"
+      }
+    ]
+  }
+}

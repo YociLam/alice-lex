@@ -1,0 +1,111 @@
+{
+  "source_id": "INT_ICJ",
+  "list_source_url": "https://www.icj-cij.org/list-of-all-cases",
+  "list_retrieved_utc": "2026-12-19T16:30:21Z",
+  "list_raw_html_sha256": "351b3c5dbbe172712d0934ec31b96e26fe660b54f7072b61f08c34c346c0e795",
+  "total_unique_cases_indexed": 177,
+  "sample_recent_cases": [
+    {
+      "case_id": 191,
+      "case_url": "https://www.icj-cij.org/case/191",
+      "title": "Right to Strike under ILO Convention No. 87"
+    },
+    {
+      "case_id": 199,
+      "case_url": "https://www.icj-cij.org/case/199",
+      "title": "Kohler and Paris (France v. Islamic Republic of Iran)"
+    },
+    {
+      "case_id": 197,
+      "case_url": "https://www.icj-cij.org/case/197",
+      "title": "Application of the Convention on the Prevention and Punishment of the Crime of Genocide in Sudan (Sudan v. United Arab Emirates)"
+    },
+    {
+      "case_id": 196,
+      "case_url": "https://www.icj-cij.org/case/196",
+      "title": "Obligations of Israel in relation to the Presence and Activities of the United Nations, Other International Organizations and Third States in and in relation to the Occupied Palestinian Territory"
+    },
+    {
+      "case_id": 187,
+      "case_url": "https://www.icj-cij.org/case/187",
+      "title": "Obligations of States in respect of Climate Change"
+    },
+    {
+      "case_id": 179,
+      "case_url": "https://www.icj-cij.org/case/179",
+      "title": "Land and Maritime Delimitation and Sovereignty over Islands (Gabon/Equatorial Guinea)"
+    },
+    {
+      "case_id": 186,
+      "case_url": "https://www.icj-cij.org/case/186",
+      "title": "Legal Consequences arising from the Policies and Practices of Israel in the Occupied Palestinian Territory, including East Jerusalem"
+    },
+    {
+      "case_id": 166,
+      "case_url": "https://www.icj-cij.org/case/166",
+      "title": "Application of the International Convention for the Suppression of the Financing of Terrorism and of the International Convention on the Elimination of All Forms of Racial Discrimination (Ukraine v. Russian Federation)"
+    },
+    {
+      "case_id": 154,
+      "case_url": "https://www.icj-cij.org/case/154",
+      "title": "Question of the Delimitation of the Continental Shelf between Nicaragua and Colombia beyond 200 nautical miles from the Nicaraguan Coast (Nicaragua v. Colombia)"
+    },
+    {
+      "case_id": 155,
+      "case_url": "https://www.icj-cij.org/case/155",
+      "title": "Alleged Violations of Sovereign Rights and Maritime Spaces in the Caribbean Sea (Nicaragua v. Colombia)"
+    }
+  ],
+  "sample_earliest_cases": [
+    {
+      "case_id": 8,
+      "case_url": "https://www.icj-cij.org/case/8",
+      "title": "Interpretation of Peace Treaties with Bulgaria, Hungary and Romania"
+    },
+    {
+      "case_id": 6,
+      "case_url": "https://www.icj-cij.org/case/6",
+      "title": "Protection of French Nationals and Protected Persons in Egypt (France v. Egypt)"
+    },
+    {
+      "case_id": 4,
+      "case_url": "https://www.icj-cij.org/case/4",
+      "title": "Reparation for Injuries Suffered in the Service of the United Nations"
+    },
+    {
+      "case_id": 1,
+      "case_url": "https://www.icj-cij.org/case/1",
+      "title": "Corfu Channel (United Kingdom of Great Britain and Northern Ireland v. Albania)"
+    },
+    {
+      "case_id": 3,
+      "case_url": "https://www.icj-cij.org/case/3",
+      "title": "Conditions of Admission of a State to Membership in the United Nations (Article 4 of the Charter)"
+    }
+  ],
+  "sample_case_detail": {
+    "case_id": 1,
+    "case_title": "Corfu Channel (United Kingdom of Great Britain and Northern Ireland v. Albania)",
+    "case_url": "https://www.icj-cij.org/case/1",
+    "retrieved_utc": "2026-12-19T16:30:23Z",
+    "raw_html_sha256": "79bc7a542cb256f2cf07a206c20915dce49c7c771039330baada1ee2c5d23a02",
+    "judgment_dates_observed": [
+      "Judgment of 25 March 1948",
+      "Judgment of 9 April 1949",
+      "Judgment of 15 December 1949"
+    ],
+    "total_unique_pdf_links": 104,
+    "sample_pdf_links": [
+      "https://www.icj-cij.org/sites/default/files/case-related/1/1499.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/1495.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/1489.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/10892.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/1491.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/1492.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/10895.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/10896.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/10900.pdf",
+      "https://www.icj-cij.org/sites/default/files/case-related/1/10899.pdf"
+    ]
+  }
+}

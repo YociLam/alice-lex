@@ -1,0 +1,25 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "AU_FRL",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+  "final_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+  "retrieved_at_utc": "2026-12-20T06:38:25Z",
+  "http_status": 200,
+  "content_type": "text/html",
+  "raw_payload_byte_length": 2367728,
+  "raw_payload_sha256": "20eafa7096756917e6c77423f461e6b4120f57a096093f963e28423e29a02524",
+  "extraction_method": "html_text_excerpt",
+  "text_normalization": "HTML tags stripped, entities decoded, NBSP->space, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": "https://www.legislation.gov.au/terms-of-use",
+  "title_id": "C2004A03712",
+  "title": "Privacy Act 1988",
+  "compilation_number": "105",
+  "register_id": "C2026C00555",
+  "version_start": "2026-12-10",
+  "provisions": [
+    {
+      "label": "s 1-2",
+      "text": "1 Short title This Act may be cited as the Privacy Act 1988 . 2 Commencement This Act commences on a day to be fixed by Proclamation."
+    }
+  ]
+}

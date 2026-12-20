@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xmlns:leg="http://www.legislation.gov.uk/namespaces/legislation" xmlns:ukm="http://www.legislation.gov.uk/namespaces/metadata" xmlns:theme="http://www.legislation.gov.uk/namespaces/theme" xmlns:openSearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:parameters="http://a9.com/-/spec/opensearch/extensions/parameters/1.0/">
+			<id>http://www.legislation.gov.uk/title/data%20protection%20act%202018/data.feed</id>
+			<link rel="self" type="application/atom+xml" href="http://www.legislation.gov.uk/title/data%20protection%20act%202018/data.feed"/>
+			
+			<link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/title/data%20protection%20act%202018/data.csv"/>
+			<updated>2026-12-09T23:59:59Z</updated>
+			<title>Search Results</title>
+			<openSearch:Query role="request" leg:type="all" leg:title="Data Protection Act 2018"> </openSearch:Query>
+			<openSearch:itemsPerPage>20</openSearch:itemsPerPage>
+			<openSearch:startIndex>1</openSearch:startIndex>
+			<leg:page>1</leg:page>
+			<leg:morePages>1</leg:morePages>
+			<leg:facets>
+								
+								<leg:facetTypes><leg:facetType type="UnitedKingdomStatutoryInstrument" href="http://www.legislation.gov.uk/search/data.feed?type=uksi&amp;title=Data%20Protection%20Act%202018" value="10"/><leg:facetType type="UnitedKingdomPublicGeneralAct" href="http://www.legislation.gov.uk/search/data.feed?type=ukpga&amp;title=Data%20Protection%20Act%202018" value="1"/></leg:facetTypes>
+								<leg:facetYears><leg:facetYear year="2026" href="http://www.legislation.gov.uk/search/data.feed?year=2026&amp;title=Data%20Protection%20Act%202018" total="2"/><leg:facetYear year="2025" href="http://www.legislation.gov.uk/search/data.feed?year=2025&amp;title=Data%20Protection%20Act%202018" total="1"/><leg:facetYear year="2024" href="http://www.legislation.gov.uk/search/data.feed?year=2024&amp;title=Data%20Protection%20Act%202018" total="1"/><leg:facetYear year="2023" href="http://www.legislation.gov.uk/search/data.feed?year=2023&amp;title=Data%20Protection%20Act%202018" total="1"/><leg:facetYear year="2022" href="http://www.legislation.gov.uk/search/data.feed?year=2022&amp;title=Data%20Protection%20Act%202018" total="1"/><leg:facetYear year="2019" href="http://www.legislation.gov.uk/search/data.feed?year=2019&amp;title=Data%20Protection%20Act%202018" total="2"/><leg:facetYear year="2018" href="http://www.legislation.gov.uk/search/data.feed?year=2018&amp;title=Data%20Protection%20Act%202018" total="3"/></leg:facetYears>
+								<leg:facetHundreds/>
+								
+							</leg:facets>
+			<leg:title><leg:and><leg:term>Data</leg:term><leg:term>Protection</leg:term><leg:term>Act</leg:term><leg:term>2018</leg:term></leg:and></leg:title>
+			<openSearch:totalResults>11</openSearch:totalResults>
+			<link rel="first" type="application/atom+xml" href="http://www.legislation.gov.uk/title/data%20protection%20act%202018/data.feed"/><entry>
+			<id>http://www.legislation.gov.uk/id/ukpga/2018/12</id>
+			<title>Data Protection Act 2018</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/ukpga/2018/12"/>
+			<link href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/ukpga/2018/12/2026-09-30/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/ukpga/2018/12/contents" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2026-09-30T10:46:18Z</updated>
+			<published>2019-08-19T00:00:00Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomPublicGeneralAct"/><ukm:Year Value="2018"/><ukm:Number Value="12"/><ukm:ISBN Value="9780105700128"/><ukm:CreationDate Date="2018-05-23"/>
+			
+			
+			
+			<summary>An Act to make provision for the regulation of the processing of information relating to individuals; to make provision in connection with the Information Commissioner’s functions under certain regulations relating to information; to make provision for a direct marketing code of practice; and for connected purposes.</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2026/1291</id>
+			<title>The Data Protection Act 2018 (Competent Authorities) Regulations 2026</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2026/1291"/>
+			<link href="http://www.legislation.gov.uk/uksi/2026/1291/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2026/1291/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2026/1291/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2026-12-09T03:10:26Z</updated>
+			<published>2026-12-09T03:05:58.899378Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2026"/><ukm:Number Value="1291"/><ukm:ISBN Value="9780348289923"/><ukm:CreationDate Date="2026-12-07"/><ukm:Subject Value="DATA PROTECTION"/>
+			<ukm:Supersedes URI="http://www.legislation.gov.uk/id/ukdsi/2026/9780348288322"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">The Data Protection Act 2018 (Competent Authorities) Regulations 2026</dc:title><ukm:DocumentMainType Value="UnitedKingdomDraftStatutoryInstrument"/><ukm:Year Value="2026"/><ukm:ISBN Value="9780348288322"/></ukm:Supersedes>
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations add the College of Policing to the list of competent authorities in Schedule 7 to the Data Protection Act 2018 (c. 12) (“the 2018 Act”).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2026/425</id>
+			<title>The Data Protection Act 2018 (Code of Practice on Artificial Intelligence and Automated Decision-Making) Regulations 2026</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2026/425"/>
+			<link href="http://www.legislation.gov.uk/uksi/2026/425/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2026/425/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2026/425/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2026-05-11T23:10:00Z</updated>
+			<published>2026-04-21T16:00:25.151041Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2026"/><ukm:Number Value="425"/><ukm:ISBN Value="9780348282450"/><ukm:CreationDate Date="2026-04-16"/><ukm:Subject Value="DATA PROTECTION"/>
+			
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations require the Information Commissioner (“the Commissioner”) to prepare a code of practice on the processing of personal data under relevant data protection legislation in relation to developing and using artificial intelligence and automated decision-making. Relevant data protection legislation is defined in regulation 2 as the UK GDPR and the Data Protection Act 2018 (“the 2018 Act”), except Part 4 (intelligence services processing).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2025/1128</id>
+			<title>The Data Protection Act 2018 (Qualifying Competent Authorities) Regulations 2025</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2025/1128"/>
+			<link href="http://www.legislation.gov.uk/uksi/2025/1128/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2025/1128/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2025/1128/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2025-11-17T00:10:00Z</updated>
+			<published>2025-10-28T11:13:31.304731Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2025"/><ukm:Number Value="1128"/><ukm:ISBN Value="9780348276022"/><ukm:CreationDate Date="2025-10-27"/><ukm:Subject Value="DATA PROTECTION"/>
+			<ukm:Supersedes URI="http://www.legislation.gov.uk/id/ukdsi/2025/9780348273632"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">The Data Protection Act 2018 (Qualifying Competent Authorities) Regulations 2025</dc:title><ukm:DocumentMainType Value="UnitedKingdomDraftStatutoryInstrument"/><ukm:Year Value="2025"/><ukm:ISBN Value="9780348273632"/></ukm:Supersedes>
+			
+			<category term="DATA PROTECTION"/>
+			<summary>Sections 89 and 90 of the Data (Use and Access) Act (c. 18) (“the DUAA”) amend the Data Protection Act 2018 (c. 12) (“the DPA”) to enable joint processing between qualifying competent authorities and intelligence services, under Part 4 of the DPA. This enables the controllers, previously unable to process jointly, to process personal data within a single, common regime. The controls and safeguards under Part 4 of the DPA will apply to all such joint processing. Section 89(2) of the DUAA amends section 82 of the DPA, widening the scope of Part 4 of the DPA. Previously, Part 4 of the DPA only applied to processing by or on behalf of the intelligence services. As amended, section 82 also applies Part 4 of the DPA to the processing of personal data by a qualifying competent authority where the processing is the subject of a designation notice. Section 89(2) of the DUAA inserts new subsection (2A) into section 82 of the DPA, which grants a power to the Secretary of State to make regulations to specify and describe which competent authorities (as defined in section 30 of the DPA) are “qualifying competent authorities”, and so able to apply for or be issued with a designation notice.</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2024/342</id>
+			<title>The Data Protection Act 2018 (Amendment of Schedule 2 Exemptions) Regulations 2024</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2024/342"/>
+			<link href="http://www.legislation.gov.uk/uksi/2024/342/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2024/342/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2024/342/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2024-03-08T14:58:49Z</updated>
+			<published>2024-03-08T14:38:28.390365Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2024"/><ukm:Number Value="342"/><ukm:ISBN Value="9780348259032"/><ukm:CreationDate Date="2024-03-07"/><ukm:Subject Value="DATA PROTECTION"/>
+			<ukm:Supersedes URI="http://www.legislation.gov.uk/id/ukdsi/2024/9780348257106"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">The Data Protection Act 2018 (Amendment of Schedule 2 Exemptions) Regulations 2024</dc:title><ukm:DocumentMainType Value="UnitedKingdomDraftStatutoryInstrument"/><ukm:Year Value="2024"/><ukm:ISBN Value="9780348257106"/></ukm:Supersedes>
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations amend the immigration exemption in Part 1 of Schedule 2 to the Data Protection Act 2018 (c. 12) (“the 2018 Act”). These amendments are made in consequence of the judgment of the Court of Appeal in the case of R. (on the application of the 3million and Open Rights Group) v. Secretary of State for the Home Department and Secretary of State for Science, Innovation and Technology (formerly Secretary of State for Digital, Culture, Media and Sport), and The Information Commissioner as an Interested Party ([2023] EWCA Civ 1474).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2023/414</id>
+			<title>The Data Protection Act 2018 (Transitional Provision) Regulations 2023</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2023/414"/>
+			<link href="http://www.legislation.gov.uk/uksi/2023/414/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2023/414/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2023/414/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-05-04T23:10:00Z</updated>
+			<published>2023-04-06T10:20:48.757175Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2023"/><ukm:Number Value="414"/><ukm:ISBN Value="9780348247053"/><ukm:CreationDate Date="2023-04-04"/><ukm:Subject Value="DATA PROTECTION"/>
+			
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations amend paragraph 14 of Schedule 20 to the Data Protection Act 2018 (c. 12) (“the 2018 Act”).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2022/76</id>
+			<title>The Data Protection Act 2018 (Amendment of Schedule 2 Exemptions) Regulations 2022</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2022/76"/>
+			<link href="http://www.legislation.gov.uk/uksi/2022/76/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2022/76/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2022/76/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-04-24T10:20:57Z</updated>
+			<published>2022-01-26T16:36:49.813509Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2022"/><ukm:Number Value="76"/><ukm:ISBN Value="9780348231540"/><ukm:CreationDate Date="2022-01-26"/><ukm:Subject Value="DATA PROTECTION"/>
+			<ukm:Supersedes URI="http://www.legislation.gov.uk/id/ukdsi/2022/9780348229967"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">The Data Protection Act 2018 (Amendment of Schedule 2 Exemptions) Regulations 2022</dc:title><ukm:DocumentMainType Value="UnitedKingdomDraftStatutoryInstrument"/><ukm:Year Value="2022"/><ukm:ISBN Value="9780348229967"/></ukm:Supersedes>
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations amend the immigration exemption in paragraph 4 of Part 1 of Schedule 2 to the Data Protection Act 2018 (c. 12) (“the 2018 Act”). These amendments are made in consequence of the judgment of the Court of Appeal in the case of R (on the application of Open Rights Group and another) v Secretary of State for the Home Department and another (Liberty and another intervening) ([2021] EWCA Civ 800).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2019/1434</id>
+			<title>The Data Protection Act 2018 (Commencement No. 3) Regulations 2019</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2019/1434"/>
+			<link href="http://www.legislation.gov.uk/uksi/2019/1434/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2019/1434/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2019/1434/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-04-24T10:16:47Z</updated>
+			<published>2019-11-04T03:01:45.453347Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2019"/><ukm:Number Value="1434"/><ukm:ISBN Value="9780111191279"/><ukm:AlternativeNumber Category="C" Value="49"/><ukm:CreationDate Date="2019-10-30"/><ukm:Subject Value="DATA PROTECTION"/>
+			
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations are the third commencement regulations made under the Data Protection Act 2018 (c. 12).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2019/1188</id>
+			<title>The Data Protection Act 2018 (Commencement No. 2) Regulations 2019</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2019/1188"/>
+			<link href="http://www.legislation.gov.uk/uksi/2019/1188/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2019/1188/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2019/1188/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-04-24T10:16:47Z</updated>
+			<published>2019-08-08T02:02:52.947504Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2019"/><ukm:Number Value="1188"/><ukm:ISBN Value="9780111189283"/><ukm:AlternativeNumber Category="C" Value="38"/><ukm:CreationDate Date="2019-08-05"/><ukm:Subject Value="DATA PROTECTION"/>
+			
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations bring into force the remaining provisions of Part 4 of the Data Protection Act 2018 (c. 12) (“the 2018 Act”), which relates to data processing by the Intelligence Services, so far as they were not already in force.</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2018/657</id>
+			<title>The Protection of Freedoms Act 2012 (Destruction, Retention and Use of Biometric Data) (Transitional, Transitory and Saving Provisions) (Amendment) Order 2018 (revoked)</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2018/657"/>
+			<link href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2018/657/2022-10-30/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2018/657/contents" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-01-11T14:24:22Z</updated>
+			<published>2018-06-04T10:40:12.910501Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2018"/><ukm:Number Value="657"/><ukm:ISBN Value="9780111169964"/><ukm:CreationDate Date="2018-05-30"/><ukm:Subject Value="POLICE"/>
+			
+			
+			<category term="POLICE"/>
+			<summary>This Order extends by two years the duration of transitional provision for Northern Ireland in connection with the coming into force of Chapter 1 of Part 1 of the Protection of Freedoms Act 2012 (c. 9) (“the Act”) (destruction, retention and use of biometric data).</summary>
+		</entry><entry>
+			<id>http://www.legislation.gov.uk/id/uksi/2018/625</id>
+			<title>The Data Protection Act 2018 (Commencement No. 1 and Transitional and Saving Provisions) Regulations 2018</title>
+			<link rel="self" href="http://www.legislation.gov.uk/id/uksi/2018/625"/>
+			<link href="http://www.legislation.gov.uk/uksi/2018/625/made"/>
+			<link rel="alternate" type="application/xml" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.xml" title="XML"/><link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.rdf" title="RDF/XML"/><link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.akn" title="AKN"/><link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.xht" title="HTML snippet"/><link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.html" title="HTML5"/><link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.htm" title="Website (XHTML) Default View"/><link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.csv" title="CSV"/><link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/uksi/2018/625/made/data.pdf" title="PDF"/>
+			<link rel="http://purl.org/dc/terms/tableOfContents" type="application/xml" href="http://www.legislation.gov.uk/uksi/2018/625/contents/made" title="Table of Contents"/>
+			<author><name/></author>
+			<updated>2023-04-24T10:16:47Z</updated>
+			<published>2018-05-24T10:21:13.479657Z</published>
+			<ukm:DocumentMainType Value="UnitedKingdomStatutoryInstrument"/><ukm:Year Value="2018"/><ukm:Number Value="625"/><ukm:ISBN Value="9780111169667"/><ukm:AlternativeNumber Category="C" Value="51"/><ukm:CreationDate Date="2018-05-24"/><ukm:Subject Value="DATA PROTECTION"/>
+			
+			
+			<category term="DATA PROTECTION"/>
+			<summary>These Regulations bring into force specified provisions of the Data Protection Act 2018 (c.12) (“the 2018 Act”) and make transitional and saving provision in connection with the coming into force of those provisions for the purposes of enforcing the Electronic Identification and Trust Services for Electronic Transactions Regulations 2016 (“the EITSET Regulations”) and Regulation (EU) No 910/2014 of the European Parliament and of the Council in electronic identification and trust services for electronic transactions in the internal market (as amended from time to time) (“the eIDAS Regulation”). Certain provisions were brought into force on Royal Assent by virtue of section 212(2) of the 2018 Act.</summary>
+		</entry>
+		</feed>

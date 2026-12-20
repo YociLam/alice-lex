@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "cn_prc_lawyer_law",
+  "display_name": "Mainland China — PRC Law on Lawyers, ACLA Rules of Practice Conduct, PIPL & DSL",
+  "applies_globally": false,
+  "jurisdiction_codes": ["CN", "CN-MAINLAND"],
+  "legal_tradition": "civil_law",
+  "primary_authorities": [
+    {
+      "id": "PRC-LAWYER-LAW-13-55",
+      "title": "《中华人民共和国律师法》第13条、第55条（禁止无证执业）",
+      "provisions": ["Article 13", "Article 55"],
+      "summary": "Unlicensed individuals or entities without a PRC Lawyer's Practice Certificate are strictly prohibited from providing paid legal services in the name of a lawyer or holding themselves out as practicing lawyers."
+    },
+    {
+      "id": "PRC-LAWYER-LAW-38",
+      "title": "《中华人民共和国律师法》第38条（保密义务）",
+      "provisions": ["Article 38"],
+      "summary": "Lawyers must strictly preserve state secrets, commercial secrets, and personal privacy learned in practice, except where statutory disclosure obligations apply to imminent grave crimes."
+    },
+    {
+      "id": "PRC-LAWYER-LAW-39",
+      "title": "《中华人民共和国律师法》第39条（禁止利益冲突与双向代理）",
+      "provisions": ["Article 39"],
+      "summary": "A lawyer shall not represent both opposing parties in the same case and shall not handle legal affairs in which the lawyer or close relatives have a conflict of interest."
+    },
+    {
+      "id": "PRC-LAWYER-LAW-40",
+      "title": "《中华人民共和国律师法》第40条（执业禁止行为）",
+      "provisions": ["Article 40"],
+      "summary": "Strictly prohibits providing false evidence, concealing facts, inducing perjury, obstructing the opposing party's lawful evidence collection, or disrupting judicial order."
+    },
+    {
+      "id": "PRC-ACLA-CONDUCT",
+      "title": "中华全国律师协会《律师执业行为规范》",
+      "provisions": ["Articles 50-54 (Conflict Screening & Withdrawal)"],
+      "summary": "Mandates mandatory pre-engagement conflict checks across the firm and withdrawal where unwaivable conflicts arise."
+    },
+    {
+      "id": "PRC-PIPL-DSL",
+      "title": "《中华人民共和国个人信息保护法》(PIPL) & 《中华人民共和国数据安全法》(DSL)",
+      "provisions": ["PIPL Articles 38-43 (Cross-Border Data Transfer)", "DSL Articles 21, 31 (Important & Core Data)"],
+      "summary": "Restricts transferring Mainland China personal information, sensitive personal information, and important/core data to unapproved overseas endpoints without CAC security assessment, standard contract, or certification."
+    }
+  ],
+  "competence_and_ai_supervision": {
+    "independent_verification_required": true,
+    "supervising_licensed_counsel_required_for_external_advice": true,
+    "rules": [
+      "PRC Law on Lawyers Art. 3 & Art. 13: Only licensed PRC lawyers practicing through an authorized law firm may issue formal PRC legal opinions or act as litigation agents.",
+      "Supervising licensed PRC counsel bears full legal responsibility for verifying statutory versions, SPC judicial interpretations, and case citations."
+    ]
+  },
+  "confidentiality_and_data_sovereignty": {
+    "privileged_matter_max_privacy_tier": 2,
+    "special_protected_data_max_privacy_tier": 1,
+    "informed_consent_required_for_non_zdr_ai": true,
+    "cross_border_transfer_restricted": true,
+    "cross_border_transfer_rules": [
+      "PIPL Arts. 38-43: Do not transmit Mainland China personal information to overseas inference endpoints absent lawful cross-border transfer mechanism and separate informed consent.",
+      "DSL Arts. 21 & 31: Important data and state secrets MUST remain strictly air-gapped (Privacy Tier 1) within Mainland China."
+    ],
+    "rules": [
+      "PRC Law on Lawyers Art. 38: Strict protection of state secrets, trade secrets, and personal privacy.",
+      "PIPL & DSL: Enforce local/sovereign Tier 1 or authorized domestic ZDR Tier 2 routing for confidential Mainland China matters."
+    ]
+  },
+  "conflict_rules": {
+    "same_matter_dual_representation": "disqualifying",
+    "own_interest_conflict": "disqualifying",
+    "current_client_direct_adversity": "disqualifying",
+    "former_client_substantially_related": "waivable_with_consent",
+    "affiliated_entity_default": "waivable_with_consent",
+    "written_informed_consent_required_for_waiver": true,
+    "rule_references": [
+      "PRC Law on Lawyers Article 39",
+      "ACLA Rules of Practice Conduct Articles 50-54"
+    ]
+  },
+  "candor_and_filing_rules": {
+    "zero_fabricated_authorities": true,
+    "zero_unresolved_citations_for_filing": true,
+    "fee_transparency_rules": [
+      "PRC Law on Lawyers Art. 25 & Lawyers' Service Fee Measures: Fees must be contracted and billed uniformly through the law firm, never individually by unauthorized persons."
+    ],
+    "rule_references": [
+      "PRC Law on Lawyers Article 40",
+      "Civil Procedure Law Integrity Principle (诚实信用原则)"
+    ]
+  },
+  "unauthorized_practice_and_identity": {
+    "reserved_activities_notice": "Under Articles 13 and 55 of the PRC Law on Lawyers, AI systems and unlicensed persons must never hold themselves out as licensed PRC lawyers (执业律师) or issue formal law-firm legal opinions (正式法律意见书/律师函).",
+    "prohibited_credential_claims": [
+      "执业律师",
+      "律师执业证号",
+      "律师事务所盖章",
+      "正式律师函",
+      "特此出具正式法律意见书"
+    ],
+    "rule_references": [
+      "PRC Law on Lawyers Article 13",
+      "PRC Law on Lawyers Article 55"
+    ]
+  },
+  "special_privilege_boundaries": [
+    {
+      "id": "cn_state_secrets_and_pipl",
+      "authority": "PRC Law on Lawyers Art. 38; PIPL Arts. 38-43; DSL",
+      "applies_when": "Any matter involving Mainland China personal data, important data, or state secrets",
+      "warning": "Mainland China does not follow US-style common-law discovery privilege; confidentiality is governed by statutory duties (Lawyer Law Art. 38) and strict PIPL/DSL cross-border transfer controls requiring Tier 1/2 sovereign routing."
+    }
+  ]
+}

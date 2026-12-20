@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "en",
+  "concepts": [
+    {
+      "id": "privacy.data_subject_erasure",
+      "locale": "en",
+      "jurisdictions": ["eu-union", "uk-national", "us-federal"],
+      "role": "act",
+      "surfaces": ["delete my data", "erase my data", "right to be forgotten", "right to erasure", "erasure"],
+      "statutory": ["erasure", "right to erasure", "personal data", "without undue delay"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "fr": ["droit à l'effacement", "données à caractère personnel"],
+        "es": ["derecho de supresión", "datos personales"],
+        "de": ["Recht auf Löschung", "personenbezogene Daten"],
+        "zh-Hans": ["删除权", "个人信息"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "privacy.federal_regulation",
+      "locale": "en",
+      "jurisdictions": ["us-federal", "eu-union", "uk-national"],
+      "role": "object",
+      "surfaces": ["privacy regulations", "privacy", "personal data", "eCFR", "HIPAA", "GDPR"],
+      "statutory": ["privacy", "protected health information", "personal data", "notice of privacy practices"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "de": ["Datenschutz", "personenbezogene Daten"],
+        "fr": ["protection des données"],
+        "es": ["protección de datos"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "employment.fired",
+      "locale": "en",
+      "jurisdictions": ["uk-national", "us-federal"],
+      "role": "act",
+      "surfaces": ["unfair dismissal", "wrongful dismissal", "fired", "sacked", "dismissed", "termination of employment"],
+      "statutory": ["unfair dismissal", "dismissal", "termination of employment", "qualifying period"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "de": ["Kündigung", "Kündigungsschutz"],
+        "zh-Hans": ["违法解除劳动合同", "辞退"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "lease.landlord",
+      "locale": "en",
+      "jurisdictions": [],
+      "role": "actor",
+      "surfaces": ["landlord", "lessor"],
+      "statutory": ["lessor", "landlord"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "zh-Hans": ["出租人"],
+        "de": ["Vermieter"],
+        "ja": ["賃貸人"],
+        "fr": ["bailleur"],
+        "es": ["arrendador"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "lease.rent_raise",
+      "locale": "en",
+      "jurisdictions": [],
+      "role": "act",
+      "surfaces": ["raise rent", "increase rent", "rent increase", "hike rent"],
+      "statutory": ["rent increase", "rent adjustment", "lease modification", "rent review"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "zh-Hans": ["提高租金水平", "租金", "变更合同"],
+        "de": ["Mieterhöhung", "ortsübliche Vergleichsmiete"],
+        "ja": ["建物の借賃", "賃料増額"],
+        "fr": ["révision du loyer"],
+        "es": ["actualización de la renta"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "contract.breach",
+      "locale": "en",
+      "jurisdictions": [],
+      "role": "act",
+      "surfaces": ["breach of contract", "force majeure", "frustration of contract", "repudiation"],
+      "statutory": ["breach of contract", "force majeure", "damages", "termination"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "zh-Hans": ["违约责任", "不可抗力"],
+        "de": ["Pflichtverletzung", "Schadensersatz"],
+        "fr": ["inexécution", "force majeure"],
+        "es": ["incumplimiento", "fuerza mayor"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "treaty.reservations",
+      "locale": "en",
+      "jurisdictions": ["int-un-treaties"],
+      "role": "object",
+      "surfaces": ["treaty", "reservation", "objection to reservation", "entry into force", "VCLT", "depositary"],
+      "statutory": ["reservation", "objection", "entry into force", "depositary"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "fr": ["traité", "réserve"],
+        "es": ["tratado", "reserva"],
+        "zh-Hans": ["条约", "保留"]
+      },
+      "weight": 0.95
+    }
+  ],
+  "issues": [
+    {
+      "id": "privacy.erasure_and_federal_rules",
+      "all_of": [],
+      "any_of": ["privacy.data_subject_erasure", "privacy.federal_regulation"],
+      "slots": [
+        { "id": "primary_rule", "issue_id": "privacy.erasure_and_federal_rules", "role": "governing_privacy_provision", "limit": 3, "required": true },
+        { "id": "exceptions", "issue_id": "privacy.erasure_and_federal_rules", "role": "exceptions_and_scope", "limit": 2, "required": false }
+      ],
+      "title_keys": [
+        "Regulation (EU) 2016/679",
+        "Data Protection Act 2018",
+        "45 CFR Part 164",
+        "16 CFR Part 312",
+        "16 CFR Part 314"
+      ],
+      "missing_facts": [
+        "governing_jurisdiction_eu_uk_or_us_sector",
+        "sector_healthcare_finance_children_or_general",
+        "applicable_state_privacy_statute_e_g_california_ccpa"
+      ],
+      "statutory_anchors": [
+        "Regulation (EU) 2016/679 Art. 17",
+        "Regulation (EU) 2016/679 Art. 2",
+        "Regulation (EU) 2016/679 Art. 23",
+        "Regulation (EU) 2016/679 Art. 99",
+        "45 CFR 164.520"
+      ]
+    },
+    {
+      "id": "employment.unfair_dismissal",
+      "all_of": ["employment.fired"],
+      "any_of": [],
+      "slots": [
+        { "id": "right_not_to_be_unfairly_dismissed", "issue_id": "employment.unfair_dismissal", "role": "substantive_right", "limit": 3, "required": true },
+        { "id": "qualifying_period_and_exceptions", "issue_id": "employment.unfair_dismissal", "role": "eligibility_and_limitation", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Employment Rights Act 1996"],
+      "missing_facts": [
+        "territorial_extent_gb_vs_northern_ireland",
+        "length_of_continuous_service",
+        "automatic_unfair_dismissal_exception_s108_3",
+        "effective_date_of_termination_for_3_month_limitation"
+      ],
+      "statutory_anchors": [
+        "ukpga/1996/18 s. 94",
+        "ukpga/1996/18 s. 98",
+        "ukpga/1996/18 s. 108",
+        "ukpga/1996/18 s. 111"
+      ]
+    },
+    {
+      "id": "lease.rent_increase",
+      "all_of": ["lease.rent_raise"],
+      "any_of": ["lease.landlord"],
+      "slots": [
+        { "id": "rent_rule", "issue_id": "lease.rent_increase", "role": "governing_rent_rule", "limit": 3, "required": true }
+      ],
+      "title_keys": [],
+      "missing_facts": [
+        "jurisdiction_country_state_and_municipality",
+        "fixed_term_vs_periodic_tenancy",
+        "written_rent_escalation_or_review_clause",
+        "rent_control_or_statutory_notice_period"
+      ],
+      "statutory_anchors": []
+    },
+    {
+      "id": "contract.breach_and_force_majeure",
+      "all_of": ["contract.breach"],
+      "any_of": [],
+      "slots": [
+        { "id": "breach_rule", "issue_id": "contract.breach_and_force_majeure", "role": "remedies_and_excuse", "limit": 3, "required": true }
+      ],
+      "title_keys": [],
+      "missing_facts": ["governing_law_clause", "express_force_majeure_provision"],
+      "statutory_anchors": []
+    },
+    {
+      "id": "treaty.status_and_reservations",
+      "all_of": ["treaty.reservations"],
+      "any_of": [],
+      "slots": [
+        { "id": "treaty_rule", "issue_id": "treaty.status_and_reservations", "role": "vclt_and_depositary_status", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Vienna Convention on the Law of Treaties (1969)"],
+      "missing_facts": ["specific_treaty_identifier", "state_party_and_date"],
+      "statutory_anchors": [
+        "VCLT (1969) Art. 19",
+        "VCLT (1969) Art. 20",
+        "VCLT (1969) Art. 21"
+      ]
+    }
+  ]
+}

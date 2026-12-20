@@ -1,0 +1,1408 @@
+{
+  "schema_version": "0.2",
+  "probe_suite": "T100-global-5-region-live-probes",
+  "task_id": "T100",
+  "executed_date_utc": "2026-12-20",
+  "generated_utc": "2026-12-20T06:49:17Z",
+  "user_agent": "GlobalLegalMCP/0.1-research-probe (+read-only legal metadata research)",
+  "timeout_seconds_max": 20,
+  "probe_environment_note": "Requests left the probe host through a local network proxy/VPN egress; edge blocks (SG CloudFront 403, Planalto TLS close) may be egress-specific and should be re-tested from a different network before final classification.",
+  "compliance_policy": {
+    "read_only_probes": true,
+    "captcha_or_waf_bypass_attempted": false,
+    "auth_bypass_attempted": false,
+    "robots_txt_and_content_signals_respected": true,
+    "honest_status_reporting": true
+  },
+  "summary": {
+    "total_sources_probed": 10,
+    "by_lifecycle_status": {
+      "live_probe_passed": 5,
+      "access_blocked": 3,
+      "documentation_reviewed": 2
+    },
+    "by_operational_ingestion_gate": {
+      "permitted_with_polite_rate_limiting_and_attribution": 4,
+      "permitted_with_api_key": 2,
+      "unverified_pending_probe": 2,
+      "restricted_by_robots_txt": 2
+    },
+    "by_adapter_feasibility": {
+      "recommended_next_wave": 4,
+      "deferred_needs_credentials": 4,
+      "blocked_waf_or_robots": 2
+    },
+    "total_http_requests": 67,
+    "total_fixtures_saved": 8,
+    "recommended_next_wave_priority": [
+      "AU_FRL",
+      "IN_INDIACODE",
+      "BR_PLANALTO_LEXML",
+      "CL_BCN_LEYCHILE",
+      "KR_MOLEG_KLRI (after OC key registration)"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "AU_FRL",
+      "region": "Oceania",
+      "jurisdiction_id": "au-commonwealth",
+      "official_urls": [
+        "https://www.legislation.gov.au/",
+        "https://api.prod.legislation.gov.au/v1/"
+      ],
+      "probed_at_utc": "2026-12-20T06:38:48Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "allows_with_crawl_delay",
+      "robots_txt_summary": "www: User-agent * Crawl-delay 10, Disallow /assets/ only; API host has no robots.txt (404).",
+      "license_or_terms_url": "https://www.legislation.gov.au/terms-of-use",
+      "license_assessment": "CC BY 4.0 for Register content (except Commonwealth Coat of Arms and where otherwise noted); attribution required.",
+      "auth_required": false,
+      "history_mode": "point_in_time_compilations: Versions entity with start/end/retrospectiveStart, compilationNumber, registerId, amending-act reasons; future-dated versions listed.",
+      "languages_observed": [
+        "en"
+      ],
+      "tested_doc_types": [
+        "act_title_metadata",
+        "compilation_versions",
+        "document_formats(Word/PDF/EPUB)",
+        "provision_text(EPUB-HTML)"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://api.prod.legislation.gov.au/robots.txt",
+          "final_url": "https://api.prod.legislation.gov.au/robots.txt",
+          "http_status": 404,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 1306,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "No robots.txt on API host (404) - no restriction declared."
+        },
+        {
+          "url": "https://www.legislation.gov.au/robots.txt",
+          "final_url": "https://www.legislation.gov.au/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=UTF-8",
+          "byte_length": 210,
+          "latency_ms": 1487,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "ccee18ba778f81d2ee50e3f510029d801c25bcc202ae5673e1e2d57b95f995fd",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "RefreshHit from cloudfront"
+          },
+          "notes": "User-agent: * Crawl-delay: 10; Disallow: /assets/ only."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/",
+          "final_url": "https://api.prod.legislation.gov.au/v1/",
+          "http_status": 200,
+          "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+          "byte_length": 1348,
+          "latency_ms": 1159,
+          "requested_at_utc": "2026-12-20T06:36:54Z",
+          "sha256": "f606d1871e4c9f87939c959be76a5cd6315bb0adec2702b7c11153a8dc629c9d",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "OData service document: Titles, Versions, Documents, Affect, _PointInTimeSearch, _FullTextVersionSearch, etc."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/titles?$filter=name%20eq%20'Privacy%20Act%201988'&$top=2",
+          "final_url": "https://api.prod.legislation.gov.au/v1/titles?$filter=name%20eq%20%27Privacy%20Act%201988%27&$top=2",
+          "http_status": 200,
+          "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+          "byte_length": 1140,
+          "latency_ms": 6270,
+          "requested_at_utc": "2026-12-20T06:36:55Z",
+          "sha256": "bfd3f2b1a807b6397f02a83b6f89ad80554c3c2c9db31009e590f88f38cc70a4",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Titles filter by name -> C2004A03712 Privacy Act 1988, InForce, nameHistory/statusHistory."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/versions?$filter=titleId%20eq%20'C2004A03712'&$orderby=start%20desc&$top=3",
+          "final_url": "https://api.prod.legislation.gov.au/v1/versions?$filter=titleId%20eq%20%27C2004A03712%27&$orderby=start%20desc&$top=3",
+          "http_status": 200,
+          "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+          "byte_length": 2537,
+          "latency_ms": 1008,
+          "requested_at_utc": "2026-12-20T06:37:35Z",
+          "sha256": "dc4d8871d131875c71d3c1a4195cc8fcfdd6e605fbd8c083d1fc8b7ad8d9267d",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Point-in-time version rows incl. future-dated versions (2027) with amending-act reasons. Saved as fixture."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/documents?$filter=titleId%20eq%20'C2004A03712'%20and%20registerId%20eq%20'C2026C00555'&$top=5",
+          "final_url": "https://api.prod.legislation.gov.au/v1/documents?$filter=titleId%20eq%20%27C2004A03712%27%20and%20registerId%20eq%20%27C2026C00555%27&$top=5",
+          "http_status": 200,
+          "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+          "byte_length": 1855,
+          "latency_ms": 1060,
+          "requested_at_utc": "2026-12-20T06:37:45Z",
+          "sha256": "bf0c707a8ede8157d315c9f4c0f446f1893fcbab587c9f62411d366a89f1baef",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Compilation 105 documents: Word (.docx), PDF (authorised, 473 pp), EPUB."
+        },
+        {
+          "url": "https://www.legislation.gov.au/C2004A03712/latest/text",
+          "final_url": "https://www.legislation.gov.au/C2004A03712/latest/text",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 300536,
+          "latency_ms": 1666,
+          "requested_at_utc": "2026-12-20T06:37:52Z",
+          "sha256": "331f51b8d7e4de3b0f835fa6a4ed567576c9a1856c8eb570b46428f2a8c0576c",
+          "error": null,
+          "notable_headers": {
+            "server": "Microsoft-IIS/10.0",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Angular SPA shell; provisions are rendered in an iframe from the EPUB HTML."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/content('%2Fconfig-public%2Fmenus%2Ffooter.json')",
+          "final_url": "https://api.prod.legislation.gov.au/v1/content('%2Fconfig-public%2Fmenus%2Ffooter.json')",
+          "http_status": 200,
+          "content_type": "application/json",
+          "byte_length": 394,
+          "latency_ms": 932,
+          "requested_at_utc": "2026-12-20T06:38:14Z",
+          "sha256": "3dc27cd179458bdf6e91768b9fd101006b6d3f11e8c3ec262570f0175f135944",
+          "error": null,
+          "notable_headers": {
+            "server": "Microsoft-IIS/10.0",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Footer menu config; links terms-of-use page."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/versions/find(titleId='C2004A03712',asAtSpecification='latest')",
+          "final_url": "https://api.prod.legislation.gov.au/v1/versions/find(titleId='C2004A03712',asAtSpecification='latest')",
+          "http_status": 200,
+          "content_type": "application/json; odata.metadata=minimal; odata.streaming=true; charset=utf-8",
+          "byte_length": 1037,
+          "latency_ms": 1037,
+          "requested_at_utc": "2026-12-20T06:38:15Z",
+          "sha256": "7639572269dc996059f03a06666c0dfe4191254c9274f8aef386021aacc03c21",
+          "error": null,
+          "notable_headers": {
+            "server": "Microsoft-IIS/10.0",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "versions/find(asAtSpecification='latest') resolves current compilation."
+        },
+        {
+          "url": "https://api.prod.legislation.gov.au/v1/versions/find(titleId='C2004A03712',asAtSpecification='2015-01-01')",
+          "final_url": "https://api.prod.legislation.gov.au/v1/versions/find(titleId='C2004A03712',asAtSpecification='2015-01-01')",
+          "http_status": 404,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 943,
+          "requested_at_utc": "2026-12-20T06:38:16Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "versions/find with a date literal returned 404 - exact PIT syntax still to confirm (use Versions $filter on start/end instead)."
+        },
+        {
+          "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+          "final_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+          "http_status": 200,
+          "content_type": "text/html",
+          "byte_length": 2367728,
+          "latency_ms": 2059,
+          "requested_at_utc": "2026-12-20T06:38:25Z",
+          "sha256": "20eafa7096756917e6c77423f461e6b4120f57a096093f963e28423e29a02524",
+          "error": null,
+          "notable_headers": {
+            "age": "77531",
+            "server": "Microsoft-IIS/10.0, Microsoft-IIS/10.0",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Full compilation text as EPUB-HTML (2.37 MB); ss 1-2 excerpted into fixture. Fetched >10 s after previous www request (Crawl-delay)."
+        },
+        {
+          "url": "https://www.legislation.gov.au/terms-of-use",
+          "final_url": "https://www.legislation.gov.au/terms-of-use",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 49647,
+          "latency_ms": 1575,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": "554b1c56da96d03657d86c42ebc24fbe051bcd834a5960a1ff4207161478e27c",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "RefreshHit from cloudfront"
+          },
+          "notes": "Terms of use: content available under CC BY 4.0 (except Coat of Arms / where otherwise noted)."
+        }
+      ],
+      "sample_records_summary": "Privacy Act 1988 (C2004A03712): in force, compilation 105 (C2026C00555) from 2026-12-10; ss 1-2 text extracted.",
+      "fixture_refs": [
+        "data/fixtures/regional/au_frl_privacy_act_1988_versions_odata.json",
+        "data/fixtures/regional/au_frl_privacy_act_1988_s1_s2_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Respect Crawl-delay 10 on www.legislation.gov.au (EPUB/text host); API host has no declared delay.",
+        "versions/find with a date literal returned 404 - point-in-time lookup syntax needs confirmation; Versions $filter works.",
+        "Web /latest/text page is an Angular shell; text comes from the EPUB-HTML iframe URL."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "NZ_PCO_LEGISLATION",
+      "region": "Oceania",
+      "jurisdiction_id": "nz-national",
+      "official_urls": [
+        "https://www.legislation.govt.nz/",
+        "https://api.legislation.govt.nz/"
+      ],
+      "probed_at_utc": "2026-12-20T06:40:59Z",
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "permitted_with_api_key",
+      "robots_txt_status": "unreadable_waf_challenge",
+      "robots_txt_summary": "robots.txt itself returned HTTP 202 with x-amzn-waf-action: challenge (empty body).",
+      "license_or_terms_url": null,
+      "license_assessment": "Not verified - website behind AWS WAF challenge; licence terms could not be read.",
+      "auth_required": true,
+      "history_mode": "unverified (point-in-time versions not observable)",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://www.legislation.govt.nz/robots.txt",
+          "final_url": "https://www.legislation.govt.nz/robots.txt",
+          "http_status": 202,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 0,
+          "latency_ms": 1175,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-amzn-waf-action": "challenge",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "AWS WAF challenge (x-amzn-waf-action: challenge) served even for robots.txt; empty body; not solved."
+        },
+        {
+          "url": "https://www.legislation.govt.nz/",
+          "final_url": "https://www.legislation.govt.nz/",
+          "http_status": 202,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 2251,
+          "latency_ms": 850,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "2e9b16de2c6f941121a5d0d51e619ee482d4629e56e8a7534c6529ca46d1276c",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-amzn-waf-action": "challenge",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "AWS WAF JS challenge page (gokuProps challenge script); not solved."
+        },
+        {
+          "url": "https://api.legislation.govt.nz/",
+          "final_url": "https://api.legislation.govt.nz/",
+          "http_status": 404,
+          "content_type": "application/json",
+          "byte_length": 48,
+          "latency_ms": 1977,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "1f7112e301f6b328c63fbd72949afd42f92b837bfd5d42bde1644e20df24cf37",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "API host reachable (JSON 404 at root, not WAF)."
+        },
+        {
+          "url": "https://api.legislation.govt.nz/v0/works?search_term=Privacy%20Act%202020",
+          "final_url": "https://api.legislation.govt.nz/v0/works?search_term=Privacy%20Act%202020",
+          "http_status": 401,
+          "content_type": "application/json; charset=utf-8",
+          "byte_length": 31,
+          "latency_ms": 1194,
+          "requested_at_utc": "2026-12-20T06:40:59Z",
+          "sha256": "f2843e944d421613321b371cdeec502c75d90b23e142a45b9287df7729cfdc49",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "{\"error\":\"API key is required\"} - API exists but requires a key."
+        },
+        {
+          "url": "https://api.legislation.govt.nz/docs",
+          "final_url": "https://api.legislation.govt.nz/api/",
+          "http_status": 404,
+          "content_type": "application/json",
+          "byte_length": 48,
+          "latency_ms": 2190,
+          "requested_at_utc": "2026-12-20T06:40:59Z",
+          "sha256": "1f7112e301f6b328c63fbd72949afd42f92b837bfd5d42bde1644e20df24cf37",
+          "error": null,
+          "notable_headers": {
+            "age": "13",
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "Redirected to /api/ which returned JSON 404; no public docs at this path."
+        }
+      ],
+      "sample_records_summary": "None: website WAF-challenged; API v0 returned 401 {\"error\":\"API key is required\"}.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "AWS WAF JS challenge on www.legislation.govt.nz (not solved).",
+        "api.legislation.govt.nz requires an API key (HTTP 401).",
+        "Licence (CC BY 4.0 / NZGOAL) not verified from primary page."
+      ],
+      "adapter_feasibility": "deferred_needs_credentials"
+    },
+    {
+      "source_id": "SG_SSO",
+      "region": "Asia-Pacific",
+      "jurisdiction_id": "sg-national",
+      "official_urls": [
+        "https://sso.agc.gov.sg/"
+      ],
+      "probed_at_utc": "2026-12-20T06:40:46Z",
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "robots_txt_status": "unreadable_blocked_403",
+      "robots_txt_summary": "CloudFront 403 \"Request blocked\" for robots.txt and homepage.",
+      "license_or_terms_url": null,
+      "license_assessment": "Not verified - all requests blocked at CloudFront edge.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://sso.agc.gov.sg/robots.txt",
+          "final_url": "https://sso.agc.gov.sg/robots.txt",
+          "http_status": 403,
+          "content_type": "text/html",
+          "byte_length": 919,
+          "latency_ms": 1204,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "48af6f06fd0c60ded702e6b2c544981d48f7676f277abedfb9e43e13472150a5",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "CloudFront 403 \"Request blocked\" for robots.txt."
+        },
+        {
+          "url": "https://sso.agc.gov.sg/",
+          "final_url": "https://sso.agc.gov.sg/",
+          "http_status": 403,
+          "content_type": "text/html",
+          "byte_length": 919,
+          "latency_ms": 833,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "020a689f156c631063701d5a794f2aed20ec57967f919823305d7af3437ffe44",
+          "error": null,
+          "notable_headers": {
+            "server": "CloudFront",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "CloudFront 403 \"Request blocked\" for homepage."
+        }
+      ],
+      "sample_records_summary": "None.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "CloudFront 403 edge block on every path tried (may be geo/IP-based; probe egress was via a non-SG network).",
+        "No robots.txt or terms could be read."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    },
+    {
+      "source_id": "KR_MOLEG_KLRI",
+      "region": "Asia-Pacific",
+      "jurisdiction_id": "kr-national",
+      "official_urls": [
+        "https://www.law.go.kr/",
+        "https://open.law.go.kr/",
+        "https://elaw.klri.re.kr/"
+      ],
+      "probed_at_utc": "2026-12-20T06:42:29Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_api_key",
+      "robots_txt_status": "allows_all",
+      "robots_txt_summary": "law.go.kr: User-agent:* Allow: /. elaw.klri.re.kr: only Googlebot-specific disallows.",
+      "license_or_terms_url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+      "license_assessment": "Korean statute text (MOLEG) publicly served; no site licence page located during probe (statutes are generally excluded from copyright under Korean Copyright Act Art. 7 - confirm). KLRI English translations are copyright KLRI, no reproduction without authorization (https://elaw.klri.re.kr/eng_service/askCopyright.do).",
+      "auth_required": true,
+      "history_mode": "effective-date versions (efYd parameter, lsiSeq per version); Open API exposes 연혁 (history) lists - API not exercised without key.",
+      "languages_observed": [
+        "ko",
+        "en (KLRI translation portal)"
+      ],
+      "tested_doc_types": [
+        "statute_html_fragment",
+        "open_api_error_response",
+        "translation_portal"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.law.go.kr/robots.txt",
+          "final_url": "https://www.law.go.kr/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=UTF-8",
+          "byte_length": 66,
+          "latency_ms": 1524,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "bdf6e8d2c4792183feb41f8b1440551715d4564d5156cc74e67c54648d013133",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "User-agent:* Allow: /"
+        },
+        {
+          "url": "https://elaw.klri.re.kr/robots.txt",
+          "final_url": "https://elaw.klri.re.kr/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain;charset=UTF-8",
+          "byte_length": 501,
+          "latency_ms": 1828,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "3b149373b9d0784c0c25532f68a458bfa35e85e3e37f20b3056e87e778b9129f",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Only Googlebot rules (search/admin paths disallowed); no rule for other agents."
+        },
+        {
+          "url": "https://www.law.go.kr/",
+          "final_url": "https://www.law.go.kr/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 261,
+          "latency_ms": 1295,
+          "requested_at_utc": "2026-12-20T06:37:02Z",
+          "sha256": "3faf51167bd3f95d18c86d05b2610159faac03ab5e398502621f1b03a34bfd8b",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Meta-refresh to /main.html."
+        },
+        {
+          "url": "https://www.law.go.kr/DRF/lawSearch.do?target=law&type=XML&query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4",
+          "final_url": "https://www.law.go.kr/DRF/lawSearch.do?target=law&type=XML&query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4",
+          "http_status": 200,
+          "content_type": "application/xml;charset=UTF-8",
+          "byte_length": 248,
+          "latency_ms": 1377,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": "924964d4cb551d9c3113d236aef74a1870ada08fc820f44466270f1c1a292dea",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "DRF Open API without OC parameter -> \"필수 입력값이 존재하지 않습니다\" (required input missing): OC credential needed."
+        },
+        {
+          "url": "https://elaw.klri.re.kr/eng_service/main.do",
+          "final_url": "https://elaw.klri.re.kr/eng_service/main.do",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 166806,
+          "latency_ms": 5862,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": "5bdca30ac8d0574e8dfbd0f36d106dd782590873bcef0c87300f2929b18de596",
+          "error": null,
+          "notable_headers": {},
+          "notes": "KLRI English statutes portal reachable."
+        },
+        {
+          "url": "https://www.law.go.kr/main.html",
+          "final_url": "https://www.law.go.kr/main.html",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 176531,
+          "latency_ms": 1592,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "c21415eb8b685976e17c3db1160d7fb7ce94e27fa17990169fe2a7d014e68063",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Portal main page."
+        },
+        {
+          "url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+          "final_url": "https://open.law.go.kr/LSO/openApi/guideList.do",
+          "http_status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "byte_length": 64335,
+          "latency_ms": 1789,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "d76fb2834d2798f7390ed2d88f3f0539494613a7b8172841bf37be8aa64603e7",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "open.law.go.kr guide lists 191 APIs (current law, promulgation, history/연혁, etc.), API key management and IP registration."
+        },
+        {
+          "url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95",
+          "final_url": "https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EB%B3%B4%ED%98%B8%EB%B2%95",
+          "http_status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "byte_length": 150063,
+          "latency_ms": 1655,
+          "requested_at_utc": "2026-12-20T06:40:59Z",
+          "sha256": "f500c7f9e709a604fefa19c54ba7ac610396a0caea3b7a760e598a2e1d661290",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Korean-address URL /법령/개인정보보호법 -> page shell with version header [시행 2026. 9. 11.][법률 제21445호]; lsiSeq=283839."
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283839&efYd=20260911",
+          "final_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=283839&efYd=20260911",
+          "http_status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "byte_length": 150285,
+          "latency_ms": 1480,
+          "requested_at_utc": "2026-12-20T06:41:18Z",
+          "sha256": "ad1cf1e4d26eac1573306e63249b1de7a143d5204b506abef827739d94be5070",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Print view shell; body loaded separately."
+        },
+        {
+          "url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&efYd=20260911&ancYnChk=0",
+          "final_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&efYd=20260911&ancYnChk=0",
+          "http_status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "byte_length": 500153,
+          "latency_ms": 2073,
+          "requested_at_utc": "2026-12-20T06:41:26Z",
+          "sha256": "d54137ce19b30b081defc438e0274a7c5f4f89c616f52f96a570be736c89b6da",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Article body HTML fragment containing full statute text; 제1조 saved as excerpt fixture."
+        },
+        {
+          "url": "https://elaw.klri.re.kr/eng_service/askCopyright.do",
+          "final_url": "https://elaw.klri.re.kr/eng_service/askCopyright.do",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 31852,
+          "latency_ms": 1665,
+          "requested_at_utc": "2026-12-20T06:42:29Z",
+          "sha256": "15cc52f5496a5156b578ebd77f5b539ded708e992ebac3329898fa9f735c14b7",
+          "error": null,
+          "notable_headers": {},
+          "notes": "KLRI: translations are copyright KLRI; no reproduction/distribution without authorization."
+        }
+      ],
+      "sample_records_summary": "개인정보 보호법 [시행 2026. 9. 11.][법률 제21445호]: 제1조 text extracted from public HTML fragment.",
+      "fixture_refs": [
+        "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Structured DRF Open API requires OC credential (free registration, IP registration listed in portal).",
+        "HTML fragment endpoint (lsInfoR.do) is not a documented API; use only as fallback.",
+        "KLRI English translations must not be reproduced without KLRI authorization."
+      ],
+      "adapter_feasibility": "deferred_needs_credentials"
+    },
+    {
+      "source_id": "IN_INDIACODE",
+      "region": "Asia-Pacific",
+      "jurisdiction_id": "in-national",
+      "official_urls": [
+        "https://www.indiacode.nic.in/",
+        "https://indiacode.gov.in/server/api"
+      ],
+      "probed_at_utc": "2026-12-20T06:40:21Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "not_served",
+      "robots_txt_summary": "indiacode.nic.in/robots.txt redirects to the HTML home; indiacode.gov.in/robots.txt returns HTTP 500. No robots policy declared.",
+      "license_or_terms_url": null,
+      "license_assessment": "No licence/terms page located during probe (SPA UI); Government of India website copyright policy must be confirmed before production use.",
+      "auth_required": false,
+      "history_mode": "latest consolidation only observed (\"As on the 27th June, 2025\"); separate state-level copies of central acts exist; no PIT version API observed.",
+      "languages_observed": [
+        "en",
+        "hi (Hindi PDF/text bitstream present)"
+      ],
+      "tested_doc_types": [
+        "dspace_discovery_search",
+        "item_metadata",
+        "bitstream_text",
+        "pdf_bitstream_listing"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.indiacode.nic.in/robots.txt",
+          "final_url": "https://indiacode.gov.in/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 6818,
+          "latency_ms": 4271,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "ff3cc0f5714a9f409d7ca854d87e4878dcfada1ed3f05ffa7b21f64f74fa4a6c",
+          "error": null,
+          "notable_headers": {},
+          "notes": "www.indiacode.nic.in/robots.txt redirects to https://indiacode.gov.in/ (HTML) - no robots.txt served."
+        },
+        {
+          "url": "https://indiacode.gov.in/robots.txt",
+          "final_url": "https://indiacode.gov.in/robots.txt",
+          "http_status": 500,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 148,
+          "latency_ms": 1481,
+          "requested_at_utc": "2026-12-20T06:37:12Z",
+          "sha256": "1404ba7a79ae75df672508b3c289f71e83a0ce141b6430911f3462d06503ceec",
+          "error": null,
+          "notable_headers": {},
+          "notes": "indiacode.gov.in/robots.txt -> HTTP 500; no robots policy available."
+        },
+        {
+          "url": "https://www.indiacode.nic.in/",
+          "final_url": "https://indiacode.gov.in/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 6818,
+          "latency_ms": 2851,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": "ff3cc0f5714a9f409d7ca854d87e4878dcfada1ed3f05ffa7b21f64f74fa4a6c",
+          "error": null,
+          "notable_headers": {},
+          "notes": "DSpace Angular UI (redirected from indiacode.nic.in)."
+        },
+        {
+          "url": "https://www.indiacode.nic.in/server/api",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": null,
+          "latency_ms": 6431,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": null,
+          "error": "TypeError: fetch failed",
+          "notable_headers": {},
+          "notes": "First attempt on www.indiacode.nic.in/server/api failed at network level; indiacode.gov.in/server/api returned DSpace 9.1 HAL root."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api",
+          "final_url": "https://indiacode.gov.in/server/api",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 8774,
+          "latency_ms": 1358,
+          "requested_at_utc": "2026-12-20T06:39:05Z",
+          "sha256": "f7cc546f0e57ee42f5baa0644cafa4f9bcc1a459f2b72f20804bcb039be46e96",
+          "error": null,
+          "notable_headers": {},
+          "notes": "First attempt on www.indiacode.nic.in/server/api failed at network level; indiacode.gov.in/server/api returned DSpace 9.1 HAL root."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=%22Information%20Technology%20Act%22&dsoType=ITEM&size=2",
+          "final_url": "https://indiacode.gov.in/server/api/discover/search/objects?query=%22Information%20Technology%20Act%22&dsoType=ITEM&size=2",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 27225,
+          "latency_ms": 1451,
+          "requested_at_utc": "2026-12-20T06:39:16Z",
+          "sha256": "c8aaa5a1efe921d8fe076f838bb7f559a50f1d12f1d9442d998a1575b322b488",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Discovery search works without auth."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22The%20Information%20Technology%20Act,%202000%22&dsoType=ITEM&size=5",
+          "final_url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22The%20Information%20Technology%20Act,%202000%22&dsoType=ITEM&size=5",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 53027,
+          "latency_ms": 1390,
+          "requested_at_utc": "2026-12-20T06:39:24Z",
+          "sha256": "e10694899cb57a94dd684823f10de793932bbd33b55ca48231cd6a20429db12f",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Title search returns state-level copies (state_name metadata)."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22The%20Information%20Technology%20Act,%202000%22%20AND%20-dc.identifier.ministry_name:%22NO%20MINISTRY%22%20AND%20-dc.identifier.ministry_name:%22State%20Government%22&dsoType=ITEM&size=5",
+          "final_url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22The%20Information%20Technology%20Act,%202000%22%20AND%20-dc.identifier.ministry_name:%22NO%20MINISTRY%22%20AND%20-dc.identifier.ministry_name:%22State%20Government%22&dsoType=ITEM&size=5",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 13161,
+          "latency_ms": 1485,
+          "requested_at_utc": "2026-12-20T06:39:39Z",
+          "sha256": "2ba6cccfa4ca552dd6c4c2f7523e3653b6c0ed33c7eb83ffd7a639d367052bc8",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Negative ministry filter did not isolate Central act."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.act_id:AC_CEN*%20AND%20dc.title:%22Information%20Technology%22&dsoType=ITEM&size=3",
+          "final_url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.act_id:AC_CEN*%20AND%20dc.title:%22Information%20Technology%22&dsoType=ITEM&size=3",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 2276,
+          "latency_ms": 1363,
+          "requested_at_utc": "2026-12-20T06:39:47Z",
+          "sha256": "123118cf133227cdb4eee31e8ffd94cefd4f3a815b8c69438b93da15d43ba75e",
+          "error": null,
+          "notable_headers": {},
+          "notes": "act_id wildcard query returned 0 hits."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/communities/search/top?size=20",
+          "final_url": "https://indiacode.gov.in/server/api/core/communities/search/top?size=20",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 33609,
+          "latency_ms": 1504,
+          "requested_at_utc": "2026-12-20T06:39:54Z",
+          "sha256": "2c73a1865fd3b1aa5c7c41bf7cf29494649073b9dc27e5da09203332e2852460",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Top communities: CENTRAL + states/UTs."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/discover/search/objects?scope=f467b316-98f0-4c08-a722-a2627e45bc19&query=dc.title:%22Information%20Technology%20Act%22&dsoType=ITEM&size=3",
+          "final_url": "https://indiacode.gov.in/server/api/discover/search/objects?scope=f467b316-98f0-4c08-a722-a2627e45bc19&query=dc.title:%22Information%20Technology%20Act%22&dsoType=ITEM&size=3",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 48427,
+          "latency_ms": 1501,
+          "requested_at_utc": "2026-12-20T06:40:01Z",
+          "sha256": "5ee0179b7e69eedbbb4344b04a7f60e8a17bb2323733771618390032402af6b9",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Scoped search in CENTRAL community finds IT Act 2000 (act_id AC_CEN_45_76_00001_200021_...)."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f",
+          "final_url": "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 13588,
+          "latency_ms": 1456,
+          "requested_at_utc": "2026-12-20T06:40:09Z",
+          "sha256": "45f903ba6c601cd4c93d227f73d44c6eb2b6bcf2d93734305df5638889b6f2a0",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Item record (Dublin Core-style metadata). Saved as fixture."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/bundles?embed=bitstreams",
+          "final_url": "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/bundles?embed=bitstreams",
+          "http_status": 200,
+          "content_type": "application/json;charset=UTF-8",
+          "byte_length": 23457,
+          "latency_ms": 1459,
+          "requested_at_utc": "2026-12-20T06:40:11Z",
+          "sha256": "930b87172900aff4cb74748b74c362e220179610b503c1bd61f093fd0dd6e305",
+          "error": null,
+          "notable_headers": {},
+          "notes": "ORIGINAL (PDF), TEXT (extracted .txt) and THUMBNAIL bundles."
+        },
+        {
+          "url": "https://indiacode.gov.in/server/api/core/bitstreams/311b1d76-f80a-445b-9d77-bfe96305d3c3/content",
+          "final_url": "https://indiacode.gov.in/server/api/core/bitstreams/311b1d76-f80a-445b-9d77-bfe96305d3c3/content",
+          "http_status": 200,
+          "content_type": "text/plain;charset=UTF-8",
+          "byte_length": 139967,
+          "latency_ms": 2006,
+          "requested_at_utc": "2026-12-20T06:40:21Z",
+          "sha256": "de4f3e7f6b388a7f63f610aa3e6102f3ffee991e7be79107978efe4b2b419611",
+          "error": null,
+          "notable_headers": {},
+          "notes": "TEXT bitstream \"[As on the 27th June, 2025]\"; s 1 saved as excerpt fixture."
+        }
+      ],
+      "sample_records_summary": "Information Technology Act, 2000 (Central, Act 21 of 2000): item metadata + s 1 text from TEXT bitstream.",
+      "fixture_refs": [
+        "data/fixtures/regional/in_indiacode_it_act_2000_dspace_item.json",
+        "data/fixtures/regional/in_indiacode_it_act_2000_s1_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Domain migrated to indiacode.gov.in (DSpace 9.1); old nic.in API path failed at network level once.",
+        "Search needs community scope (CENTRAL) to avoid state duplicates.",
+        "dc.description.abstract appears editorial - do not treat as official text.",
+        "Licence not verified."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "CL_BCN_LEYCHILE",
+      "region": "Latin America",
+      "jurisdiction_id": "cl-national",
+      "official_urls": [
+        "https://www.bcn.cl/leychile/",
+        "https://www.leychile.cl/Consulta/obtxml"
+      ],
+      "probed_at_utc": "2026-12-20T06:45:57Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "not_served",
+      "robots_txt_summary": "leychile.cl and bcn.cl robots.txt redirect to HTML pages; no robots policy declared.",
+      "license_or_terms_url": null,
+      "license_assessment": "No licence statement located (bcn.cl, datos.bcn.cl); must be confirmed with BCN.",
+      "auth_required": false,
+      "history_mode": "version-dated XML: norm-level and part-level fechaVersion attributes (47 distinct part versions 2005-09-22..2026-04-16 for normaId 242302); idVersion historical retrieval not verified because of 429.",
+      "languages_observed": [
+        "es"
+      ],
+      "tested_doc_types": [
+        "norma_xml_full_text"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.leychile.cl/robots.txt",
+          "final_url": "https://www.bcn.cl/leychile/robots.txt",
+          "http_status": 200,
+          "content_type": "text/html",
+          "byte_length": 9771,
+          "latency_ms": 1966,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "8ec0015b1105285badc4340245f8f6c87e5a54b9d50b8ccd8fb2bbb31bc99693",
+          "error": null,
+          "notable_headers": {
+            "age": "65150",
+            "server": "Apache",
+            "x-cache": "Hit from cloudfront"
+          },
+          "notes": "leychile.cl/robots.txt redirects to bcn.cl/leychile/robots.txt which serves the SPA HTML - no robots.txt policy."
+        },
+        {
+          "url": "https://www.bcn.cl/robots.txt",
+          "final_url": "https://www.bcn.cl/portal/",
+          "http_status": 200,
+          "content_type": "text/html",
+          "byte_length": 9033,
+          "latency_ms": 2125,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "5090525e10b032ca923452c54bdaa08602cad49286f1c8641fe2fa2bdab60afc",
+          "error": null,
+          "notable_headers": {
+            "age": "79543",
+            "server": "CloudFront",
+            "x-cache": "Hit from cloudfront"
+          },
+          "notes": "bcn.cl/robots.txt redirects to /portal/ HTML - no robots.txt policy."
+        },
+        {
+          "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+          "final_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+          "http_status": 200,
+          "content_type": "text/xml; charset=utf-8",
+          "byte_length": 574668,
+          "latency_ms": 1264,
+          "requested_at_utc": "2026-12-20T06:37:03Z",
+          "sha256": "1522226f81f1850bcca95d094c67a99a76a70b178d0744479a025b604c166361",
+          "error": null,
+          "notable_headers": {
+            "age": "23801",
+            "server": "CloudFront",
+            "x-cache": "Hit from cloudfront"
+          },
+          "notes": "Official XML (EsquemaIntercambioNorma v1.0), normaId 242302 (Constitución); CloudFront cache hit (Age 23801). Art. 1 excerpted into fixture."
+        },
+        {
+          "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "final_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "http_status": 429,
+          "content_type": "application/json",
+          "byte_length": 43,
+          "latency_ms": 888,
+          "requested_at_utc": "2026-12-20T06:37:36Z",
+          "sha256": "9d5c3e54576c1fb53f349d76e9e80225ab73ac268813a14e14e7d987df75ad17",
+          "error": null,
+          "notable_headers": {
+            "retry-after": "300",
+            "server": "awselb/2.0",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "HTTP 429 {\"error\":\"Service limit has been reached\"}, Retry-After: 300, server awselb/2.0 (origin rate limit)."
+        },
+        {
+          "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "final_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "http_status": 429,
+          "content_type": "application/json",
+          "byte_length": 43,
+          "latency_ms": 952,
+          "requested_at_utc": "2026-12-20T06:40:30Z",
+          "sha256": "9d5c3e54576c1fb53f349d76e9e80225ab73ac268813a14e14e7d987df75ad17",
+          "error": null,
+          "notable_headers": {
+            "retry-after": "300",
+            "server": "awselb/2.0",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "HTTP 429 {\"error\":\"Service limit has been reached\"}, Retry-After: 300, server awselb/2.0 (origin rate limit)."
+        },
+        {
+          "url": "https://datos.bcn.cl/es/",
+          "final_url": "https://datos.bcn.cl/es/",
+          "http_status": 200,
+          "content_type": "text/html;charset=utf-8",
+          "byte_length": 49603,
+          "latency_ms": 3030,
+          "requested_at_utc": "2026-12-20T06:42:14Z",
+          "sha256": "44d0435a6ab20f2e8202af6bceda90e102cb69ebb1991ea19d140bc8dc63c961",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx"
+          },
+          "notes": "datos.bcn.cl reachable; no licence statement found in the page text."
+        },
+        {
+          "url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "final_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=141599",
+          "http_status": 429,
+          "content_type": "application/json",
+          "byte_length": 43,
+          "latency_ms": 976,
+          "requested_at_utc": "2026-12-20T06:45:57Z",
+          "sha256": "9d5c3e54576c1fb53f349d76e9e80225ab73ac268813a14e14e7d987df75ad17",
+          "error": null,
+          "notable_headers": {
+            "retry-after": "300",
+            "server": "awselb/2.0",
+            "x-cache": "Error from cloudfront"
+          },
+          "notes": "Retried after >300 s: still HTTP 429 service limit. Probing of the webservice stopped."
+        }
+      ],
+      "sample_records_summary": "Constitución (Decreto 100/2005, normaId 242302, fechaVersion 2026-04-16): Artículo 1 excerpt with official margin annotations.",
+      "fixture_refs": [
+        "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Only one HTTP 200 (CloudFront cache hit); origin returned HTTP 429 \"Service limit has been reached\" with Retry-After: 300 on 3 later requests, including after waiting >300 s.",
+        "Adapter needs strong caching, back-off honouring Retry-After, and possibly a BCN-agreed quota.",
+        "Licence not verified."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "BR_PLANALTO_LEXML",
+      "region": "Latin America",
+      "jurisdiction_id": "br-federal",
+      "official_urls": [
+        "https://www.lexml.gov.br/",
+        "https://www.planalto.gov.br/",
+        "https://www2.camara.leg.br/legin/"
+      ],
+      "probed_at_utc": "2026-12-20T06:42:00Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "partially_restricted",
+      "robots_txt_summary": "lexml.gov.br: Disallow /busca/ /doc/ /linker/; Allow /urn /sru; Crawl-delay 5. The documented SRU endpoint /busca/SRU is disallowed and was not requested; lowercase /sru returns 404. Planalto robots unreachable.",
+      "license_or_terms_url": null,
+      "license_assessment": "No site licence located; Brazilian official legislative texts are excluded from copyright (Lei 9.610/1998 art. 8 IV) - legal-basis note, confirm.",
+      "auth_required": false,
+      "history_mode": "URN LEX identifies the work; LexML record links original publication and Planalto \"Texto Atualizado / Multivigente\"; Câmara original-publication text observed. Consolidated versions (Planalto) not reachable.",
+      "languages_observed": [
+        "pt"
+      ],
+      "tested_doc_types": [
+        "urn_lex_record",
+        "original_publication_text"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.planalto.gov.br/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": null,
+          "latency_ms": 2096,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": null,
+          "error": "TypeError: fetch failed",
+          "notable_headers": {},
+          "notes": "Network-level failure: TLS socket closed by remote before any bytes (UND_ERR_SOCKET)."
+        },
+        {
+          "url": "https://www.lexml.gov.br/robots.txt",
+          "final_url": "https://www.lexml.gov.br/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain",
+          "byte_length": 589,
+          "latency_ms": 2782,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "782e16063216f816846add69f56d7943d4defa4c19219c9a3630c77f3d58be5f",
+          "error": null,
+          "notable_headers": {
+            "age": "430",
+            "server": "nginx"
+          },
+          "notes": "User-Agent:* Disallow: /busca/ /doc/ /linker/; Allow: /urn /sru; Crawl-delay: 5."
+        },
+        {
+          "url": "https://www.lexml.gov.br/sru?operation=searchRetrieve&version=1.1&query=urn%3D%22urn:lex:br:federal:lei:2018-08-14;13709%22&maximumRecords=2",
+          "final_url": "https://www.lexml.gov.br/sru?operation=searchRetrieve&version=1.1&query=urn%3D%22urn:lex:br:federal:lei:2018-08-14;13709%22&maximumRecords=2",
+          "http_status": 404,
+          "content_type": "text/html;charset=utf-8",
+          "byte_length": 683,
+          "latency_ms": 5660,
+          "requested_at_utc": "2026-12-20T06:37:04Z",
+          "sha256": "231efed11aabded7c45f38f29cae44140949131a7cad447d50cc7dcb5d4b0564",
+          "error": null,
+          "notable_headers": {
+            "age": "0",
+            "server": "nginx"
+          },
+          "notes": "Robots-allowed lowercase /sru path returns 404; the documented SRU at /busca/SRU is under Disallow: /busca/ and was NOT requested."
+        },
+        {
+          "url": "https://www.planalto.gov.br/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": null,
+          "latency_ms": 1747,
+          "requested_at_utc": "2026-12-20T06:37:13Z",
+          "sha256": null,
+          "error": "TypeError: fetch failed",
+          "notable_headers": {},
+          "notes": "Same TLS socket close on retry."
+        },
+        {
+          "url": "https://www.planalto.gov.br/",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": null,
+          "latency_ms": 1766,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": null,
+          "error": "TypeError: fetch failed",
+          "notable_headers": {},
+          "notes": "Same TLS socket close; Planalto unreachable from probe host."
+        },
+        {
+          "url": "https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2018-08-14;13709",
+          "final_url": "https://www.lexml.gov.br/urn/urn:lex:br:federal:lei:2018-08-14;13709",
+          "http_status": 200,
+          "content_type": "text/html;charset=UTF-8",
+          "byte_length": 15473,
+          "latency_ms": 2322,
+          "requested_at_utc": "2026-12-20T06:38:48Z",
+          "sha256": "8c111f8b2b271531e07984c941762bf97f26a4560f5235e990b06c2fedd368fe",
+          "error": null,
+          "notable_headers": {
+            "age": "1157",
+            "server": "nginx"
+          },
+          "notes": "URN resolver page for urn:lex:br:federal:lei:2018-08-14;13709 with official publication links. Saved as fixture."
+        },
+        {
+          "url": "https://www2.camara.leg.br/robots.txt",
+          "final_url": "https://www2.camara.leg.br/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 5809,
+          "latency_ms": 1577,
+          "requested_at_utc": "2026-12-20T06:41:40Z",
+          "sha256": "b725bf41f0e293419518714b83edb1c2de6728c5156cba037b848ab0788bee8f",
+          "error": null,
+          "notable_headers": {
+            "age": "1756",
+            "server": "envoy",
+            "x-cache": "HIT"
+          },
+          "notes": "Câmara robots: only form/profile paths disallowed; /legin/ allowed."
+        },
+        {
+          "url": "http://www2.camara.gov.br/robots.txt",
+          "final_url": "https://www2.camara.leg.br/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 5809,
+          "latency_ms": 4695,
+          "requested_at_utc": "2026-12-20T06:41:41Z",
+          "sha256": "b725bf41f0e293419518714b83edb1c2de6728c5156cba037b848ab0788bee8f",
+          "error": null,
+          "notable_headers": {
+            "age": "1761",
+            "server": "envoy",
+            "x-cache": "HIT"
+          },
+          "notes": "camara.gov.br redirects to camara.leg.br robots (same file)."
+        },
+        {
+          "url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+          "final_url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 118519,
+          "latency_ms": 1686,
+          "requested_at_utc": "2026-12-20T06:41:51Z",
+          "sha256": "86bae0909373bb21f28e7dc0b61a67fa84f734994f1f3ba910d03d01a5d8d5d0",
+          "error": null,
+          "notable_headers": {
+            "server": "envoy"
+          },
+          "notes": "LexML-linked official original-publication text; Arts 1-2 excerpted into fixture."
+        },
+        {
+          "url": "https://www.lexml.gov.br/",
+          "final_url": "https://www.lexml.gov.br/",
+          "http_status": 200,
+          "content_type": "text/html",
+          "byte_length": 3968,
+          "latency_ms": 2266,
+          "requested_at_utc": "2026-12-20T06:42:00Z",
+          "sha256": "7927935e5f66945ea971fedc7e74af83dd73581cb24c8ac354296add559d4a10",
+          "error": null,
+          "notable_headers": {
+            "age": "526",
+            "server": "nginx"
+          },
+          "notes": "LexML home; \"Sobre o LexML\" links projeto.lexml.gov.br; no licence statement."
+        }
+      ],
+      "sample_records_summary": "Lei 13.709/2018 (LGPD), urn:lex:br:federal:lei:2018-08-14;13709: LexML record + Arts 1-2 from Câmara LegIn.",
+      "fixture_refs": [
+        "data/fixtures/regional/br_lexml_urn_lei_13709_2018.html",
+        "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "LexML SRU (/busca/SRU) is under robots Disallow: /busca/ - must not be used unless LexML grants permission or publishes an allowed path.",
+        "www.planalto.gov.br closed TLS connections from the probe host (3 attempts).",
+        "Crawl-delay 5 on lexml.gov.br."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "AF_AFRICANLII",
+      "region": "Africa",
+      "jurisdiction_id": "af-pan-african",
+      "official_urls": [
+        "https://africanlii.org/",
+        "https://laws.africa/platform/"
+      ],
+      "probed_at_utc": "2026-12-20T06:35:54Z",
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "robots_txt_status": "restricted_for_ai_use",
+      "robots_txt_summary": "Content-Signal ai-train=no, ai-input=no for User-agent * (Laws.Africa block; Cloudflare block says use=reference); Claude-User and other AI agents Disallow: /; /api/, /search/, judgments and gazettes disallowed.",
+      "license_or_terms_url": "https://africanlii.org/terms-of-use/",
+      "license_assessment": "Terms page not fetched (AI-agent disallow). robots.txt points to Laws.Africa Legal Knowledge Platform for API/commercial licensing.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://africanlii.org/robots.txt",
+          "final_url": "https://africanlii.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 266261,
+          "latency_ms": 1990,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "972128e9058e66e61ed6d1eb1929882719e702c72f1c66dbb399482bc23b8df1",
+          "error": null,
+          "notable_headers": {
+            "cf-ray": "a6cca163fd11049b-LAX",
+            "server": "cloudflare"
+          },
+          "notes": "User-agent:* Content-Signal: search=yes, ai-train=no, ai-input=no (Laws.Africa block) / use=reference (Cloudflare block); Claude-User, ChatGPT-User and other AI agents: Disallow: /. No further requests sent."
+        }
+      ],
+      "sample_records_summary": "None: only robots.txt read.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "ai-input=no conflicts with an MCP server that feeds LLMs; the probing agent is itself an AI agent covered by the Claude-User disallow, so no content pages were requested.",
+        "Lawful route: Laws.Africa Content API / licence agreement."
+      ],
+      "adapter_feasibility": "deferred_needs_credentials"
+    },
+    {
+      "source_id": "KE_KENYALAW",
+      "region": "Africa",
+      "jurisdiction_id": "ke-national",
+      "official_urls": [
+        "https://new.kenyalaw.org/",
+        "https://kenyalaw.org/terms-of-use/"
+      ],
+      "probed_at_utc": "2026-12-20T06:37:15Z",
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "robots_txt_status": "restricted_for_ai_use",
+      "robots_txt_summary": "Content-Signal ai-train=no, search=yes, ai-input=no; Disallow /api/, /search/, /judgments/, /akn/ke/judgment/, /akn/*/provision/*; Crawl-delay 5; ClaudeBot/anthropic-ai/Claude-Web disallowed.",
+      "license_or_terms_url": "https://kenyalaw.org/terms-of-use/",
+      "license_assessment": "Raw unannotated documents CC BY-NC 4.0; automated scraping, bulk extraction, commercial redistribution and AI training prohibited without NCLR Licensing Agreement.",
+      "auth_required": null,
+      "history_mode": "unverified (AKN expression dates expected, not probed)",
+      "languages_observed": [
+        "en (terms page)"
+      ],
+      "tested_doc_types": [
+        "robots_txt",
+        "terms_of_use"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://new.kenyalaw.org/robots.txt",
+          "final_url": "https://new.kenyalaw.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain",
+          "byte_length": 6851,
+          "latency_ms": 1544,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "7822c226d7195f21f1fcd618f883116fa302fa15e253885fcfd9a1819f55ee0c",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "User-agent:* Content-Signal: ai-train=no, search=yes, ai-input=no; Disallow /api/ /search/ /judgments/ /akn/ke/judgment/ /akn/*/provision/*; Crawl-delay 5; ClaudeBot/anthropic-ai/Claude-Web disallowed."
+        },
+        {
+          "url": "https://new.kenyalaw.org/terms-of-use/",
+          "final_url": "https://kenyalaw.org/terms-of-use/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 30025,
+          "latency_ms": 3170,
+          "requested_at_utc": "2026-12-20T06:37:15Z",
+          "sha256": "d2c43fa87d5b5cce5086d29bed295ee7a9da78621f48f5b6a99ab97d62dd1547",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "x-cache": "Miss from cloudfront"
+          },
+          "notes": "Terms: automated scraping/bulk extraction/AI training prohibited without NCLR Licensing Agreement; raw unannotated documents CC BY-NC 4.0."
+        }
+      ],
+      "sample_records_summary": "None: no legislation/judgment content requested.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "ai-input=no + terms prohibit automated scraping without licence.",
+        "Judgments and provision URLs disallowed for all agents.",
+        "Lawful route: NCLR licensing agreement or Laws.Africa platform API."
+      ],
+      "adapter_feasibility": "deferred_needs_credentials"
+    },
+    {
+      "source_id": "AE_UAE_LEGISLATION",
+      "region": "Middle East",
+      "jurisdiction_id": "ae-federal",
+      "official_urls": [
+        "https://uaelegislation.gov.ae/"
+      ],
+      "probed_at_utc": "2026-12-20T06:40:46Z",
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "robots_txt_status": "allows_all",
+      "robots_txt_summary": "User-agent: * Disallow: (empty) - robots permits all, but Cloudflare blocks the client.",
+      "license_or_terms_url": null,
+      "license_assessment": "Not verified - content pages blocked.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://uaelegislation.gov.ae/robots.txt",
+          "final_url": "https://uaelegislation.gov.ae/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 26,
+          "latency_ms": 2123,
+          "requested_at_utc": "2026-12-20T06:35:54Z",
+          "sha256": "9133ceedd6bece0761cc791489df7a3fdbfaaa32d6316d98b92e6f8ff76e397a",
+          "error": null,
+          "notable_headers": {
+            "cf-ray": "a6cca166fc8d0be8-DXB",
+            "server": "cloudflare"
+          },
+          "notes": "User-agent: * Disallow: (empty) - robots permits all."
+        },
+        {
+          "url": "https://uaelegislation.gov.ae/en",
+          "final_url": "https://uaelegislation.gov.ae/en",
+          "http_status": 403,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 6033,
+          "latency_ms": 1592,
+          "requested_at_utc": "2026-12-20T06:37:10Z",
+          "sha256": "890683bf4145e52bb2a996122132d79afc6c4ed1103401f7d5676e03dc92c24b",
+          "error": null,
+          "notable_headers": {
+            "cf-ray": "a6cca33f9b124347-DXB",
+            "server": "cloudflare"
+          },
+          "notes": "Cloudflare 403 \"Attention Required! / Sorry, you have been blocked\" (cf-error-details); not bypassed."
+        },
+        {
+          "url": "https://uaelegislation.gov.ae/ar",
+          "final_url": "https://uaelegislation.gov.ae/ar",
+          "http_status": 403,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 6033,
+          "latency_ms": 1604,
+          "requested_at_utc": "2026-12-20T06:40:46Z",
+          "sha256": "d08f75633772aea6322d80f05d229b32ba47c7efe40808be7b5763587ab8ef74",
+          "error": null,
+          "notable_headers": {
+            "cf-ray": "a6cca8827b3420cb-DXB",
+            "server": "cloudflare"
+          },
+          "notes": "Same Cloudflare 403 block on Arabic homepage; probing stopped."
+        }
+      ],
+      "sample_records_summary": "None.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "Cloudflare 403 \"Sorry, you have been blocked\" on /en and /ar (cf-ray ...-DXB); not bypassed.",
+        "Needs an official API/data-sharing arrangement or allow-listing."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    }
+  ]
+}

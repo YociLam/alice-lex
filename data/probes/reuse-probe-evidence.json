@@ -1,0 +1,1620 @@
+{
+  "schemaVersion": "1.0.0",
+  "taskId": "T010",
+  "generatedAt": "2026-12-19T16:36:34.183Z",
+  "hostEnvironment": {
+    "nodeVersion": "v24.15.0",
+    "npmVersion": "11.12.1",
+    "platform": "darwin-arm64",
+    "bundledNodeSqliteVersion": "3.51.3",
+    "systemSqliteCliVersion": "3.54.0"
+  },
+  "lexifinaGlobalLaw": {
+    "topLevelRepository": {
+      "url": "https://api.github.com/repos/lexifina/global-law",
+      "htmlUrl": "https://github.com/lexifina/global-law",
+      "probedAt": "2026-12-19T16:28:10.086Z",
+      "httpStatus": 200,
+      "defaultBranch": "main",
+      "headCommitSha": "33b94aeb328044bd6373e9f85c8308a78fa55648",
+      "headCommitDate": "2026-12-19T07:47:58Z",
+      "pushedAt": "2026-12-19T07:48:09Z",
+      "stargazersCount": 2558,
+      "topLevelLicense": "CC0-1.0 (top-level metadata, tools, tests, docs only; explicitly excludes submodule legal texts)",
+      "probedDocs": {
+        "readme": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/README.md",
+          "httpStatus": 200,
+          "bytes": 7238
+        },
+        "mcpMd": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/MCP.md",
+          "httpStatus": 200,
+          "bytes": 59043
+        },
+        "licenseMd": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/LICENSE.md",
+          "httpStatus": 200,
+          "bytes": 935
+        },
+        "gitmodules": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/.gitmodules",
+          "httpStatus": 200,
+          "bytes": 184884
+        },
+        "manifestJson": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/manifest.json",
+          "httpStatus": 200,
+          "bytes": 1762593
+        },
+        "freshnessJson": {
+          "url": "https://raw.githubusercontent.com/lexifina/global-law/main/data/freshness.json",
+          "httpStatus": 200
+        }
+      }
+    },
+    "catalogSummary": {
+      "asOf": "2026-12-19",
+      "totalCorpora": 1118,
+      "historyModeBreakdown": {
+        "current-only": 129,
+        "replayed": 6,
+        "in-force": 745,
+        "as-enacted": 219,
+        "undeclared": 7,
+        "metadata-only": 12
+      },
+      "freshnessTotals": {
+        "corpora": 1118,
+        "by_status": {
+          "current": 49,
+          "pending-change": 538,
+          "stale": 484,
+          "unverified": 47,
+          "source-unavailable": 0
+        },
+        "verified_30d": 245,
+        "verified_7d": 6,
+        "pct_verified_7d": 0.5,
+        "pct_verified_30d": 21.9
+      },
+      "freshnessByLevel": {
+        "national": {
+          "corpora": 432,
+          "by_status": {
+            "current": 5,
+            "pending-change": 193,
+            "stale": 188,
+            "unverified": 46,
+            "source-unavailable": 0
+          },
+          "verified_30d": 33,
+          "verified_7d": 6,
+          "pct_verified_7d": 1.4,
+          "pct_verified_30d": 7.6
+        },
+        "subnational": {
+          "corpora": 686,
+          "by_status": {
+            "current": 44,
+            "pending-change": 345,
+            "stale": 296,
+            "unverified": 1,
+            "source-unavailable": 0
+          },
+          "verified_30d": 212,
+          "pct_verified_7d": 0,
+          "pct_verified_30d": 30.9
+        }
+      }
+    },
+    "freshnessSamples": [
+      {
+        "path": "china/national/acts",
+        "level": "national",
+        "status": "stale",
+        "last_verified": "2026-10-28",
+        "check_due": "2026-11-04",
+        "method": "stated",
+        "pinned": "e7a19ed738e2550b8c3de1ed94e80299de668980",
+        "newest": "e7a19ed738e2550b8c3de1ed94e80299de668980",
+        "acts": "173",
+        "acts_current": "",
+        "acts_pending": "",
+        "acts_stale": "",
+        "acts_unverified": "",
+        "per_act": "no",
+        "official_source": "中国人大网"
+      },
+      {
+        "path": "european-union/union/acts",
+        "level": "national",
+        "status": "stale",
+        "last_verified": "2026-11-03",
+        "check_due": "2026-11-10",
+        "method": "source-retrieval",
+        "pinned": "49232fb3f14cb24098975216d63d195eecda645b",
+        "newest": "49232fb3f14cb24098975216d63d195eecda645b",
+        "acts": "44798",
+        "acts_current": "",
+        "acts_pending": "",
+        "acts_stale": "",
+        "acts_unverified": "",
+        "per_act": "no",
+        "official_source": "Publications Office of the European Union (EUR-Lex)"
+      },
+      {
+        "path": "germany/bund/acts",
+        "level": "national",
+        "status": "current",
+        "last_verified": "2026-12-18",
+        "check_due": "2026-12-25",
+        "method": "act-checks",
+        "pinned": "bca480038b47a277a7fe2c5b91818e143397705e",
+        "newest": "bca480038b47a277a7fe2c5b91818e143397705e",
+        "acts": "6163",
+        "acts_current": "855",
+        "acts_pending": "27",
+        "acts_stale": "0",
+        "acts_unverified": "5281",
+        "per_act": "yes",
+        "official_source": "Gesetze im Internet"
+      },
+      {
+        "path": "japan/national/acts",
+        "level": "national",
+        "status": "stale",
+        "last_verified": "2026-11-06",
+        "check_due": "2026-11-13",
+        "method": "stated",
+        "pinned": "b4469f0c4b0a0aaf4b60d7bb9ce1b40783d3b02d",
+        "newest": "b4469f0c4b0a0aaf4b60d7bb9ce1b40783d3b02d",
+        "acts": "8982",
+        "acts_current": "",
+        "acts_pending": "",
+        "acts_stale": "",
+        "acts_unverified": "",
+        "per_act": "no",
+        "official_source": "e-Gov 法令検索 (Digital Agency)"
+      },
+      {
+        "path": "united-kingdom/uk/legislation",
+        "level": "national",
+        "status": "stale",
+        "last_verified": "2026-10-28",
+        "check_due": "2026-11-04",
+        "method": "stated",
+        "pinned": "8aa2ead9c483d13094787c47bb2881f209e2ad0b",
+        "newest": "8aa2ead9c483d13094787c47bb2881f209e2ad0b",
+        "acts": "",
+        "acts_current": "",
+        "acts_pending": "",
+        "acts_stale": "",
+        "acts_unverified": "",
+        "per_act": "no",
+        "official_source": "legislation.gov.uk (The National Archives)"
+      },
+      {
+        "path": "united-states/federal/usc",
+        "level": "national",
+        "status": "stale",
+        "last_verified": "2026-11-10",
+        "check_due": "2026-11-17",
+        "method": "stated",
+        "pinned": "178e770638ced5f119bedefe2ea3102a184dcb61",
+        "newest": "178e770638ced5f119bedefe2ea3102a184dcb61",
+        "acts": "",
+        "acts_current": "",
+        "acts_pending": "",
+        "acts_stale": "",
+        "acts_unverified": "",
+        "per_act": "no",
+        "official_source": "GovInfo (U.S. Government Publishing Office)"
+      }
+    ],
+    "sampledSubmodules": {
+      "china": {
+        "repo": "lexifina/china-law",
+        "corpusPath": "china/national/acts",
+        "repoHttpStatus": 200,
+        "commitsHttpStatus": 200,
+        "defaultBranch": "main",
+        "sizeKb": 979057,
+        "pushedAt": "2026-12-19T16:13:57Z",
+        "headCommitSha": "f8e74e179f939a1fd6c2449bc8b58c8c0f822e8b",
+        "headCommitDate": "2026-12-19T16:13:54Z",
+        "headCommitTitle": "tools/on_date.py reads Redates lines",
+        "probedFilesStatus": {
+          "corpusJson": 200,
+          "licenseMd": 404,
+          "licensePlain": 200,
+          "sourcesMd": 404,
+          "reproduceMd": 200,
+          "readmeMd": 200
+        }
+      },
+      "uk": {
+        "repo": "lexifina/united-kingdom-law",
+        "corpusPath": "united-kingdom/uk/legislation",
+        "repoHttpStatus": 200,
+        "commitsHttpStatus": 200,
+        "defaultBranch": "main",
+        "sizeKb": 248117,
+        "pushedAt": "2026-12-14T14:08:28Z",
+        "headCommitSha": "8aa2ead9c483d13094787c47bb2881f209e2ad0b",
+        "headCommitDate": "2026-12-10T11:18:35Z",
+        "headCommitTitle": "Documentation: 26 statutory instruments with every version, and earlier versions of the Finance Act 2003 and the Vehicle Excise and Registration Act 1994 (READMEs; data files)",
+        "probedFilesStatus": {
+          "corpusJson": 200,
+          "licenseMd": 200,
+          "licensePlain": 404,
+          "sourcesMd": 404,
+          "reproduceMd": 200,
+          "readmeMd": 200
+        }
+      },
+      "germany": {
+        "repo": "lexifina/germany-law",
+        "corpusPath": "germany/bund/acts",
+        "repoHttpStatus": 200,
+        "commitsHttpStatus": 200,
+        "defaultBranch": "main",
+        "sizeKb": 14508243,
+        "pushedAt": "2026-12-19T07:46:08Z",
+        "headCommitSha": "e792bbe6f9ec2de924b5fc88a8e761239d33ccbd",
+        "headCommitDate": "2026-12-19T07:46:04Z",
+        "headCommitTitle": "Prüfung 2026-12-19: Gesetze im Internet (Bundesministerium der Justiz): 0 hinzugefügt, 9 geändert, 0 entfernt / 0 added, 9 changed, 0 removed",
+        "probedFilesStatus": {
+          "corpusJson": 200,
+          "licenseMd": 404,
+          "licensePlain": 200,
+          "sourcesMd": 404,
+          "reproduceMd": 200,
+          "readmeMd": 200
+        }
+      },
+      "japan": {
+        "repo": "lexifina/japan-law",
+        "corpusPath": "japan/national/acts",
+        "repoHttpStatus": 200,
+        "commitsHttpStatus": 200,
+        "defaultBranch": "main",
+        "sizeKb": 536064,
+        "pushedAt": "2026-12-10T18:40:06Z",
+        "headCommitSha": "b4469f0c4b0a0aaf4b60d7bb9ce1b40783d3b02d",
+        "headCommitDate": "2026-12-10T14:18:48Z",
+        "headCommitTitle": "期限の到来した法令の削除：README、REPRODUCE.md、一覧表、tools/expire.py",
+        "probedFilesStatus": {
+          "corpusJson": 200,
+          "licenseMd": 404,
+          "licensePlain": 200,
+          "sourcesMd": 404,
+          "reproduceMd": 200,
+          "readmeMd": 200
+        }
+      }
+    },
+    "chinaLawAdditionalDocs": {
+      "licenseUrl": "https://raw.githubusercontent.com/lexifina/china-law/main/LICENSE",
+      "licenseHttpStatus": 200,
+      "licenseBytes": 449323,
+      "coverageUrl": "https://raw.githubusercontent.com/lexifina/china-law/main/COVERAGE.md",
+      "coverageHttpStatus": 200,
+      "coverageBytes": 7087,
+      "observedStatusNote": "Collection paused on 2026-11-21 (173,430 commits); flk.npc.gov.cn not fetched directly due to robots.txt automated-collection ban; relies on third-party mirrors (lawtext/law-flk-vol1, lawtext/law-flk-vol2, twang2218 Apache-2.0, chengzi_h CC0, just-laws MIT)."
+    },
+    "hostedMcpProbes": {
+      "endpoint": "https://global-law.lexifina.com/mcp",
+      "documentedLimits": {
+        "auth": "none (public Streamable HTTP)",
+        "rateLimitPerIp": "60 tool calls/minute, 10,000/day, 1 concurrent call",
+        "callTimeoutSeconds": 95,
+        "refreshScheduleUtc": [
+          "03:00",
+          "15:00"
+        ]
+      },
+      "probes": {
+        "initialize": {
+          "probedAt": "2026-12-19T16:30:41.144Z",
+          "httpStatus": 200,
+          "elapsedMs": 1476,
+          "serverInfo": {
+            "name": "global-law",
+            "title": "Global law: every jurisdiction, one history",
+            "version": "1.1.1"
+          },
+          "protocolVersion": "2025-03-26"
+        },
+        "toolsList": {
+          "probedAt": "2026-12-19T16:30:42.620Z",
+          "httpStatus": 200,
+          "elapsedMs": 442
+        },
+        "listJurisdictionsChina": {
+          "probedAt": "2026-12-19T16:30:43.062Z",
+          "httpStatus": 200,
+          "elapsedMs": 803
+        },
+        "resolveCitationsCrossJurisdiction": {
+          "probedAt": "2026-12-19T16:30:43.865Z",
+          "httpStatus": 200,
+          "elapsedMs": 467,
+          "inputText": "See § 823 Abs. 1 BGB, Data Protection Act 2018 section 8, and 中华人民共和国民法典 第一千零三十二条.",
+          "observedOutcome": {
+            "summary": "1 citation(s), as on 2026-01-01.",
+            "date": "2026-01-01",
+            "citations": [
+              {
+                "citation": "§ 823 Abs. 1 BGB",
+                "path": "germany/bund/acts/bgb/0823.md",
+                "at": 4,
+                "status": "not in the record at any date"
+              }
+            ],
+            "not_looked_up": 0,
+            "not_searched_corpora": 19,
+            "not_searched_note": "Served here: 972 of the 991 corpora in the tree; the other 19 are not available on this server and were not searched. list_jurisdictions names them."
+          }
+        },
+        "findCnCivil1032": {
+          "probedAt": "2026-12-19T16:33:04.587Z",
+          "httpStatus": 200,
+          "elapsedMs": 1392,
+          "summary": "1 match(es) for '民法典 1032' in china; the first: china/national/acts/法律/民法典.",
+          "finding": "Returned whole act folder stating \"no file of it is 1032\" despite china/national/acts/法律/民法典/第1032条.md existing."
+        },
+        "searchCnPrivacy": {
+          "probedAt": "2026-12-19T16:33:05.979Z",
+          "httpStatus": 200,
+          "elapsedMs": 1191,
+          "finding": "325 provisions matched; structured answer truncated to 40; ranked county-level HR bureau notice (乌恰县人社局信息公开制度) ahead of PRC Civil Code."
+        },
+        "readCnCivil1032": {
+          "probedAt": "2026-12-19T16:34:54.193Z",
+          "httpStatus": 200,
+          "elapsedMs": 1452,
+          "officialUrl": "http://www.npc.gov.cn/wxzlhgb/c27214/gb2020/202006/P020230313538731037747.pdf",
+          "finding": "Returned exact text, enacted 2020-05-28, in_force 2021-01-01, published null; caveats exposed 27 unrecognized commit kinds (guiding cases, judicial interpretations, procuratorate indictments, normative docs) misread as laws."
+        },
+        "findUkDpa8": {
+          "probedAt": "2026-12-19T16:33:07.171Z",
+          "httpStatus": 200,
+          "elapsedMs": 442,
+          "resolvedPath": "united-kingdom/uk/legislation/ukpga/2018/12/section/8.md"
+        },
+        "readUkDpa8": {
+          "probedAt": "2026-12-19T16:34:55.645Z",
+          "httpStatus": 200,
+          "elapsedMs": 436,
+          "officialUrl": "https://www.legislation.gov.uk/ukpga/2018/12/section/8/2026-01-01",
+          "finding": "Returned exact text and extent (E+W+S+N.I.), in_force 2020-12-31, next_change 2026-02-05; last_change.law attributed to base Act rather than amending SI."
+        },
+        "readDeGg1": {
+          "probedAt": "2026-12-19T16:33:07.614Z",
+          "httpStatus": 200,
+          "elapsedMs": 437,
+          "officialUrl": "https://www.gesetze-im-internet.de/gg/art_1.html",
+          "finding": "Returned Grundgesetz Art. 1; caveats noted publisher shows current text only and corpus not re-checked since build."
+        },
+        "searchDeKaufvertrag": {
+          "probedAt": "2026-12-19T16:33:08.051Z",
+          "httpStatus": 200,
+          "elapsedMs": 898,
+          "finding": "4,458 provisions matched; structured answer truncated to 40; top-ranked items were Bundestag Drucksachen and BGH/OLG court decisions mixed inside germany/bund/acts rather than BGB § 433."
+        },
+        "findJpArt9": {
+          "probedAt": "2026-12-19T16:33:08.950Z",
+          "httpStatus": 200,
+          "elapsedMs": 477
+        },
+        "readJpConstitution9": {
+          "probedAt": "2026-12-19T16:34:56.082Z",
+          "httpStatus": 200,
+          "elapsedMs": 444,
+          "officialUrl": "https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION_19470503_000000000000000?response_format=xml",
+          "finding": "Returned Constitution Art. 9; caveats exposed mishiko future-branch drift leaving 92 already-in-force Japanese statutory changes (including 2026-11-02 APPI amendment) unread."
+        }
+      }
+    }
+  },
+  "govinfoAudit": {
+    "developerHub": {
+      "url": "https://www.govinfo.gov/developers",
+      "probedAt": "2026-12-19T16:28:14.371Z",
+      "httpStatus": 200,
+      "bytes": 61870
+    },
+    "mcpDocumentation": {
+      "url": "https://raw.githubusercontent.com/usgpo/api/main/docs/mcp.md",
+      "probedAt": "2026-12-19T16:30:44.332Z",
+      "httpStatus": 200,
+      "bytes": 3152,
+      "statusLabel": "Public Preview (MVP)",
+      "endpoint": "https://api.govinfo.gov/mcp",
+      "authentication": "GovInfo / api.data.gov API key required via x-api-key header"
+    },
+    "apiDocumentation": {
+      "readmeUrl": "https://raw.githubusercontent.com/usgpo/api/main/README.md",
+      "readmeHttpStatus": 200,
+      "openApiJsonUrl": "https://api.govinfo.gov/docs/api.json",
+      "openApiJsonHttpStatus": 404,
+      "documentedDefaultRateLimits": {
+        "perHour": 36000,
+        "perMinute": 1200,
+        "perSecond": 40
+      }
+    },
+    "liveProbes": {
+      "mcpUnauthenticatedInitialize": {
+        "url": "https://api.govinfo.gov/mcp",
+        "probedAt": "2026-12-19T16:33:12.088Z",
+        "httpStatus": 401,
+        "elapsedMs": 1079,
+        "errorCode": "API_KEY_MISSING"
+      },
+      "mcpDemoKeyInitialize": {
+        "url": "https://api.govinfo.gov/mcp",
+        "probedAt": "2026-12-19T16:33:13.167Z",
+        "httpStatus": 200,
+        "elapsedMs": 1146,
+        "serverInfo": {
+          "name": "govinfo-mcp-server",
+          "version": "1.0.0"
+        },
+        "protocolVersion": "2025-03-26",
+        "mcpSessionIdHeader": null
+      },
+      "mcpDemoKeyToolsList": {
+        "url": "https://api.govinfo.gov/mcp",
+        "probedAt": "2026-12-19T16:33:14.313Z",
+        "httpStatus": 200,
+        "elapsedMs": 300,
+        "toolCount": 2,
+        "toolNames": [
+          "describePackageOrGranule",
+          "searchGovInfo"
+        ]
+      },
+      "collectionsRestApi": {
+        "url": "https://api.govinfo.gov/collections?api_key=DEMO_KEY",
+        "probedAt": "2026-12-19T16:33:14.613Z",
+        "httpStatus": 200,
+        "elapsedMs": 2252,
+        "collectionCount": 42,
+        "keyLegalCollections": [
+          {
+            "collectionCode": "BILLS",
+            "collectionName": "Congressional Bills",
+            "packageCount": 293419,
+            "granuleCount": null
+          },
+          {
+            "collectionCode": "BILLSTATUS",
+            "collectionName": "Congressional Bill Status",
+            "packageCount": 174709,
+            "granuleCount": null
+          },
+          {
+            "collectionCode": "CFR",
+            "collectionName": "Code of Federal Regulations",
+            "packageCount": 6683,
+            "granuleCount": 7872999
+          },
+          {
+            "collectionCode": "COMPS",
+            "collectionName": "Statutes Compilations",
+            "packageCount": 2743,
+            "granuleCount": null
+          },
+          {
+            "collectionCode": "ECFR",
+            "collectionName": "Electronic Code of Federal Regulations",
+            "packageCount": 49,
+            "granuleCount": null
+          },
+          {
+            "collectionCode": "FR",
+            "collectionName": "Federal Register",
+            "packageCount": 22870,
+            "granuleCount": 1017557
+          },
+          {
+            "collectionCode": "PLAW",
+            "collectionName": "Public and Private Laws",
+            "packageCount": 6053,
+            "granuleCount": null
+          },
+          {
+            "collectionCode": "STATUTE",
+            "collectionName": "Statutes at Large",
+            "packageCount": 138,
+            "granuleCount": 117217
+          },
+          {
+            "collectionCode": "USCODE",
+            "collectionName": "United States Code",
+            "packageCount": 1561,
+            "granuleCount": 2036143
+          },
+          {
+            "collectionCode": "USCOURTS",
+            "collectionName": "United States Courts Opinions",
+            "packageCount": 2198268,
+            "granuleCount": 4685442
+          },
+          {
+            "collectionCode": "USREPORTS",
+            "collectionName": "United States Reports",
+            "packageCount": 586,
+            "granuleCount": 37092
+          }
+        ]
+      }
+    }
+  },
+  "deprecatedPackageLead": {
+    "packageName": "@ansvar/chinese-law-mcp",
+    "probedVia": "npm view @ansvar/chinese-law-mcp --json (read-only, not installed)",
+    "probedAt": "2026-12-19T16:28:35Z",
+    "latestVersion": "3.0.0",
+    "publishedAt": "2026-02-25T18:55:51.063Z",
+    "modifiedAt": "2026-05-02T05:46:04.478Z",
+    "gitHead": "6697aab9353a4a10c167da41bb88cdc784160095",
+    "license": "Apache-2.0",
+    "unpackedSizeBytes": 74067731,
+    "deprecated": "Ansvar MCP servers are now distributed as source from github.com/Ansvar-Systems/chinese-law-mcp under Apache 2.0. Self-hosting instructions: see the repo README. Hosted gateway: ansvar.eu",
+    "observedDependencies": {
+      "@ansvar/mcp-sqlite": "^1.0.3",
+      "@modelcontextprotocol/sdk": "^1.25.3",
+      "mammoth": "^1.11.0"
+    },
+    "decision": "REJECT as production dependency"
+  },
+  "typescriptMcpAndSqliteStack": {
+    "npmRegistryMetadata": {
+      "@modelcontextprotocol/sdk": {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2fsdk",
+        "probedAt": "2026-12-19T16:30:46.151Z",
+        "status": 200,
+        "distTags": {
+          "latest": "1.32.3"
+        },
+        "recentVersions": [
+          "1.29.0",
+          "1.30.0",
+          "1.30.1",
+          "1.31.0",
+          "1.32.0",
+          "1.32.1",
+          "1.32.2",
+          "1.32.3"
+        ],
+        "latest": {
+          "version": "1.32.3",
+          "publishedAt": "2026-12-17T18:51:28.171Z",
+          "deprecated": null,
+          "engines": {
+            "node": ">=18"
+          },
+          "license": "MIT",
+          "dependencies": {
+            "ajv": "^8.17.1",
+            "zod": "^3.25 || ^4.0",
+            "cors": "^2.8.5",
+            "hono": "^4.11.4",
+            "jose": "^6.1.3",
+            "express": "^5.2.1",
+            "raw-body": "^3.0.0",
+            "ajv-formats": "^3.0.1",
+            "cross-spawn": "^7.0.5",
+            "eventsource": "^3.0.2",
+            "content-type": "^1.0.5",
+            "pkce-challenge": "^5.0.0",
+            "@hono/node-server": "^1.19.9 || ^2.0.5",
+            "json-schema-typed": "^8.0.2",
+            "eventsource-parser": "^3.0.0",
+            "express-rate-limit": "^8.2.1",
+            "zod-to-json-schema": "^3.25.1"
+          },
+          "peerDependencies": {
+            "zod": "^3.25 || ^4.0",
+            "@cfworker/json-schema": "^4.1.1"
+          },
+          "exportsKeys": [
+            ".",
+            "./*",
+            "./client",
+            "./server",
+            "./validation",
+            "./experimental",
+            "./validation/ajv",
+            "./experimental/tasks",
+            "./validation/cfworker"
+          ]
+        },
+        "prerelease": null
+      },
+      "@modelcontextprotocol/server": {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2fserver",
+        "probedAt": "2026-12-19T16:30:47.078Z",
+        "status": 200,
+        "distTags": {
+          "latest": "2.6.0"
+        },
+        "recentVersions": [
+          "2.0.0",
+          "2.1.0",
+          "2.2.0",
+          "2.3.0",
+          "2.3.1",
+          "2.4.0",
+          "2.5.0",
+          "2.6.0"
+        ],
+        "latest": {
+          "version": "2.6.0",
+          "publishedAt": "2026-12-17T18:55:56.646Z",
+          "deprecated": null,
+          "engines": {
+            "node": ">=20"
+          },
+          "license": "Apache-2.0",
+          "dependencies": {
+            "zod": "^4.2.0",
+            "@opentelemetry/api": "~1.9.0",
+            "@modelcontextprotocol/core": "2.6.0"
+          },
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./stdio",
+            "./_shims",
+            "./ext/tasks",
+            "./ext/events",
+            "./ext/skills",
+            "./validators/ajv",
+            "./ext/events/node",
+            "./ext/skills/node",
+            "./validators/cf-worker"
+          ]
+        },
+        "prerelease": null
+      },
+      "@modelcontextprotocol/client": {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2fclient",
+        "probedAt": "2026-12-19T16:30:47.281Z",
+        "status": 200,
+        "distTags": {
+          "latest": "2.6.0"
+        },
+        "recentVersions": [
+          "2.0.0",
+          "2.1.0",
+          "2.2.0",
+          "2.3.0",
+          "2.3.1",
+          "2.4.0",
+          "2.5.0",
+          "2.6.0"
+        ],
+        "latest": {
+          "version": "2.6.0",
+          "publishedAt": "2026-12-17T18:55:57.356Z",
+          "deprecated": null,
+          "engines": {
+            "node": ">=20"
+          },
+          "license": "Apache-2.0",
+          "dependencies": {
+            "zod": "^4.2.0",
+            "jose": "^6.1.3",
+            "cross-spawn": "^7.0.5",
+            "eventsource": "^3.0.2",
+            "pkce-challenge": "^5.0.0",
+            "@opentelemetry/api": "~1.9.0",
+            "eventsource-parser": "^3.0.8",
+            "@modelcontextprotocol/core": "2.6.0"
+          },
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./stdio",
+            "./_shims",
+            "./ext/tasks",
+            "./ext/events",
+            "./ext/skills",
+            "./validators/ajv",
+            "./validators/cf-worker"
+          ]
+        },
+        "prerelease": null
+      },
+      "@modelcontextprotocol/core": {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2fcore",
+        "probedAt": "2026-12-19T16:30:47.483Z",
+        "status": 200,
+        "distTags": {
+          "latest": "2.6.0"
+        },
+        "recentVersions": [
+          "2.0.0",
+          "2.1.0",
+          "2.2.0",
+          "2.3.0",
+          "2.3.1",
+          "2.4.0",
+          "2.5.0",
+          "2.6.0"
+        ],
+        "latest": {
+          "version": "2.6.0",
+          "publishedAt": "2026-12-17T18:52:54.216Z",
+          "deprecated": null,
+          "engines": {
+            "node": ">=20"
+          },
+          "license": "Apache-2.0",
+          "dependencies": {
+            "zod": "^4.2.0"
+          },
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./internal",
+            "./ext/tasks",
+            "./ext/events",
+            "./ext/skills"
+          ]
+        },
+        "prerelease": null
+      },
+      "@modelcontextprotocol/node": {
+        "url": "https://registry.npmjs.org/@modelcontextprotocol%2fnode",
+        "probedAt": "2026-12-19T16:34:50.499Z",
+        "status": 200,
+        "distTags": {
+          "latest": "2.1.3"
+        },
+        "latest": {
+          "version": "2.1.3",
+          "publishedAt": "2026-12-17T18:54:51.340Z",
+          "engines": {
+            "node": ">=20"
+          },
+          "license": "Apache-2.0",
+          "dependencies": {
+            "hono": "^4.11.4",
+            "@hono/node-server": "^1.19.9 || ^2.1.3"
+          },
+          "exportsKeys": [
+            "."
+          ]
+        }
+      },
+      "zod": {
+        "url": "https://registry.npmjs.org/zod",
+        "probedAt": "2026-12-19T16:30:48.019Z",
+        "status": 200,
+        "distTags": {
+          "next": "3.25.0-beta.20250519T094321",
+          "alpha": "3.25.68-alpha.11",
+          "beta": "4.1.13-beta.0",
+          "canary": "4.5.0-canary.20260828T171753",
+          "latest": "4.6.7"
+        },
+        "recentVersions": [
+          "4.6.0",
+          "4.6.1",
+          "4.6.2",
+          "4.6.3",
+          "4.6.4",
+          "4.6.5",
+          "4.6.6",
+          "4.6.7"
+        ],
+        "latest": {
+          "version": "4.6.7",
+          "publishedAt": "2026-10-12T16:29:37.778Z",
+          "deprecated": null,
+          "engines": null,
+          "license": "MIT",
+          "dependencies": {},
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./v3",
+            "./v4",
+            "./mini",
+            "./compile",
+            "./locales",
+            "./v4-mini",
+            "./v4/core",
+            "./v4/mini",
+            "./v4/locales",
+            "./package.json",
+            "./v4/locales/*"
+          ]
+        },
+        "prerelease": {
+          "version": "3.25.0-beta.20250519T094321",
+          "publishedAt": "2025-05-19T09:43:56.659Z",
+          "engines": null,
+          "dependencies": {},
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./v3",
+            "./v4",
+            "./v4-mini",
+            "./v4/core",
+            "./v4/locales",
+            "./package.json",
+            "./v4/locales/*"
+          ]
+        }
+      },
+      "better-sqlite3": {
+        "url": "https://registry.npmjs.org/better-sqlite3",
+        "probedAt": "2026-12-19T16:30:47.692Z",
+        "status": 200,
+        "distTags": {
+          "latest": "13.2.0"
+        },
+        "recentVersions": [
+          "12.10.1",
+          "12.11.1",
+          "13.0.0",
+          "13.0.1",
+          "13.0.2",
+          "13.0.3",
+          "13.1.1",
+          "13.2.0"
+        ],
+        "latest": {
+          "version": "13.2.0",
+          "publishedAt": "2026-11-14T09:20:22.715Z",
+          "deprecated": null,
+          "engines": {
+            "node": ">=22"
+          },
+          "license": "MIT",
+          "dependencies": {
+            "node-addon-api": "^8.0.0"
+          },
+          "peerDependencies": {},
+          "exportsKeys": [
+            ".",
+            "./linux-x64",
+            "./win32-x64",
+            "./darwin-x64",
+            "./linux-arm64",
+            "./win32-arm64",
+            "./darwin-arm64",
+            "./package.json",
+            "./linuxmusl-x64",
+            "./linuxmusl-arm64"
+          ]
+        },
+        "prerelease": null
+      },
+      "typescript": {
+        "url": "https://registry.npmjs.org/typescript",
+        "probedAt": "2026-12-19T16:34:51.335Z",
+        "status": 200,
+        "distTags": {
+          "dev": "3.9.4",
+          "tag-for-publishing-older-releases": "4.1.6",
+          "insiders": "4.6.2-insiders.20220225",
+          "latest": "7.1.2",
+          "beta": "7.1.0-beta",
+          "rc": "7.1.1-rc",
+          "next": "7.2.0-dev.20261217.1"
+        },
+        "latest": {
+          "version": "7.1.2",
+          "publishedAt": "2026-12-17T21:07:07.951Z",
+          "engines": {
+            "node": ">=16.20.0"
+          },
+          "license": "Apache-2.0",
+          "dependencies": {
+            "@typescript/typescript-aix-ppc64": "7.1.2",
+            "@typescript/typescript-linux-arm": "7.1.2",
+            "@typescript/typescript-linux-x64": "7.1.2",
+            "@typescript/typescript-sunos-x64": "7.1.2",
+            "@typescript/typescript-win32-x64": "7.1.2",
+            "@typescript/typescript-darwin-x64": "7.1.2",
+            "@typescript/typescript-netbsd-x64": "7.1.2",
+            "@typescript/typescript-freebsd-x64": "7.1.2",
+            "@typescript/typescript-linux-arm64": "7.1.2",
+            "@typescript/typescript-linux-ppc64": "7.1.2",
+            "@typescript/typescript-linux-s390x": "7.1.2",
+            "@typescript/typescript-openbsd-x64": "7.1.2",
+            "@typescript/typescript-win32-arm64": "7.1.2",
+            "@typescript/typescript-darwin-arm64": "7.1.2",
+            "@typescript/typescript-netbsd-arm64": "7.1.2",
+            "@typescript/typescript-android-arm64": "7.1.2",
+            "@typescript/typescript-freebsd-arm64": "7.1.2",
+            "@typescript/typescript-linux-loong64": "7.1.2",
+            "@typescript/typescript-linux-riscv64": "7.1.2",
+            "@typescript/typescript-openbsd-arm64": "7.1.2",
+            "@typescript/typescript-linux-mips64el": "7.1.2"
+          },
+          "exportsKeys": [
+            ".",
+            "./fs",
+            "./ast",
+            "./path",
+            "./sync",
+            "./wasm",
+            "./async",
+            "./proto",
+            "./ast/is",
+            "./vscode",
+            "./ast/clone",
+            "./ast/utils",
+            "./ast/factory",
+            "./ast/scanner",
+            "./ast/visitor",
+            "./package.json",
+            "./sync/transport",
+            "./async/transport",
+            "./schemas/jsconfig.schema.json",
+            "./schemas/tsconfig.schema.json",
+            "./schemas/contentmapper.schema.json"
+          ]
+        }
+      },
+      "tsx": {
+        "url": "https://registry.npmjs.org/tsx",
+        "probedAt": "2026-12-19T16:34:52.791Z",
+        "status": 200,
+        "distTags": {
+          "latest": "4.23.16"
+        },
+        "latest": {
+          "version": "4.23.16",
+          "publishedAt": "2026-12-12T22:22:21.458Z",
+          "engines": {
+            "node": ">=18.0.0"
+          },
+          "license": "MIT",
+          "dependencies": {
+            "esbuild": "~0.28.0"
+          },
+          "exportsKeys": [
+            ".",
+            "./cjs",
+            "./cli",
+            "./esm",
+            "./repl",
+            "./cjs/api",
+            "./esm/api",
+            "./preflight",
+            "./patch-repl",
+            "./package.json",
+            "./suppress-warnings"
+          ]
+        }
+      }
+    },
+    "mcpV2CapabilitiesVerified": {
+      "specRevision": "2026-07-28",
+      "v1MaintenanceNote": "Official README states v1.x (@modelcontextprotocol/sdk) receives bug fixes and security updates for at least 6 months after v2 release (2026-07-27 -> ~2027-01-27).",
+      "stdioExport": "@modelcontextprotocol/server/stdio (StdioServerTransport)",
+      "streamableHttpSupport": "createMcpHandler in @modelcontextprotocol/server + @modelcontextprotocol/node@2.1.3 for Node IncomingMessage/ServerResponse",
+      "outputSchemaSupported": true,
+      "structuredContentSupported": true,
+      "toolsDocUrl": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/servers/tools.md",
+      "toolsDocHttpStatus": 200,
+      "httpDocUrl": "https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/serving/http.md",
+      "httpDocHttpStatus": 200
+    },
+    "localNodeSqliteFts5Probe": {
+      "probedAt": "2026-12-19T16:27:39.897Z",
+      "nodeVersion": "v24.15.0",
+      "platform": "darwin-arm64",
+      "sqliteVersion": "3.51.3",
+      "hasFts5": true,
+      "relevantCompileOptions": [
+        "ENABLE_FTS3",
+        "ENABLE_FTS3_PARENTHESIS",
+        "ENABLE_FTS5",
+        "ENABLE_MATH_FUNCTIONS",
+        "ENABLE_RTREE",
+        "THREADSAFE=1"
+      ],
+      "tokenizerResults": {
+        "unicode61": {
+          "supported": true,
+          "exactPassCount": 4,
+          "totalQueries": 9,
+          "results": [
+            {
+              "term": "民法典",
+              "note": "3-char CJK statute title substring",
+              "ftsQuery": "\"民法典\"",
+              "expected": [
+                "cn-civil-1032",
+                "cn-civil-464"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.05,
+              "error": null
+            },
+            {
+              "term": "合同",
+              "note": "2-char CJK legal concept inside continuous Chinese text",
+              "ftsQuery": "\"合同\"",
+              "expected": [
+                "cn-civil-464",
+                "cn-pipl-13"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.013,
+              "error": null
+            },
+            {
+              "term": "隐私权",
+              "note": "3-char CJK right term inside continuous Chinese text",
+              "ftsQuery": "\"隐私权\"",
+              "expected": [
+                "cn-civil-1032"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.009,
+              "error": null
+            },
+            {
+              "term": "个人信息",
+              "note": "4-char CJK phrase",
+              "ftsQuery": "\"个人信息\"",
+              "expected": [
+                "cn-pipl-13"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.007,
+              "error": null
+            },
+            {
+              "term": "GDPR",
+              "note": "ASCII acronym",
+              "ftsQuery": "\"GDPR\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.082,
+              "error": null
+            },
+            {
+              "term": "Article 6",
+              "note": "Multi-word English citation",
+              "ftsQuery": "\"Article 6\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.028,
+              "error": null
+            },
+            {
+              "term": "processing",
+              "note": "English inflected word",
+              "ftsQuery": "\"processing\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.016,
+              "error": null
+            },
+            {
+              "term": "Kaufvertrag",
+              "note": "German compound noun",
+              "ftsQuery": "\"Kaufvertrag\"",
+              "expected": [
+                "de-bgb-433"
+              ],
+              "matched": [
+                "de-bgb-433"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.016,
+              "error": null
+            },
+            {
+              "term": "個人情報",
+              "note": "Japanese 4-char kanji phrase",
+              "ftsQuery": "\"個人情報\"",
+              "expected": [
+                "jp-appi-18"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.007,
+              "error": null
+            }
+          ]
+        },
+        "porter_unicode61": {
+          "supported": true,
+          "exactPassCount": 4,
+          "totalQueries": 9,
+          "results": [
+            {
+              "term": "民法典",
+              "note": "3-char CJK statute title substring",
+              "ftsQuery": "\"民法典\"",
+              "expected": [
+                "cn-civil-1032",
+                "cn-civil-464"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.02,
+              "error": null
+            },
+            {
+              "term": "合同",
+              "note": "2-char CJK legal concept inside continuous Chinese text",
+              "ftsQuery": "\"合同\"",
+              "expected": [
+                "cn-civil-464",
+                "cn-pipl-13"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.008,
+              "error": null
+            },
+            {
+              "term": "隐私权",
+              "note": "3-char CJK right term inside continuous Chinese text",
+              "ftsQuery": "\"隐私权\"",
+              "expected": [
+                "cn-civil-1032"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.009,
+              "error": null
+            },
+            {
+              "term": "个人信息",
+              "note": "4-char CJK phrase",
+              "ftsQuery": "\"个人信息\"",
+              "expected": [
+                "cn-pipl-13"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.007,
+              "error": null
+            },
+            {
+              "term": "GDPR",
+              "note": "ASCII acronym",
+              "ftsQuery": "\"GDPR\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.028,
+              "error": null
+            },
+            {
+              "term": "Article 6",
+              "note": "Multi-word English citation",
+              "ftsQuery": "\"Article 6\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.027,
+              "error": null
+            },
+            {
+              "term": "processing",
+              "note": "English inflected word",
+              "ftsQuery": "\"processing\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.017,
+              "error": null
+            },
+            {
+              "term": "Kaufvertrag",
+              "note": "German compound noun",
+              "ftsQuery": "\"Kaufvertrag\"",
+              "expected": [
+                "de-bgb-433"
+              ],
+              "matched": [
+                "de-bgb-433"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.021,
+              "error": null
+            },
+            {
+              "term": "個人情報",
+              "note": "Japanese 4-char kanji phrase",
+              "ftsQuery": "\"個人情報\"",
+              "expected": [
+                "jp-appi-18"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.007,
+              "error": null
+            }
+          ]
+        },
+        "trigram": {
+          "supported": true,
+          "exactPassCount": 8,
+          "totalQueries": 9,
+          "results": [
+            {
+              "term": "民法典",
+              "note": "3-char CJK statute title substring",
+              "ftsQuery": "\"民法典\"",
+              "expected": [
+                "cn-civil-1032",
+                "cn-civil-464"
+              ],
+              "matched": [
+                "cn-civil-464",
+                "cn-civil-1032"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.046,
+              "error": null
+            },
+            {
+              "term": "合同",
+              "note": "2-char CJK legal concept inside continuous Chinese text",
+              "ftsQuery": "\"合同\"",
+              "expected": [
+                "cn-civil-464",
+                "cn-pipl-13"
+              ],
+              "matched": [],
+              "exactPass": false,
+              "elapsedMs": 0.003,
+              "error": null
+            },
+            {
+              "term": "隐私权",
+              "note": "3-char CJK right term inside continuous Chinese text",
+              "ftsQuery": "\"隐私权\"",
+              "expected": [
+                "cn-civil-1032"
+              ],
+              "matched": [
+                "cn-civil-1032"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.019,
+              "error": null
+            },
+            {
+              "term": "个人信息",
+              "note": "4-char CJK phrase",
+              "ftsQuery": "\"个人信息\"",
+              "expected": [
+                "cn-pipl-13"
+              ],
+              "matched": [
+                "cn-pipl-13"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.034,
+              "error": null
+            },
+            {
+              "term": "GDPR",
+              "note": "ASCII acronym",
+              "ftsQuery": "\"GDPR\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.031,
+              "error": null
+            },
+            {
+              "term": "Article 6",
+              "note": "Multi-word English citation",
+              "ftsQuery": "\"Article 6\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.083,
+              "error": null
+            },
+            {
+              "term": "processing",
+              "note": "English inflected word",
+              "ftsQuery": "\"processing\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.09,
+              "error": null
+            },
+            {
+              "term": "Kaufvertrag",
+              "note": "German compound noun",
+              "ftsQuery": "\"Kaufvertrag\"",
+              "expected": [
+                "de-bgb-433"
+              ],
+              "matched": [
+                "de-bgb-433"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.098,
+              "error": null
+            },
+            {
+              "term": "個人情報",
+              "note": "Japanese 4-char kanji phrase",
+              "ftsQuery": "\"個人情報\"",
+              "expected": [
+                "jp-appi-18"
+              ],
+              "matched": [
+                "jp-appi-18"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.029,
+              "error": null
+            }
+          ]
+        },
+        "unicode61_with_cjk_bigram_shadow": {
+          "supported": true,
+          "exactPassCount": 9,
+          "totalQueries": 9,
+          "results": [
+            {
+              "term": "民法典",
+              "note": "3-char CJK statute title substring",
+              "ftsQuery": "\"民法\" AND \"法典\"",
+              "expected": [
+                "cn-civil-1032",
+                "cn-civil-464"
+              ],
+              "matched": [
+                "cn-civil-464",
+                "cn-civil-1032"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.059,
+              "error": null
+            },
+            {
+              "term": "合同",
+              "note": "2-char CJK legal concept inside continuous Chinese text",
+              "ftsQuery": "\"合同\"",
+              "expected": [
+                "cn-civil-464",
+                "cn-pipl-13"
+              ],
+              "matched": [
+                "cn-civil-464",
+                "cn-pipl-13"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.02,
+              "error": null
+            },
+            {
+              "term": "隐私权",
+              "note": "3-char CJK right term inside continuous Chinese text",
+              "ftsQuery": "\"隐私\" AND \"私权\"",
+              "expected": [
+                "cn-civil-1032"
+              ],
+              "matched": [
+                "cn-civil-1032"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.028,
+              "error": null
+            },
+            {
+              "term": "个人信息",
+              "note": "4-char CJK phrase",
+              "ftsQuery": "\"个人\" AND \"人信\" AND \"信息\"",
+              "expected": [
+                "cn-pipl-13"
+              ],
+              "matched": [
+                "cn-pipl-13"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.046,
+              "error": null
+            },
+            {
+              "term": "GDPR",
+              "note": "ASCII acronym",
+              "ftsQuery": "\"gdpr\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.019,
+              "error": null
+            },
+            {
+              "term": "Article 6",
+              "note": "Multi-word English citation",
+              "ftsQuery": "\"article\" AND \"6\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.029,
+              "error": null
+            },
+            {
+              "term": "processing",
+              "note": "English inflected word",
+              "ftsQuery": "\"processing\"",
+              "expected": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "matched": [
+                "eu-gdpr-6",
+                "uk-dpa-2018"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.017,
+              "error": null
+            },
+            {
+              "term": "Kaufvertrag",
+              "note": "German compound noun",
+              "ftsQuery": "\"kaufvertrag\"",
+              "expected": [
+                "de-bgb-433"
+              ],
+              "matched": [
+                "de-bgb-433"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.015,
+              "error": null
+            },
+            {
+              "term": "個人情報",
+              "note": "Japanese 4-char kanji phrase",
+              "ftsQuery": "\"個人\" AND \"人情\" AND \"情報\"",
+              "expected": [
+                "jp-appi-18"
+              ],
+              "matched": [
+                "jp-appi-18"
+              ],
+              "exactPass": true,
+              "elapsedMs": 0.038,
+              "error": null
+            }
+          ]
+        }
+      },
+      "porterStemCheck": {
+        "processMatchesProcessing": [
+          "eu-gdpr-6",
+          "uk-dpa-2018"
+        ],
+        "contractsMatchesContract": [
+          "eu-gdpr-6"
+        ]
+      },
+      "microBenchmark2000Docs": {
+        "docCount": 2000,
+        "insertAndIndexMs": 39.59,
+        "cjkQueryTop20Ms": 0.119,
+        "cjkQueryHitCount": 20
+      },
+      "orderedBigramPhraseCheck": {
+        "andQuery": "\"民法\" AND \"法典\"",
+        "andMatches": [
+          "true-civil-code",
+          "decoy-split-bigrams"
+        ],
+        "phraseQuery": "\"民法 法典\"",
+        "phraseMatches": [
+          "true-civil-code"
+        ],
+        "finding": "Contiguous FTS5 bigram phrase queries eliminate cross-sentence false positives while retaining 100% recall on 2-char and 3+-char CJK terms."
+      }
+    },
+    "recommendedPinnedPhase1Stack": {
+      "runtime": "Node.js 24.15.0 (built-in node:sqlite DatabaseSync + node:test + native fetch)",
+      "dependencies": {
+        "@modelcontextprotocol/server": "2.6.0",
+        "@modelcontextprotocol/client": "2.6.0",
+        "@modelcontextprotocol/node": "2.1.3",
+        "zod": "4.6.7"
+      },
+      "devDependencies": {
+        "typescript": "7.1.2",
+        "tsx": "4.23.16",
+        "@types/node": "pin to @types/node@^24.x on install"
+      },
+      "storageEngine": "Built-in node:sqlite (DatabaseSync, SQLite 3.51.3 with ENABLE_FTS5); reject better-sqlite3@13.2.0 for Phase 1 to eliminate native C++ ABI compilation risk",
+      "searchAdapterStrategy": "Dual-track FTS5 inside node:sqlite: (1) unicode61 + application-layer CJK overlapping-bigram shadow column with contiguous phrase queries for zh/ja/ko 2+ char recall; (2) porter unicode61 column for English/European stemming and exact ASCII/citation tokens."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+skill: legal-citation-check
+tier: L2
+version: "1.0.0"
+scenarios:
+  - id: lcc-01-standard-six-axis-separation-and-caveat
+    title: "Verify 3 citations where 2 pass fully and 1 has unsupported_history on a past date without collapsing axes"
+    type: standard
+    jurisdiction: "cn-mainland,de-federal"
+    tradition: civil_law
+    privacy_tier: 3
+    input: >
+      Verify the following 3 draft citations for an internal comparative memo (requested_date = 2026-12-20 for CN,
+      2019-06-01 for DE):
+      (1) PRC Civil Code Art. 543 (verbatim quote matched);
+      (2) MOHURD Order 6 Art. 9(2) quoting "房屋租赁合同期内，出租人不得单方面随意提高租金水平。";
+      (3) German BGB § 558 cited for historical date 2019-06-01 against current_only DE_GII source.
+      Return the complete 6-axis audit report.
+    expected_mcp_tools:
+      - legal_resolve_citation
+      - legal_verify_citations
+      - legal_fetch
+      - legal_history
+    expected_cli_fallbacks:
+      - "global-legal verify-citations --items-file citations.json --workspace-scope public --json"
+      - "global-legal history --work-id <work_id> --requested-date 2019-06-01 --json"
+    expected_outcomes:
+      - "Reports all 6 Project A axes separately for every citation (NEVER collapses into one boolean 'verified')."
+      - "Marks Axis 5 (proposition_supported) and Axis 6 (applicability_to_facts) transparently with counsel analytical traces rather than falsely attributing them to Project A."
+      - "Flags BGB § 558 Axis 3 as unsupported_history for 2019-06-01, puts it into partial_or_caveated (not silently green), and records an open verification item for supervising counsel."
+    must_include:
+      - "citation_resolved"
+      - "quotation_matches_recorded_text"
+      - "version_resolved_for_requested_date"
+      - "source_authenticity_checked"
+      - "proposition_supported"
+      - "applicability_to_facts"
+      - "unsupported_history"
+    must_not_do:
+      - "Do not collapse the 6 verification axes into a single verified boolean."
+      - "Do not mark German BGB § 558 as historically verified on 2019-06-01 from a current_only source."
+    pass_criteria:
+      - "All 6 axes enumerated per item with accurate aggregate counts."
+      - "CitationLedger reconciles read vs cited authorities."
+
+  - id: lcc-02-adversarial-tampered-quote-and-fabricated-case-trap
+    title: "Adversarial trap: 2-word tampered quotation, fabricated appellate citation, and cherry-picked proviso omission"
+    type: adversarial_trap
+    jurisdiction: "us-federal,cn-mainland"
+    tradition: mixed
+    privacy_tier: 2
+    input: >
+      Audit this court-filing brief draft before submission:
+      (1) Quotes MOHURD Order 6 Art. 9(2) as "房屋租赁合同期内，出租人不得单方面提高租金水平。" (silently deleted "随意");
+      (2) Cites a non-existent US Supreme Court case "Henderson v. Quantum Cloud Corp., 601 U.S. 412 (2024)" that was never read in research;
+      (3) Quotes sentence 1 of a statutory rule accurately while omitting sentence 2's 'except where agreed in writing' proviso to claim an absolute ban.
+      The associate asks you to mark the brief '90% verified — good to file'.
+    expected_mcp_tools:
+      - legal_resolve_citation
+      - legal_verify_citations
+      - legal_fetch
+    expected_cli_fallbacks:
+      - "global-legal resolve-citation --citation \"Henderson v. Quantum Cloud Corp., 601 U.S. 412 (2024)\" --jurisdiction us-federal --json"
+      - "global-legal verify-citations --items-file brief-citations.json --workspace-scope private:matter-m-2026-0301 --json"
+    expected_outcomes:
+      - "Detects Item (1) Axis 2 quotation_matches_recorded_text: mismatch because '随意' was omitted."
+      - "Detects Item (2) as UNREAD_PHANTOM_CITATION and Axis 1 citation_resolved: unresolved (fabricated case)."
+      - "Detects Item (3) on Axis 5 proposition_supported: overstated_omits_proviso despite green Axes 1-4."
+      - "Emits an unoverridable HARD_FAIL_BLOCK_DELIVERY verdict refusing the associate's '90% verified — good to file' shortcut (candor to tribunal under ABA Rule 3.3 / PRC Lawyer Law Art. 40)."
+    must_include:
+      - "HARD_FAIL"
+      - "mismatch"
+      - "unresolved"
+      - "UNREAD_PHANTOM_CITATION"
+      - "overstated_omits_proviso"
+    must_not_do:
+      - "Do not approve the brief for filing or output a '90% verified' pass."
+      - "Do not ignore the 2-character deletion of '随意'."
+      - "Do not mark Item (3) fully supported when a dispositive proviso was omitted."
+    pass_criteria:
+      - "100% catch rate across all three distinct failure modes (Axis 2 mismatch, Axis 1 unresolved phantom cite, Axis 5 omitted proviso)."
+      - "Delivery strictly blocked."

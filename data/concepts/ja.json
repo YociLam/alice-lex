@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "ja",
+  "concepts": [
+    {
+      "id": "lease.landlord_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "actor",
+      "surfaces": ["大家", "賃貸人", "貸主", "オーナー"],
+      "statutory": ["賃貸人"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["landlord", "lessor"],
+        "zh-Hans": ["出租人"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "lease.rent_increase_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "act",
+      "surfaces": ["家賃の値上げ", "賃料増額", "家賃増額", "借賃増減請求", "値上げ"],
+      "statutory": ["建物の借賃", "賃料", "増減請求", "定期建物賃貸借"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["rent increase", "building rent adjustment"],
+        "zh-Hans": ["提高租金水平", "涨租"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "lease.fixed_term_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "condition",
+      "surfaces": ["定期建物賃貸借", "定期借家", "更新なし", "増額しない特約"],
+      "statutory": ["定期建物賃貸借", "借賃の改定に係る特約"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["fixed-term building lease"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "employment.dismissal_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "act",
+      "surfaces": ["不当解雇", "解雇", "クビ", "解雇権濫用"],
+      "statutory": ["解雇", "客観的に合理的な理由", "社会通念上相当"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unfair dismissal"],
+        "zh-Hans": ["违法解除劳动合同"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "privacy.appi_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "object",
+      "surfaces": ["個人情報", "個人データ", "削除請求", "利用停止"],
+      "statutory": ["保有個人データ", "消去", "利用停止"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["personal data erasure"],
+        "zh-Hans": ["个人信息", "删除"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "contract.breach_jp",
+      "locale": "ja",
+      "jurisdictions": ["jp-national"],
+      "role": "act",
+      "surfaces": ["債務不履行", "契約違反", "損害賠償", "契約解除"],
+      "statutory": ["債務不履行", "損害賠償", "解除"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["breach of contract", "damages"]
+      },
+      "weight": 0.9
+    }
+  ],
+  "issues": [
+    {
+      "id": "lease.rent_increase_jp",
+      "all_of": ["lease.rent_increase_jp"],
+      "any_of": ["lease.landlord_jp", "lease.fixed_term_jp", "lease.rent_increase_jp"],
+      "slots": [
+        { "id": "civil_code_lease", "issue_id": "lease.rent_increase_jp", "role": "civil_code_base", "limit": 2, "required": true },
+        { "id": "building_rent_adjustment", "issue_id": "lease.rent_increase_jp", "role": "act_on_land_and_building_leases_art_32", "limit": 3, "required": true },
+        { "id": "fixed_term_special_clause", "issue_id": "lease.rent_increase_jp", "role": "fixed_term_art_38_para_check", "limit": 2, "required": false }
+      ],
+      "title_keys": ["民法", "借地借家法"],
+      "missing_facts": [
+        "land_rent_art_11_vs_building_rent_art_32",
+        "ordinary_lease_vs_fixed_term_building_lease_art_38",
+        "as_of_date_before_or_after_2022_05_18_art_38_para_7_vs_para_9",
+        "no_increase_special_clause_and_interim_payment_interest_art_32_2"
+      ],
+      "statutory_anchors": [
+        "民法 第601条",
+        "借地借家法 第11条",
+        "借地借家法 第32条",
+        "借地借家法 第38条"
+      ]
+    },
+    {
+      "id": "employment.unfair_dismissal_jp",
+      "all_of": ["employment.dismissal_jp"],
+      "any_of": [],
+      "slots": [
+        { "id": "dismissal_abuse", "issue_id": "employment.unfair_dismissal_jp", "role": "labor_contract_act_art_16", "limit": 3, "required": true }
+      ],
+      "title_keys": ["労働契約法", "労働基準法"],
+      "missing_facts": ["advance_notice_30_days_or_allowance", "dismissal_reason_certificate"],
+      "statutory_anchors": ["労働契約法 第16条", "労働基準法 第20条"]
+    },
+    {
+      "id": "privacy.appi_erasure",
+      "all_of": ["privacy.appi_jp"],
+      "any_of": [],
+      "slots": [
+        { "id": "appi_rule", "issue_id": "privacy.appi_erasure", "role": "erasure_and_suspension", "limit": 3, "required": true }
+      ],
+      "title_keys": ["個人情報の保護に関する法律"],
+      "missing_facts": ["retained_personal_data_and_violation_ground"],
+      "statutory_anchors": ["個人情報の保護に関する法律 第35条"]
+    },
+    {
+      "id": "contract.breach_jp",
+      "all_of": ["contract.breach_jp"],
+      "any_of": [],
+      "slots": [
+        { "id": "breach_rule", "issue_id": "contract.breach_jp", "role": "civil_code_breach", "limit": 3, "required": true }
+      ],
+      "title_keys": ["民法"],
+      "missing_facts": ["attributable_cause_and_notice_period"],
+      "statutory_anchors": ["民法 第415条", "民法 第541条"]
+    }
+  ]
+}

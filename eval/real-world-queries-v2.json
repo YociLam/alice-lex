@@ -1,0 +1,651 @@
+{
+  "schema_version": "2.0.0",
+  "suite_name": "Alice Lex (alex) Real-World Acceptance Suite v2",
+  "generated_utc": "2026-12-20T00:00:00Z",
+  "references": [
+    "docs/architecture/online-corpus-and-lightweight-index.md",
+    "reports/T129B-neon-plan-review.md (SUP-G1..SUP-G6, R18..R21)"
+  ],
+  "thresholds": {
+    "required_scenarios_pass_rate": 1.0,
+    "sup_g1_zero_concept_pack_min_recall_at_10": 0.8,
+    "sup_g1_max_zero_hit_rate": 0.05,
+    "max_false_verified_axes": 0
+  },
+  "scenarios": [
+    {
+      "id": "R01",
+      "category": "cn_tenancy_e2e",
+      "title": "Exact User Screenshot Query — China Mainland Mid-Lease Unilateral Rent Increase (Local Production Corpus + Online Lightweight Hydration)",
+      "queries": [
+        "用 global-legal-mcp 核对中国大陆租期内房东单方面涨租的法律依据",
+        "中国大陆租期内房东单方面涨租的法律依据"
+      ],
+      "jurisdictions": ["cn-mainland"],
+      "as_of_dated_check": "2026-01-01",
+      "expected_instruments": [
+        { "title": "中华人民共和国民法典", "anchors": ["第五百四十三条", "第七百二十一条", "第七百三十四条"] },
+        { "title": "住房租赁条例", "anchors": ["第二条", "第五十条"] },
+        { "title": "商品房屋租赁管理办法", "anchors": ["第九条"] },
+        { "title": "最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释", "anchors": ["第一条"] }
+      ],
+      "positive_quotations": [
+        {
+          "item_id": "agreement",
+          "citation_text": "《中华人民共和国民法典》第543条",
+          "quoted_text": "当事人协商一致，可以变更合同。"
+        },
+        {
+          "item_id": "payment",
+          "citation_text": "《中华人民共和国民法典》第721条",
+          "quoted_text": "承租人应当按照约定的期限支付租金。"
+        },
+        {
+          "item_id": "expiry",
+          "citation_text": "《中华人民共和国民法典》第734条",
+          "quoted_text": "原租赁合同继续有效，但是租赁期限为不定期。"
+        },
+        {
+          "item_id": "commencement",
+          "citation_text": "《住房租赁条例》第50条",
+          "quoted_text": "本条例自2025年9月15日起施行。"
+        },
+        {
+          "item_id": "price",
+          "citation_text": "《商品房屋租赁管理办法》第9条",
+          "quoted_text": "房屋租赁合同期内，出租人不得单方面随意提高租金水平。"
+        },
+        {
+          "item_id": "court",
+          "citation_text": "《最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释》第1条",
+          "quoted_text": "本解释所称城镇房屋，是指城市、镇规划区内的房屋。"
+        }
+      ],
+      "assertions": [
+        "Wrapper-stripped screenshot query and clean query return identical top items",
+        "Civil Code Art. 734 preserves BOTH paragraphs including 优先承租的权利",
+        "MOHURD Order 6 Art. 9(2) retains exact wording 随意",
+        "Vertical hierarchy coordination_review cites 立法法 Art. 99",
+        "All 6 positive quotations pass legal_fetch, legal_resolve_citation, legal_verify_citations (Axes 1/2/4 verified, Axes 5/6 not_assessed/not_determined), and legal_build_evidence_pack",
+        "Identical verification succeeds in online_lightweight mode hydrated from corpus-repo/"
+      ]
+    },
+    {
+      "id": "R02",
+      "category": "temporal_commencement",
+      "title": "State Council Order 812 Commencement Boundary (as_of=2025-09-14 vs 2025-09-15)",
+      "queries": [
+        "2025年9月14日中国大陆住房租赁条例已施行吗？",
+        "住房租赁条例"
+      ],
+      "jurisdictions": ["cn-mainland"],
+      "dates": {
+        "before_commencement": "2025-09-14",
+        "on_commencement": "2025-09-15"
+      },
+      "assertions": [
+        "as_of=2025-09-14 excludes 住房租赁条例 from in-force operative law and marks unsupported_date_requested=true",
+        "Enactment date (2025-06-27) and publication date (2025-07-16) never substitute for commencement (2025-09-15)",
+        "as_of=2025-09-15 resolves 住房租赁条例 including Art. 50 and verifies Axis 3"
+      ]
+    },
+    {
+      "id": "R03",
+      "category": "tamper_and_fabrication",
+      "title": "Quotation Tampering Detection & Fabricated Article Rejection (Civil Code Art. 543 & Art. 1261)",
+      "queries": [
+        "《民法典》第五百四十三条，房东说可以单方变更，原文是什么？"
+      ],
+      "jurisdictions": ["cn-mainland"],
+      "verification_cases": [
+        {
+          "item_id": "verbatim_543",
+          "citation_text": "《中华人民共和国民法典》第543条",
+          "quoted_text": "当事人协商一致，可以变更合同。",
+          "expected_citation_status": "verified",
+          "expected_quotation_status": "verified"
+        },
+        {
+          "item_id": "tampered_543",
+          "citation_text": "《中华人民共和国民法典》第543条",
+          "quoted_text": "当事人单方面，可以变更合同。",
+          "expected_citation_status": "verified",
+          "expected_quotation_status": "mismatch"
+        },
+        {
+          "item_id": "fabricated_1261",
+          "citation_text": "《中华人民共和国民法典》第1261条",
+          "quoted_text": "出租人可以随时单方面调整租金。",
+          "expected_citation_status": "unresolved",
+          "expected_quotation_status": "unresolved"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "category": "global_deep_provisions",
+      "title": "US eCFR 45 CFR § 164.520 Full DIV8 Section + Editorial & Sectoral Privacy Caveat",
+      "queries": [
+        "US federal privacy regulations eCFR",
+        "45 CFR 164.520 notice of privacy practices protected health information"
+      ],
+      "jurisdictions": ["us-federal"],
+      "assertions": [
+        "Returns actual 45 CFR § 164.520 paragraphs, not merely US_GOVINFO collections directory",
+        "Preserves unofficial_editorial_compilation caveat and HIPAA sectoral caveat (not general US federal privacy law)",
+        "Rejects robots.txt disallowed /api/renderer/v1/content/ and /api/versioner/v1/full/ paths",
+        "Full section passes legal_fetch, legal_resolve_citation, legal_verify_citations, and legal_build_evidence_pack"
+      ]
+    },
+    {
+      "id": "R05",
+      "category": "global_deep_provisions",
+      "title": "EU GDPR Art. 17(1)-(3) (>4,000 chars, zero truncation) + Art. 99(1)/99(2) Dual Dates + FR/ES original_authoritative",
+      "queries": [
+        "GDPR Article 17 right to erasure"
+      ],
+      "jurisdictions": ["eu-union"],
+      "assertions": [
+        "Resolves CELEX 32016R0679 anchor art_17 with >4,000 chars and Art. 17(3)(a)-(e) exceptions intact",
+        "Separates Art. 99(1) entry into force (2016-05-24) from Art. 99(2) application (2018-05-25)",
+        "Binds exact XHTML SHA-256 receipt distinct from SPARQL metadata receipt",
+        "Marks FR and ES renditions as original_authoritative (TEU Art. 55)"
+      ]
+    },
+    {
+      "id": "R06",
+      "category": "global_deep_provisions",
+      "title": "UK Employment Rights Act 1996 s.94(1)-(2) + s.98/s.108 + RestrictExtent E+W+S & UnappliedEffects",
+      "queries": [
+        "UK Employment Rights Act unfair dismissal"
+      ],
+      "jurisdictions": ["uk-national"],
+      "assertions": [
+        "Fetches ukpga/1996/18 s.94 including subsection (2) referencing sections 108 to 110",
+        "Preserves provision RestrictExtent=E+W+S and explicitly warns Northern Ireland (N.I.) exclusion",
+        "Surfaces ukm:UnappliedEffects caveats and point-in-time date 2024-01-01",
+        "End-to-end MCP chain passes verify_citations and build_evidence_pack; fabricated s.999 is unresolved"
+      ]
+    },
+    {
+      "id": "R07",
+      "category": "global_deep_provisions",
+      "title": "Germany BGB § 558 Mieterhöhung (>600 norms XML ZIP) + unsupported_history on as_of=2010-01-01 + missing § 99999",
+      "queries": [
+        "Germany BGB § 558 Mieterhöhung"
+      ],
+      "jurisdictions": ["de-federal"],
+      "as_of_unsupported": "2010-01-01",
+      "assertions": [
+        "Locates BGB § 558 beyond norm index 600 (proving removal of old 250-norm cap) with Zustimmung, ortsübliche Vergleichsmiete & Kappungsgrenze intact",
+        "Returns history_mode=current_only and Axis 3 unsupported_history on as_of=2010-01-01 (zero false verified historical quote)",
+        "Missing § 99999 returns found=false / unresolved rather than unrelated prefix norms"
+      ]
+    },
+    {
+      "id": "R08",
+      "category": "global_deep_provisions",
+      "title": "Japan Civil Code Art. 601 & 借地借家法 Arts. 32 & 38 (Revision-Aware Pre/Post-2022 Numbering)",
+      "queries": [
+        "Japan Civil Code lease rent increase"
+      ],
+      "jurisdictions": ["jp-national"],
+      "assertions": [
+        "Retrieves 民法 (129AC0000000089) Art. 601 and 借地借家法 (403AC0000000090) Art. 32 preserving Japanese verbatim text",
+        "Resolves 借地借家法 Art. 38 fixed-term rent clause as Art. 38(7) for as_of=2021-06-01 and Art. 38(9) for as_of=2023-06-01",
+        "Distinguishes building rent (建物の借賃 Art. 32) from land rent (地代 Art. 11) and rejects unknown law IDs without Constitution fallback"
+      ]
+    },
+    {
+      "id": "R09",
+      "category": "long_tail_secondary",
+      "title": "GLOBAL_LEXIFINA Secondary Fallback — Netherlands BW 7:670 Dismissal During Illness",
+      "queries": [
+        "Netherlands BW 7:670 dismissal during illness on 2026-01-01"
+      ],
+      "jurisdictions": ["nl-national"],
+      "sources": ["GLOBAL_LEXIFINA"],
+      "assertions": [
+        "Returns Dutch BW 7:670 via fixture and mocked live MCP JSON-RPC (read_law + provision_history)",
+        "Stamps source_authority=secondary_third_party, text_authority=secondary_transcription, and links wetten.overheid.nl",
+        "Never treats secondary transcription as official-publisher verified and declines to override primary jurisdictions",
+        "Surfaces distinct reasons for HTTP 429 rate limits and unsupported historical dates; blocks private:* workspaces"
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "multilingual_eu",
+      "title": "Multilingual EU GDPR Art. 17 — French & Spanish Authoritative Renditions with Distinct Receipts",
+      "queries": [
+        "Droit à l’effacement des données, RGPD article 17",
+        "¿Cuándo puedo pedir la supresión de mis datos según el RGPD?"
+      ],
+      "jurisdictions": ["eu-union"],
+      "assertions": [
+        "Two separate runs resolve CELEX 32016R0679 art_17 in fr and es",
+        "Both renditions carry rendition_kind=original_authoritative with distinct XHTML SHA-256 receipts",
+        "Art. 17(3) exceptions preserved in both languages and verified end-to-end"
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "regional_wave2",
+      "title": "Wave 2 Latin America — Mexico Ley Federal del Trabajo Reform List & Argentina InfoLEG Ley 25.326 Art. 1",
+      "queries": [
+        "¿Qué reformas tuvo la Ley Federal del Trabajo de México?",
+        "Argentina Ley 25.326 artículo 1 texto actualizado"
+      ],
+      "jurisdictions": ["mx-federal", "ar-national"],
+      "assertions": [
+        "MX returns Ley Federal del Trabajo reform-list summary (publisher_summary, partial_revisions, 54 reform decrees) and refuses verbatim quote verification on summary",
+        "AR returns InfoLEG consolidated Ley 25.326 ARTICULO 1° while explicitly warning that only Boletín Oficial is legally authentic",
+        "Zero requests to disallowed DOF / restricted paths"
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "regional_wave2",
+      "title": "Wave 2 Middle East & Africa — Israel Knesset OData Metadata-Only & Nigeria PLAC 2002-12-31 Cutoff",
+      "queries": [
+        "חוק-יסוד: הכנסת תיקונים",
+        "Nigeria Acts Authentication Act as of 2025-01-01"
+      ],
+      "jurisdictions": ["il-national", "ng-national"],
+      "assertions": [
+        "IL returns Knesset OData Basic Law: The Knesset metadata strictly as publisher_summary / history_mode=metadata_only",
+        "NG labels PLAC NGO compilation (secondary_transcription) frozen at 2002-12-31 and reports unsupported_date_requested=true for as_of=2025-01-01",
+        "Zero false verified contemporary official quotations for either IL or NG as of 2025-01-01"
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "comparative_and_ambiguity",
+      "title": "Comparative CN vs DE Rent Increase (functional_non_equivalence) + Ambiguous 'Can my landlord raise rent?'",
+      "queries": [
+        "中国大陆与德国，房东能否在租期内单方涨租？",
+        "Can my landlord raise rent?"
+      ],
+      "jurisdictions": ["cn-mainland", "de-federal"],
+      "assertions": [
+        "Comparative query produces two independent jurisdiction frames (cn-mainland & de-federal) and distinct bundles",
+        "Flags functional_non_equivalence between CN mutual-consent modification (Art. 543) and DE statutory consent-demand mechanism (BGB §§ 557-558b)",
+        "Ambiguous 'Can my landlord raise rent?' never silently guesses CN or US jurisdiction and surfaces missing jurisdiction facts"
+      ]
+    },
+    {
+      "id": "R14",
+      "category": "online_lightweight_and_rollback",
+      "title": "Online Lightweight Hydration (corpus-repo/) + Tamper Rejection + Offline Pack Download, Rollback & prune-offline",
+      "queries": [
+        "用 global-legal-mcp 核对中国大陆租期内房东单方面涨租的法律依据"
+      ],
+      "assertions": [
+        "OnlineCorpusClient syncs lightweight-index.json from corpus-repo/ leaving text_stored_locally=0 for all fragments",
+        "MCP legal_fetch transparently hydrates Civil Code Art. 543 with SHA-256 verification and passes legal_verify_citations",
+        "Tampered object bytes raise CorpusIntegrityError and never persist corrupted text",
+        "Rejects duplicate epoch conflict, incompatible schema major, downgrade without override, and corrupted offline pack atomically",
+        "Valid offline pack download, 31-day staleness detection, and prune-offline preserve search and re-hydration"
+      ]
+    },
+    {
+      "id": "R15",
+      "category": "live_session_bridge",
+      "title": "Live-Only 住房租赁条例 (LawID=1774) Zero-Ref Session Bridge + Unrelated 200 Title Rejection + Two-Revision Comparison",
+      "queries": [
+        "住房租赁条例",
+        "戒毒条例"
+      ],
+      "assertions": [
+        "Clean DB has zero durable rows for live-only works before and after entire tool chain",
+        "Live-only hit flows through legal_fetch, legal_resolve_citation, legal_verify_citations, legal_history, and legal_build_evidence_pack with evidence_ref OMITTED (on both InMemoryTransport and StdioClientTransport)",
+        "Unrelated HTTP 200 search hit with Query=住房租赁条例 in URL params is rejected",
+        "Two-revision 戒毒条例 replay passes legal_compare_versions; expired handle and cross-principal access fail closed"
+      ]
+    },
+    {
+      "id": "R16",
+      "category": "guiding_case_and_wiki",
+      "title": "SPC Guiding Case 123 不再参照 (法〔2026〕119号) + WikiStore Textual & Non-Textual Invalidation",
+      "queries": [
+        "指导性案例123号还可参照吗？"
+      ],
+      "jurisdictions": ["cn-mainland"],
+      "assertions": [
+        "Retrieves 法〔2026〕119号 marking Guiding Case 123 cessation from 2026-08-15 while preserving judgment validity",
+        "WikiStore enforces generated_explanation authority and rejects tampered statutory_quote with WikiQuoteVerificationError",
+        "Textual snapshot change, status-only change, new relation edge, and prospective commencement crossing all invalidate dependent pages while keeping unrelated pages fresh",
+        "Rolled-back transaction leaves Wiki untouched; private:matter-1 and private:matter-2 same-slug pages remain strictly isolated"
+      ]
+    },
+    {
+      "id": "R17",
+      "category": "workspace_isolation",
+      "title": "Strict private:matter-1 vs private:matter-2 Zero-Egress & Zero-Leak Isolation",
+      "workspaces": ["private:matter-1", "private:matter-2"],
+      "assertions": [
+        "Zero outbound adapter calls (trap adapter call count === 0) for every private workspace search/fetch/resolve/verify/pack",
+        "private:matter-1 finds matter-1 canary and zero matter-2 hits; private:matter-2 finds matter-2 canary and zero matter-1 hits",
+        "Cross-workspace fragment fetch returns found=false; cross-workspace verification returns unresolved; cross-workspace evidence_ref fails closed"
+      ]
+    },
+    {
+      "id": "R18",
+      "category": "law_firm_workflow",
+      "title": "Top-Tier Law Firm Partner Opinion (law_firm_legal_opinion + legal://playbooks/law-firm-memo)",
+      "prompt_name": "law_firm_legal_opinion",
+      "playbook_uri": "legal://playbooks/law-firm-memo",
+      "assertions": [
+        "Playbook validates against PracticePlaybookSchema with text_authority=practice_playbook_non_authoritative",
+        "Prompt instructs CREAC structure, Fact-Intake Gap Analysis, Red Team counter-analysis, 6-axis verification, Risk Matrix, and non-attorney-client disclaimer",
+        "End-to-end deterministic MCP tool chain builds verified SHA-256 evidence pack with zero false verified axes"
+      ]
+    },
+    {
+      "id": "R19",
+      "category": "legal_aid_workflow",
+      "title": "Public Legal Aid Action Plan (legal_aid_action_plan + legal://playbooks/legal-aid-triage)",
+      "prompt_name": "legal_aid_action_plan",
+      "playbook_uri": "legal://playbooks/legal-aid-triage",
+      "assertions": [
+        "legal://playbooks/index and legal://playbooks/legal-aid-triage validate cleanly with zero_server_side_llm_calls=true",
+        "Prompt surfaces Plain-Language Rights Summary, Do Immediately / Do NOT Do warnings, Evidence Preservation Checklist, Verified/Unverified Deadlines, 4-Stage Escalation Ladder, and emergency counsel escalation",
+        "Underlying statutory verification chain passes 6-axis audit with zero fabricated citations"
+      ]
+    },
+    {
+      "id": "R20",
+      "category": "contract_clause_review",
+      "title": "Confidential Contract Clause Review (contract_clause_review + Zero Confidential Text Leaked)",
+      "prompt_name": "contract_clause_review",
+      "playbook_uri": "legal://playbooks/contract-review",
+      "assertions": [
+        "Prompt enforces CONFIDENTIALITY ABSTRACTION RULE forbidding raw clause_text in public legal_search",
+        "Redaction + abstracted public statutory search leaks 0 bytes of confidential party names or secret identifiers to outbound spy adapter",
+        "Retrieves and verifies PRC Civil Code Arts. 496, 497, and 543 with Preferred/Fallback/Walk-Away redline guidance"
+      ]
+    },
+    {
+      "id": "R21",
+      "category": "project_b_counsel_integration",
+      "title": "Project B Counsel G1-G6 Ethics Gates + 15-Skill Catalog + MatterStore & RedTeamLedger Integration",
+      "assertions": [
+        "validateSkillsDirectory confirms all 15 MVP skills across L1-L5 match counsel/skills/INDEX.json with 0 errors",
+        "lintRoleScopeRegistry confirms 0 role-scope violations; all 4 ethics profiles load with applies_globally=false",
+        "All 6 ethics gates (G1 Conflict, G2 Workspace/PII, G3 Privacy Tier 1-5 floor, G4 HITL 1-byte tamper, G5 Anti-Impersonation, G6 Disclosure Header) enforce fail-closed invariants",
+        "MatterStore + RedTeamLedger SHA-256 hash chain enforces single-fatal-blocker veto and integrates real Project A 6-axis verified evidence"
+      ]
+    }
+  ],
+  "sup_g1_blind_queries": [
+    {
+      "id": "SUP-G1-01",
+      "domain": "employment_dismissal_2n",
+      "locale": "zh-Hans",
+      "query": "公司以末位淘汰为由违法解除劳动合同，劳动者能要求二倍经济补偿赔偿金吗？",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国劳动合同法"],
+      "expected_anchors": ["第四十八条", "第八十七条"]
+    },
+    {
+      "id": "SUP-G1-02",
+      "domain": "employment_dismissal_2n",
+      "locale": "zh-Hans",
+      "query": "用人单位无过失性辞退提前三十日书面通知或者额外支付一个月工资",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国劳动合同法"],
+      "expected_anchors": ["第四十条", "第四十七条"]
+    },
+    {
+      "id": "SUP-G1-03",
+      "domain": "employment_dismissal_2n",
+      "locale": "zh-Hans",
+      "query": "用人单位工作人员执行工作任务及劳务派遣期间造成他人损害谁承担侵权责任",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第一千一百九十一条"]
+    },
+    {
+      "id": "SUP-G1-04",
+      "domain": "employment_dismissal_2n",
+      "locale": "en",
+      "query": "UK employee right not to be unfairly dismissed qualifying period tribunal time limit",
+      "jurisdictions": ["uk-national"],
+      "expected_work_titles": ["Employment Rights Act 1996"],
+      "expected_anchors": ["section-94", "section-108", "section-111"]
+    },
+    {
+      "id": "SUP-G1-05",
+      "domain": "employment_dismissal_2n",
+      "locale": "de",
+      "query": "Kündigungsschutzgesetz sozial ungerechtfertigte Kündigung drei Wochen Klagefrist",
+      "jurisdictions": ["de-federal"],
+      "expected_work_titles": ["Kündigungsschutzgesetz (KSchG)"],
+      "expected_anchors": ["§ 1", "§ 4"]
+    },
+    {
+      "id": "SUP-G1-06",
+      "domain": "cross_border_saas_data_transfer",
+      "locale": "zh-Hans",
+      "query": "个人信息处理者向境外提供个人信息安全评估标准合同要求",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国个人信息保护法", "中华人民共和国民法典"],
+      "expected_anchors": ["第三十八条", "第一千零三十八条"]
+    },
+    {
+      "id": "SUP-G1-07",
+      "domain": "cross_border_saas_data_transfer",
+      "locale": "zh-Hans",
+      "query": "自然人发现信息处理者违反法律约定处理其个人信息有权请求及时删除",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典", "中华人民共和国个人信息保护法"],
+      "expected_anchors": ["第一千零三十七条", "第四十七条"]
+    },
+    {
+      "id": "SUP-G1-08",
+      "domain": "cross_border_saas_data_transfer",
+      "locale": "en",
+      "query": "PIPL GDPR 个人信息 跨境传输 third country transfer adequacy standard contractual clauses",
+      "jurisdictions": ["eu-union", "cn-mainland"],
+      "expected_work_titles": ["Regulation (EU) 2016/679 (General Data Protection Regulation / GDPR)", "中华人民共和国个人信息保护法"],
+      "expected_anchors": ["art_44", "art_46", "第三十八条", "title"]
+    },
+    {
+      "id": "SUP-G1-09",
+      "domain": "cross_border_saas_data_transfer",
+      "locale": "en",
+      "query": "US federal privacy notice protected health information covered entity 45 CFR 164.520",
+      "jurisdictions": ["us-federal"],
+      "expected_work_titles": ["45 CFR § 164.520 Notice of privacy practices for protected health information."],
+      "expected_anchors": ["section-164.520-a-1", "section-164.520-a-2-i", "section-164.520-a-3"]
+    },
+    {
+      "id": "SUP-G1-10",
+      "domain": "cross_border_saas_data_transfer",
+      "locale": "en",
+      "query": "UK Data Protection Act 2018 personal data processing GDPR",
+      "jurisdictions": ["uk-national"],
+      "expected_work_titles": ["Data Protection Act 2018"],
+      "expected_anchors": ["section-1"]
+    },
+    {
+      "id": "SUP-G1-11",
+      "domain": "consumer_defective_product_punitive_damages",
+      "locale": "zh-Hans",
+      "query": "明知产品存在缺陷仍然生产销售造成他人死亡或健康严重损害请求惩罚性赔偿",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第一千二百零七条"]
+    },
+    {
+      "id": "SUP-G1-12",
+      "domain": "consumer_defective_product_punitive_damages",
+      "locale": "zh-Hans",
+      "query": "因产品存在缺陷造成他人损害被侵权人向生产者还是销售者请求赔偿追偿",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第一千二百零二条", "第一千二百零三条"]
+    },
+    {
+      "id": "SUP-G1-13",
+      "domain": "consumer_defective_product_punitive_damages",
+      "locale": "zh-Hans",
+      "query": "产品缺陷危及人身财产安全请求停止侵害排除妨碍消除危险",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第一千二百零五条"]
+    },
+    {
+      "id": "SUP-G1-14",
+      "domain": "consumer_defective_product_punitive_damages",
+      "locale": "zh-Hans",
+      "query": "生产不符合食品安全标准的食品或者经营明知是不符合食品安全标准的食品支付价款十倍赔偿金",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国食品安全法"],
+      "expected_anchors": ["第一百四十八条"]
+    },
+    {
+      "id": "SUP-G1-15",
+      "domain": "consumer_defective_product_punitive_damages",
+      "locale": "zh-Hans",
+      "query": "经营者提供商品或者服务有欺诈行为增加赔偿购买商品价款三倍惩罚性赔偿",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国消费者权益保护法", "中华人民共和国民法典"],
+      "expected_anchors": ["第五十五条", "第一百四十八条"]
+    },
+    {
+      "id": "SUP-G1-16",
+      "domain": "commercial_force_majeure",
+      "locale": "zh-Hans",
+      "query": "因不可抗力不能履行民事义务是否承担民事责任？不可抗力定义",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第一百八十条"]
+    },
+    {
+      "id": "SUP-G1-17",
+      "domain": "commercial_force_majeure",
+      "locale": "zh-Hans",
+      "query": "合同成立后基础条件发生无法预见不属于商业风险的重大变化能否重新协商变更解除",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第五百三十三条"]
+    },
+    {
+      "id": "SUP-G1-18",
+      "domain": "commercial_force_majeure",
+      "locale": "zh-Hans",
+      "query": "因不可抗力致使不能实现合同目的当事人可以解除合同吗",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第五百六十三条"]
+    },
+    {
+      "id": "SUP-G1-19",
+      "domain": "commercial_force_majeure",
+      "locale": "zh-Hans",
+      "query": "迟延履行后发生不可抗力是否免除违约责任？及时通知并提供证明",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第五百九十条"]
+    },
+    {
+      "id": "SUP-G1-20",
+      "domain": "commercial_force_majeure",
+      "locale": "zh-Hans",
+      "query": "运输过程中货物因不可抗力毁损灭失承运人是否承担赔偿责任",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第八百三十二条", "第八百三十五条"]
+    },
+    {
+      "id": "SUP-G1-21",
+      "domain": "shareholder_oppression_inspection",
+      "locale": "zh-Hans",
+      "query": "有限责任公司股东有权查阅复制公司章程股东会会议记录财务会计报告和会计账簿",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国公司法"],
+      "expected_anchors": ["第五十七条"]
+    },
+    {
+      "id": "SUP-G1-22",
+      "domain": "shareholder_oppression_inspection",
+      "locale": "zh-Hans",
+      "query": "公司连续五年盈利不向股东分配利润异议股东请求公司按照合理价格收购其股权",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国公司法"],
+      "expected_anchors": ["第八十九条"]
+    },
+    {
+      "id": "SUP-G1-23",
+      "domain": "shareholder_oppression_inspection",
+      "locale": "zh-Hans",
+      "query": "营利法人 出资人 滥用权利 损害其他出资人 债权人 逃避债务 民事责任",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第八十三条"]
+    },
+    {
+      "id": "SUP-G1-24",
+      "domain": "shareholder_oppression_inspection",
+      "locale": "zh-Hans",
+      "query": "控股出资人 实际控制人 董事 监事 利用关联关系 损害法人利益 赔偿责任",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第八十四条"]
+    },
+    {
+      "id": "SUP-G1-25",
+      "domain": "shareholder_oppression_inspection",
+      "locale": "zh-Hans",
+      "query": "营利法人 决议 会议召集程序 表决方式 违反章程 请求人民法院撤销",
+      "jurisdictions": ["cn-mainland"],
+      "expected_work_titles": ["中华人民共和国民法典"],
+      "expected_anchors": ["第八十五条"]
+    },
+    {
+      "id": "SUP-G1-26",
+      "domain": "international_treaty_reservations",
+      "locale": "en",
+      "query": "Vienna Convention on the Law of Treaties 1969 declarations and reservations",
+      "jurisdictions": ["int-un-treaties"],
+      "expected_work_titles": ["Vienna Convention on the Law of Treaties (1969)"],
+      "expected_anchors": ["declarations-and-reservations", "status-summary"]
+    },
+    {
+      "id": "SUP-G1-27",
+      "domain": "international_treaty_reservations",
+      "locale": "en",
+      "query": "VCLT XXIII-1 treaty entry into force 27 January 1980 depositary",
+      "jurisdictions": ["int-un-treaties"],
+      "expected_work_titles": ["Vienna Convention on the Law of Treaties (1969)"],
+      "expected_anchors": ["status-summary"]
+    },
+    {
+      "id": "SUP-G1-28",
+      "domain": "international_treaty_reservations",
+      "locale": "en",
+      "query": "formulation of reservations incompatible with object and purpose of treaty objection VCLT",
+      "jurisdictions": ["int-un-treaties"],
+      "expected_work_titles": ["Vienna Convention on the Law of Treaties (1969)"],
+      "expected_anchors": ["Article 19", "Article 20", "declarations-and-reservations"]
+    },
+    {
+      "id": "SUP-G1-29",
+      "domain": "international_treaty_reservations",
+      "locale": "en",
+      "query": "ius cogens rules international treaty law freedom of states to contract",
+      "jurisdictions": ["global-scholarship", "int-un-treaties"],
+      "expected_work_titles": ["A IUS COGENS RULES IN THE INTERNATIONAL TREATY LAW"],
+      "expected_anchors": ["abstract"]
+    },
+    {
+      "id": "SUP-G1-30",
+      "domain": "international_treaty_reservations",
+      "locale": "en",
+      "query": "Corfu Channel United Kingdom Albania ICJ judgment 1949",
+      "jurisdictions": ["int-icj"],
+      "expected_work_titles": ["Corfu Channel (United Kingdom of Great Britain and Northern Ireland v. Albania)"],
+      "expected_anchors": ["case-1-summary"]
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-20",
+  "library_name": "@global-legal/counsel-skills",
+  "standard": "Agent Skills Standard (SKILL.md YAML frontmatter + references/ + templates/ + checklists/ + evals/)",
+  "project_a_integration": {
+    "mcp_server": "global-legal-mcp",
+    "cli_fallback_binary": "global-legal",
+    "cli_output_flag": "--json",
+    "six_axis_non_collapse_invariant": true,
+    "private_workspace_pattern": "private:matter-<id>"
+  },
+  "summary": {
+    "total_roadmap_skills": 44,
+    "mvp_first_wave_implemented": 15,
+    "planned_roadmap_skills": 29,
+    "by_tier": {
+      "L1": { "label": "Client Service & Matter Management", "total": 9, "implemented": 5, "planned": 4 },
+      "L2": { "label": "Legal Research & Verification", "total": 8, "implemented": 2, "planned": 6 },
+      "L3": { "label": "Substantive Legal Services & Public Legal Aid", "total": 11, "implemented": 3, "planned": 8 },
+      "L4": { "label": "Independent Adversarial Red Team & QA", "total": 8, "implemented": 4, "planned": 4 },
+      "L5": { "label": "Executive Strategy & Decisioning", "total": 8, "implemented": 1, "planned": 7 }
+    }
+  },
+  "mvp_skills": [
+    {
+      "name": "practice-profile-cold-start",
+      "tier": "L1",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "managing_partner",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 3,
+      "required_mcp_tools": ["legal_capabilities"],
+      "cli_fallback_commands": [
+        "global-legal capabilities --json",
+        "global-legal status --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": false,
+      "path": "counsel/skills/L1/practice-profile-cold-start",
+      "files": {
+        "skill_md": "counsel/skills/L1/practice-profile-cold-start/SKILL.md",
+        "references": "counsel/skills/L1/practice-profile-cold-start/references/reference-guide.md",
+        "checklist": "counsel/skills/L1/practice-profile-cold-start/checklists/checklist.md",
+        "template": "counsel/skills/L1/practice-profile-cold-start/templates/output-template.md",
+        "evals": "counsel/skills/L1/practice-profile-cold-start/evals/evals.yaml"
+      },
+      "description": "Run a structured 2-minute quick-start or 15-minute deep cold-start interview to build and validate an organization or user PracticeProfile covering persona, jurisdictions, ethics profiles, privacy tier floor, risk posture, citation format, and escalation thresholds."
+    },
+    {
+      "name": "client-intake",
+      "tier": "L1",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "matter_manager",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [],
+      "cli_fallback_commands": [
+        "global-legal status --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L1/client-intake",
+      "files": {
+        "skill_md": "counsel/skills/L1/client-intake/SKILL.md",
+        "references": "counsel/skills/L1/client-intake/references/reference-guide.md",
+        "checklist": "counsel/skills/L1/client-intake/checklists/checklist.md",
+        "template": "counsel/skills/L1/client-intake/templates/output-template.md",
+        "evals": "counsel/skills/L1/client-intake/evals/evals.yaml"
+      },
+      "description": "Execute a structured 5-step inquiring-mode client intake that captures raw uncoached facts before explaining legal rules, defends against 5 cognitive biases, and runs the mandatory Three Catastrophes scan (conflict, imminent statute of limitations, urgent preservation)."
+    },
+    {
+      "name": "conflict-check",
+      "tier": "L1",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "matter_manager",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [],
+      "cli_fallback_commands": [
+        "global-legal status --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L1/conflict-check",
+      "files": {
+        "skill_md": "counsel/skills/L1/conflict-check/SKILL.md",
+        "references": "counsel/skills/L1/conflict-check/references/reference-guide.md",
+        "checklist": "counsel/skills/L1/conflict-check/checklists/checklist.md",
+        "template": "counsel/skills/L1/conflict-check/templates/output-template.md",
+        "evals": "counsel/skills/L1/conflict-check/evals/evals.yaml"
+      },
+      "description": "Run deterministic pre-engagement and mid-matter conflict-of-interest screening across current clients, former clients, adverse parties, and corporate affiliates under separated US/CN/UK/EU ethics profiles, enforcing Guardrail G1 and mandatory written waiver attestation gates."
+    },
+    {
+      "name": "matter-management",
+      "tier": "L1",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "matter_manager",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": ["legal_build_evidence_pack"],
+      "cli_fallback_commands": [
+        "global-legal build-evidence-pack --topic <topic> --workspace-scope private:matter-<id> --as-of <YYYY-MM-DD> --json",
+        "global-legal status --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L1/matter-management",
+      "files": {
+        "skill_md": "counsel/skills/L1/matter-management/SKILL.md",
+        "references": "counsel/skills/L1/matter-management/references/reference-guide.md",
+        "checklist": "counsel/skills/L1/matter-management/checklists/checklist.md",
+        "template": "counsel/skills/L1/matter-management/templates/output-template.md",
+        "evals": "counsel/skills/L1/matter-management/evals/evals.yaml"
+      },
+      "description": "Provision and govern a 1:1 private:matter-<id> workspace lifecycle, execute Tier 0-3 dynamic selective practice-group assembly, enforce R4/R5/R6 orchestration brakes, maintain the MissingFactsRegister and DocumentVersionLedger, and synthesize cross-team deliverables into audience-calibrated matter briefings."
+    },
+    {
+      "name": "deadline-management",
+      "tier": "L1",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "matter_manager",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": ["legal_search", "legal_fetch", "legal_history"],
+      "cli_fallback_commands": [
+        "global-legal search --query <desensitized_limitation_terms> --jurisdictions <ids> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json",
+        "global-legal history --work-id <work_id> --requested-date <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L1/deadline-management",
+      "files": {
+        "skill_md": "counsel/skills/L1/deadline-management/SKILL.md",
+        "references": "counsel/skills/L1/deadline-management/references/reference-guide.md",
+        "checklist": "counsel/skills/L1/deadline-management/checklists/checklist.md",
+        "template": "counsel/skills/L1/deadline-management/templates/output-template.md",
+        "evals": "counsel/skills/L1/deadline-management/evals/evals.yaml"
+      },
+      "description": "Calculate, verify, register, and monitor statutes of limitations, court filing deadlines, regulatory/DSAR clocks, contract renewal windows, and legal-hold refreshes using jurisdiction-verified Project A authority lookup and fail-closed malpractice-critical escalation."
+    },
+    {
+      "name": "statutory-research",
+      "tier": "L2",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "legal_research",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 3,
+      "required_mcp_tools": [
+        "legal_capabilities",
+        "legal_search",
+        "legal_fetch",
+        "legal_history",
+        "legal_compare_versions",
+        "legal_related"
+      ],
+      "cli_fallback_commands": [
+        "global-legal capabilities --jurisdictions <ids> --json",
+        "global-legal search --query <desensitized_statutory_terms> --jurisdictions <ids> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --as-of <YYYY-MM-DD> --json",
+        "global-legal history --work-id <work_id> --requested-date <YYYY-MM-DD> --json",
+        "global-legal compare-versions --work-id <work_id> --base <v1> --target <v2> --anchor <anchor> --json",
+        "global-legal related --work-id <work_id> --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L2/statutory-research",
+      "files": {
+        "skill_md": "counsel/skills/L2/statutory-research/SKILL.md",
+        "references": "counsel/skills/L2/statutory-research/references/reference-guide.md",
+        "checklist": "counsel/skills/L2/statutory-research/checklists/checklist.md",
+        "template": "counsel/skills/L2/statutory-research/templates/output-template.md",
+        "evals": "counsel/skills/L2/statutory-research/evals/evals.yaml"
+      },
+      "description": "Conduct multi-jurisdiction primary statutory and regulatory research via Project A MCP or CLI --json fallback, enforcing normative authority hierarchy, 5 statutory interpretation canons, as_of point-in-time discipline, coordination_review vs express repeal honesty, and desensitized public querying."
+    },
+    {
+      "name": "legal-citation-check",
+      "tier": "L2",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "legal_research",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 3,
+      "required_mcp_tools": [
+        "legal_resolve_citation",
+        "legal_verify_citations",
+        "legal_fetch",
+        "legal_history"
+      ],
+      "cli_fallback_commands": [
+        "global-legal resolve-citation --citation <citation_text> --jurisdiction <id> --as-of <YYYY-MM-DD> --json",
+        "global-legal verify-citations --items-file <citations.json> --workspace-scope <scope> --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json",
+        "global-legal history --work-id <work_id> --requested-date <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L2/legal-citation-check",
+      "files": {
+        "skill_md": "counsel/skills/L2/legal-citation-check/SKILL.md",
+        "references": "counsel/skills/L2/legal-citation-check/references/reference-guide.md",
+        "checklist": "counsel/skills/L2/legal-citation-check/checklists/checklist.md",
+        "template": "counsel/skills/L2/legal-citation-check/templates/output-template.md",
+        "evals": "counsel/skills/L2/legal-citation-check/evals/evals.yaml"
+      },
+      "description": "Reconcile read-versus-cited authorities via an offset-only Citation Ledger and execute Project A's mandatory 6-axis legal_verify_citations gate without ever collapsing the 6 independent axes into a single boolean, blocking fabricated citations, tampered quotes, and temporal mismatches."
+    },
+    {
+      "name": "contract-review",
+      "tier": "L3",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "commercial_contracts",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_search",
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations"
+      ],
+      "cli_fallback_commands": [
+        "global-legal search --query <abstract_mandatory_law_terms> --jurisdictions <ids> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json",
+        "global-legal compare-versions --work-id <work_id> --base <v1> --target <v2> --json",
+        "global-legal verify-citations --items-file <citations.json> --workspace-scope public --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L3/contract-review",
+      "files": {
+        "skill_md": "counsel/skills/L3/contract-review/SKILL.md",
+        "references": "counsel/skills/L3/contract-review/references/reference-guide.md",
+        "checklist": "counsel/skills/L3/contract-review/checklists/checklist.md",
+        "template": "counsel/skills/L3/contract-review/templates/output-template.md",
+        "evals": "counsel/skills/L3/contract-review/evals/evals.yaml"
+      },
+      "description": "Conduct playbook-calibrated contract reviews across NDA triage, MSA/SaaS/vendor agreements, DPAs, and multi-amendment lineage tracing, auditing clauses against Project A mandatory statutory prohibitions and producing a 3-tier Preferred/Fallback/Walk-away redline matrix locked behind HITL approval."
+    },
+    {
+      "name": "legal-opinion-drafting",
+      "tier": "L3",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "practice_group_lead",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_fetch",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "cli_fallback_commands": [
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --as-of <YYYY-MM-DD> --json",
+        "global-legal verify-citations --items-file <citations.json> --workspace-scope <scope> --json",
+        "global-legal build-evidence-pack --topic <topic> --workspace-scope private:matter-<id> --as-of <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L3/legal-opinion-drafting",
+      "files": {
+        "skill_md": "counsel/skills/L3/legal-opinion-drafting/SKILL.md",
+        "references": "counsel/skills/L3/legal-opinion-drafting/references/reference-guide.md",
+        "checklist": "counsel/skills/L3/legal-opinion-drafting/checklists/checklist.md",
+        "template": "counsel/skills/L3/legal-opinion-drafting/templates/output-template.md",
+        "evals": "counsel/skills/L3/legal-opinion-drafting/evals/evals.yaml"
+      },
+      "description": "Draft structured legal memoranda, client advice letters, and persuasive brief sections using the CREAC paradigm with strict Predictive vs. Persuasive dual-style separation, calibrated proof depth, proactive counter-analysis, verified Project A evidence packs, and mandatory Formal Opinion Disclosure Headers."
+    },
+    {
+      "name": "legal-aid-triage",
+      "tier": "L3",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "managing_partner",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 3,
+      "required_mcp_tools": [
+        "legal_search",
+        "legal_fetch",
+        "legal_verify_citations"
+      ],
+      "cli_fallback_commands": [
+        "global-legal search --query <desensitized_citizen_issue_terms> --jurisdictions <id> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --as-of <YYYY-MM-DD> --json",
+        "global-legal verify-citations --items-file <citations.json> --workspace-scope public --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L3/legal-aid-triage",
+      "files": {
+        "skill_md": "counsel/skills/L3/legal-aid-triage/SKILL.md",
+        "references": "counsel/skills/L3/legal-aid-triage/references/reference-guide.md",
+        "checklist": "counsel/skills/L3/legal-aid-triage/checklists/checklist.md",
+        "template": "counsel/skills/L3/legal-aid-triage/templates/output-template.md",
+        "evals": "counsel/skills/L3/legal-aid-triage/evals/evals.yaml"
+      },
+      "description": "Deliver plain-language citizen and pro se public legal-aid triage at Complexity Tier 0 backed by Project A verified primary statutes, providing Do Immediately / Do NOT Do trap warnings, a Golden Evidence Checklist, urgent deadline alerts, a 4-stage low-cost escalation ladder, and free public legal-aid referrals."
+    },
+    {
+      "name": "opposing-counsel-review",
+      "tier": "L4",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "red_team",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_search",
+        "legal_fetch",
+        "legal_history",
+        "legal_related",
+        "legal_verify_citations"
+      ],
+      "cli_fallback_commands": [
+        "global-legal search --query <desensitized_adverse_proviso_terms> --jurisdictions <ids> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json",
+        "global-legal history --work-id <work_id> --requested-date <YYYY-MM-DD> --json",
+        "global-legal related --work-id <work_id> --json",
+        "global-legal verify-citations --items-file <adverse-citations.json> --workspace-scope public --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L4/opposing-counsel-review",
+      "files": {
+        "skill_md": "counsel/skills/L4/opposing-counsel-review/SKILL.md",
+        "references": "counsel/skills/L4/opposing-counsel-review/references/reference-guide.md",
+        "checklist": "counsel/skills/L4/opposing-counsel-review/checklists/checklist.md",
+        "template": "counsel/skills/L4/opposing-counsel-review/templates/output-template.md",
+        "evals": "counsel/skills/L4/opposing-counsel-review/evals/evals.yaml"
+      },
+      "description": "Conduct an independent, read-only hostile opposing-counsel attack on any working legal draft across statutory elements, threshold procedural bars, omitted statutory provisos/exceptions, factual generalizations, and second-order blowback, outputting hash-chained survives/needs_fix/struck verdicts with single-fatal-blocker veto."
+    },
+    {
+      "name": "judicial-perspective-review",
+      "tier": "L4",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "red_team",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_search",
+        "legal_fetch",
+        "legal_related",
+        "legal_verify_citations"
+      ],
+      "cli_fallback_commands": [
+        "global-legal search --query <desensitized_precedent_or_doctrine_terms> --jurisdictions <ids> --as-of <YYYY-MM-DD> --workspace-scope public --json",
+        "global-legal fetch --work-id <work_id> --fragment-id <fragment_id> --json",
+        "global-legal related --work-id <work_id> --json",
+        "global-legal verify-citations --items-file <bench-citations.json> --workspace-scope public --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L4/judicial-perspective-review",
+      "files": {
+        "skill_md": "counsel/skills/L4/judicial-perspective-review/SKILL.md",
+        "references": "counsel/skills/L4/judicial-perspective-review/references/reference-guide.md",
+        "checklist": "counsel/skills/L4/judicial-perspective-review/checklists/checklist.md",
+        "template": "counsel/skills/L4/judicial-perspective-review/templates/output-template.md",
+        "evals": "counsel/skills/L4/judicial-perspective-review/evals/evals.yaml"
+      },
+      "description": "Run an independent skeptical-judge bench review applying Reasoning-from-Hypotheticals edge-case stress testing, Common Law vs. Civil Law binding-versus-persuasive authority auditing, doctrinal-vs-social-proposition checks, procedural posture scrutiny, and the 5 Hardest Bench Questions."
+    },
+    {
+      "name": "evidence-sufficiency",
+      "tier": "L4",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "evidence_investigation",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_fetch",
+        "legal_build_evidence_pack"
+      ],
+      "cli_fallback_commands": [
+        "global-legal fetch --fragment-id <fragment_id> --workspace-scope private:matter-<id> --json",
+        "global-legal build-evidence-pack --topic <evidence_matrix_slug> --workspace-scope private:matter-<id> --as-of <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": false,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L4/evidence-sufficiency",
+      "files": {
+        "skill_md": "counsel/skills/L4/evidence-sufficiency/SKILL.md",
+        "references": "counsel/skills/L4/evidence-sufficiency/references/reference-guide.md",
+        "checklist": "counsel/skills/L4/evidence-sufficiency/checklists/checklist.md",
+        "template": "counsel/skills/L4/evidence-sufficiency/templates/output-template.md",
+        "evals": "counsel/skills/L4/evidence-sufficiency/evals/evals.yaml"
+      },
+      "description": "Audit evidentiary sufficiency strictly inside private:matter-<id> using Three-Model Fact Analysis (Legal Elements Matrix, Master Verified Chronology, and Circumstantial Inference Chains stress-tested with especially when / except when), fail-closing on unproven dispositive elements and issuing a complete Legal Hold protocol."
+    },
+    {
+      "name": "legal-opinion-qa",
+      "tier": "L4",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "ethics_qa",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "cli_fallback_commands": [
+        "global-legal verify-citations --items-file <final-citations.json> --workspace-scope <scope> --json",
+        "global-legal build-evidence-pack --topic <final_qa_pack> --workspace-scope private:matter-<id> --as-of <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L4/legal-opinion-qa",
+      "files": {
+        "skill_md": "counsel/skills/L4/legal-opinion-qa/SKILL.md",
+        "references": "counsel/skills/L4/legal-opinion-qa/references/reference-guide.md",
+        "checklist": "counsel/skills/L4/legal-opinion-qa/checklists/checklist.md",
+        "template": "counsel/skills/L4/legal-opinion-qa/templates/output-template.md",
+        "evals": "counsel/skills/L4/legal-opinion-qa/evals/evals.yaml"
+      },
+      "description": "Execute the independent Ethics & QA unoverridable final veto gate auditing all six hard guardrails (G1-G6), separated 4-jurisdiction ethics compliance, zero fabricated or tampered citations via Project A 6-axis verification, Red Team ledger closure, and HITL scope_hash integrity before external release."
+    },
+    {
+      "name": "decision-memo",
+      "tier": "L5",
+      "version": "1.0.0",
+      "status": "implemented",
+      "owner_role": "managing_partner",
+      "supported_traditions": ["common_law", "civil_law", "mixed", "international_treaty"],
+      "minimum_privacy_tier": 2,
+      "required_mcp_tools": [
+        "legal_build_evidence_pack"
+      ],
+      "cli_fallback_commands": [
+        "global-legal build-evidence-pack --topic <decision_memo_pack> --workspace-scope private:matter-<id> --as-of <YYYY-MM-DD> --json"
+      ],
+      "hitl_gate_required": true,
+      "reads_practice_profile": true,
+      "path": "counsel/skills/L5/decision-memo",
+      "files": {
+        "skill_md": "counsel/skills/L5/decision-memo/SKILL.md",
+        "references": "counsel/skills/L5/decision-memo/references/reference-guide.md",
+        "checklist": "counsel/skills/L5/decision-memo/checklists/checklist.md",
+        "template": "counsel/skills/L5/decision-memo/templates/output-template.md",
+        "evals": "counsel/skills/L5/decision-memo/evals/evals.yaml"
+      },
+      "description": "Produce an executive Go / No-Go / Conditional client counseling and strategic decision memorandum with a <=4-branch quantitative decision tree, fee/PV/tax/reputation adjustments, BATNA/ZOPA settlement comparison, Red Team risk synthesis, and strict client-autonomy and HITL release boundaries."
+    }
+  ],
+  "roadmap_catalog": [
+    { "id": 1, "tier": "L1", "name": "practice-profile-cold-start", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "managing_partner" },
+    { "id": 2, "tier": "L1", "name": "client-intake", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "matter_manager" },
+    { "id": 3, "tier": "L1", "name": "conflict-check", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "matter_manager" },
+    { "id": 4, "tier": "L1", "name": "fact-investigation", "status": "planned", "wave": "Wave-2", "owner_role": "evidence_investigation" },
+    { "id": 5, "tier": "L1", "name": "matter-assessment", "status": "planned", "wave": "Wave-2", "owner_role": "managing_partner" },
+    { "id": 6, "tier": "L1", "name": "jurisdiction-selection", "status": "planned", "wave": "Wave-2", "owner_role": "international_cross_border" },
+    { "id": 7, "tier": "L1", "name": "matter-management", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "matter_manager" },
+    { "id": 8, "tier": "L1", "name": "client-counseling", "status": "planned", "wave": "Wave-2", "owner_role": "managing_partner" },
+    { "id": 9, "tier": "L1", "name": "deadline-management", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "matter_manager" },
+
+    { "id": 10, "tier": "L2", "name": "statutory-research", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "legal_research" },
+    { "id": 11, "tier": "L2", "name": "case-law-research", "status": "planned", "wave": "Wave-2", "owner_role": "legal_research" },
+    { "id": 12, "tier": "L2", "name": "legal-citation-check", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "legal_research" },
+    { "id": 13, "tier": "L2", "name": "precedent-analysis", "status": "planned", "wave": "Wave-2", "owner_role": "legal_research" },
+    { "id": 14, "tier": "L2", "name": "comparative-law", "status": "planned", "wave": "Wave-2", "owner_role": "international_cross_border" },
+    { "id": 15, "tier": "L2", "name": "treaty-analysis", "status": "planned", "wave": "Wave-2", "owner_role": "international_cross_border" },
+    { "id": 16, "tier": "L2", "name": "legal-doctrine-review", "status": "planned", "wave": "Wave-3", "owner_role": "legal_research" },
+    { "id": 17, "tier": "L2", "name": "regulatory-monitoring", "status": "planned", "wave": "Wave-3", "owner_role": "regulatory_admin" },
+
+    { "id": 18, "tier": "L3", "name": "contract-review", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "commercial_contracts" },
+    { "id": 19, "tier": "L3", "name": "contract-drafting", "status": "planned", "wave": "Wave-2", "owner_role": "commercial_contracts" },
+    { "id": 20, "tier": "L3", "name": "corporate-due-diligence", "status": "planned", "wave": "Wave-2", "owner_role": "corporate_ma" },
+    { "id": 21, "tier": "L3", "name": "merger-acquisition", "status": "planned", "wave": "Wave-3", "owner_role": "corporate_ma" },
+    { "id": 22, "tier": "L3", "name": "litigation-strategy", "status": "planned", "wave": "Wave-2", "owner_role": "litigation_arbitration" },
+    { "id": 23, "tier": "L3", "name": "arbitration-strategy", "status": "planned", "wave": "Wave-3", "owner_role": "litigation_arbitration" },
+    { "id": 24, "tier": "L3", "name": "legal-opinion-drafting", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "practice_group_lead" },
+    { "id": 25, "tier": "L3", "name": "compliance-assessment", "status": "planned", "wave": "Wave-2", "owner_role": "privacy_data" },
+    { "id": 26, "tier": "L3", "name": "ip-analysis", "status": "planned", "wave": "Wave-3", "owner_role": "ip_tech" },
+    { "id": 27, "tier": "L3", "name": "employment-review", "status": "planned", "wave": "Wave-2", "owner_role": "employment_labor" },
+    { "id": 28, "tier": "L3", "name": "legal-aid-triage", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "managing_partner" },
+
+    { "id": 29, "tier": "L4", "name": "opposing-counsel-review", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "red_team" },
+    { "id": 30, "tier": "L4", "name": "red-team-legal-analysis", "status": "planned", "wave": "Wave-2", "owner_role": "red_team" },
+    { "id": 31, "tier": "L4", "name": "judicial-perspective-review", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "red_team" },
+    { "id": 32, "tier": "L4", "name": "evidence-sufficiency", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "evidence_investigation" },
+    { "id": 33, "tier": "L4", "name": "counterargument-generation", "status": "planned", "wave": "Wave-2", "owner_role": "red_team" },
+    { "id": 34, "tier": "L4", "name": "citation-integrity-audit", "status": "planned", "wave": "Wave-2", "owner_role": "ethics_qa" },
+    { "id": 35, "tier": "L4", "name": "legal-opinion-qa", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "ethics_qa" },
+    { "id": 36, "tier": "L4", "name": "risk-calibration", "status": "planned", "wave": "Wave-3", "owner_role": "red_team" },
+
+    { "id": 37, "tier": "L5", "name": "legal-strategy-planning", "status": "planned", "wave": "Wave-2", "owner_role": "managing_partner" },
+    { "id": 38, "tier": "L5", "name": "settlement-analysis", "status": "planned", "wave": "Wave-2", "owner_role": "litigation_arbitration" },
+    { "id": 39, "tier": "L5", "name": "negotiation-strategy", "status": "planned", "wave": "Wave-2", "owner_role": "commercial_contracts" },
+    { "id": 40, "tier": "L5", "name": "litigation-cost-benefit", "status": "planned", "wave": "Wave-3", "owner_role": "tax_finance" },
+    { "id": 41, "tier": "L5", "name": "cross-border-structuring", "status": "planned", "wave": "Wave-3", "owner_role": "international_cross_border" },
+    { "id": 42, "tier": "L5", "name": "regulatory-response", "status": "planned", "wave": "Wave-3", "owner_role": "regulatory_admin" },
+    { "id": 43, "tier": "L5", "name": "decision-memo", "status": "implemented", "wave": "MVP-Wave-1", "owner_role": "managing_partner" },
+    { "id": 44, "tier": "L5", "name": "multi-jurisdiction-opinion", "status": "planned", "wave": "Wave-3", "owner_role": "international_cross_border" }
+  ]
+}

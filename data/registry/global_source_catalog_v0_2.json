@@ -1,0 +1,1144 @@
+{
+  "schema_version": "0.2",
+  "catalog_id": "global_source_catalog_v0_2",
+  "task_id": "T012",
+  "generated_utc": "2026-12-19T16:39:33Z",
+  "seed_baseline": "data/registry/seed_source_registry_v0_1.csv",
+  "probe_receipts_ref": "data/probes/global-probes.json",
+  "fixture_provenance_ref": "data/fixtures/global/PROVENANCE.json",
+  "honesty_rule": "Only sources with verified HTTP probe receipts in data/probes/global-probes.json are marked live_probe_passed or access_blocked. Unprobed regional expansion entries are strictly marked discovered; CN sources and GLOBAL_LEXIFINA await T011/T010 receipts.",
+  "summary": {
+    "total_sources": 36,
+    "seed_sources_count": 16,
+    "expansion_sources_count": 20,
+    "counts_by_lifecycle_status": {
+      "documentation_reviewed": 3,
+      "discovered": 21,
+      "live_probe_passed": 10,
+      "access_blocked": 2
+    },
+    "counts_by_region": {
+      "Asia": 9,
+      "Europe": 5,
+      "North America": 2,
+      "International": 2,
+      "Global": 3,
+      "Africa": 4,
+      "Latin America & Caribbean": 5,
+      "Middle East": 3,
+      "Oceania": 3
+    }
+  },
+  "sources": [
+    {
+      "source_id": "CN_NPC",
+      "name": "National Laws and Regulations Database (国家法律法规数据库)",
+      "region": "Asia",
+      "jurisdiction": "Mainland China",
+      "publisher_kind": "Official government",
+      "corpus_focus": "National laws, administrative regulations, local regulations, and judicial interpretations",
+      "source_url": "https://flk.npc.gov.cn/",
+      "documentation_url": "https://www.ljxq.gov.cn/bm/qsfj/zwgk/zfxxgkml/jczwgk/ggflfwly/zxcxsbfw/202602/t20260226_15457655.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "documentation_reviewed",
+      "probe_date": null,
+      "probe_owner_note": "Live probe delegated to Task T011; not probed in T012.",
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "zh-Hans"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://flk.npc.gov.cn/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "CN_MOJ_REGULATIONS",
+      "name": "Ministry of Justice Administrative Regulations Platform (国家规章库)",
+      "region": "Asia",
+      "jurisdiction": "Mainland China",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Administrative regulations and departmental rules",
+      "source_url": "https://xzfg.moj.gov.cn/",
+      "documentation_url": "https://xzfg.moj.gov.cn/",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "probe_owner_note": "Live probe delegated to Task T011; not probed in T012.",
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "zh-Hans"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://xzfg.moj.gov.cn/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "CN_SPC_CASE_LIBRARY",
+      "name": "Supreme People's Court Case Database (人民法院案例库)",
+      "region": "Asia",
+      "jurisdiction": "Mainland China",
+      "publisher_kind": "Official court",
+      "corpus_focus": "Guiding and reference cases",
+      "source_url": "https://rmfyalk.court.gov.cn/",
+      "documentation_url": "https://www.court.gov.cn/zixun/xiangqing/426222.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "documentation_reviewed",
+      "probe_date": null,
+      "probe_owner_note": "Live probe delegated to Task T011; not probed in T012.",
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "zh-Hans"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://rmfyalk.court.gov.cn/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "EU_EURLEX_CELLAR",
+      "name": "EUR-Lex / Publications Office CELLAR (SPARQL & REST)",
+      "region": "Europe",
+      "jurisdiction": "European Union",
+      "publisher_kind": "Official supranational publisher",
+      "corpus_focus": "EU treaties, regulations, directives, consolidated texts, CJEU case law",
+      "source_url": "https://publications.europa.eu/webapi/rdf/sparql",
+      "documentation_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "sparql_public",
+        "metadata": "rdf_sparql_and_xml_branch_notice",
+        "full_text": "cellar_rest_xhtml_and_xml",
+        "anchors": "celex_eli_and_article_ids",
+        "languages": [
+          "en",
+          "fr",
+          "de",
+          "24_eu_official_languages"
+        ],
+        "history_mode": "original_oj_plus_consolidated_versions",
+        "status_field": "cdm_in_force_and_entry_into_force_dates",
+        "citations": "celex_eli_and_cdm_legal_links",
+        "auth": "none_for_cellar_sparql_and_rest_waf_on_eurlex_html",
+        "license_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+        "tested_doc_types": [
+          "eu_regulation_metadata",
+          "eu_regulation_multilingual_xhtml",
+          "eu_consolidation_links"
+        ]
+      }
+    },
+    {
+      "source_id": "US_GOVINFO",
+      "name": "U.S. GPO GovInfo (Bulk Data & API)",
+      "region": "North America",
+      "jurisdiction": "United States federal",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Federal statutes, CFR, Federal Register, bills, bill status, Congressional records",
+      "source_url": "https://www.govinfo.gov/bulkdata/json",
+      "documentation_url": "https://www.govinfo.gov/developers",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "api_requires_key_bulkdata_directory_public",
+        "metadata": "bulkdata_json_and_api_packages",
+        "full_text": "bulkdata_xml_public_15_collections",
+        "anchors": "collection_package_and_xml_section_ids",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "annual_snapshots_and_bill_versions_collection_specific",
+        "status_field": "collection_specific",
+        "citations": "uslm_and_cfr_identifiers",
+        "auth": "none_for_bulkdata_api_data_gov_key_required_for_api",
+        "license_url": "https://www.govinfo.gov/about/policies#copyright",
+        "tested_doc_types": [
+          "bulkdata_collection_index",
+          "cfr_directory",
+          "bills_directory"
+        ]
+      }
+    },
+    {
+      "source_id": "US_COURTLISTENER",
+      "name": "CourtListener (Free Law Project REST API v4)",
+      "region": "North America",
+      "jurisdiction": "United States",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "corpus_focus": "Federal and state judicial opinions, dockets, RECAP filings, courts directory",
+      "source_url": "https://www.courtlistener.com/api/rest/v4/",
+      "documentation_url": "https://wiki.free.law/c/courtlistener/help/api/rest/v4/search",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "access_blocked",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "blocked_without_auth_token_http_401",
+        "metadata": "partial_public_courts_and_root_directory",
+        "full_text": "requires_auth_token",
+        "anchors": "cluster_and_opinion_ids_unverified_live",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "opinion_and_docket_dates_unverified_live",
+        "status_field": "precedential_status_unverified_live_due_to_401",
+        "citations": "opinions_cited_endpoint_requires_auth",
+        "auth": "bearer_or_token_required_for_v4_search_public_for_courts",
+        "license_url": "https://www.courtlistener.com/terms/",
+        "tested_doc_types": [
+          "courts_metadata_directory"
+        ]
+      }
+    },
+    {
+      "source_id": "UK_LEGISLATION",
+      "name": "legislation.gov.uk (The National Archives)",
+      "region": "Europe",
+      "jurisdiction": "United Kingdom",
+      "publisher_kind": "Official government",
+      "corpus_focus": "UK Public General Acts, devolved legislation, statutory instruments, revised & historical versions",
+      "source_url": "https://www.legislation.gov.uk/",
+      "documentation_url": "https://www.legislation.gov.uk/openapi",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "atom_feed_public",
+        "metadata": "clml_xml_and_akoma_ntoso_3_0",
+        "full_text": "clml_xml_akn_xhtml_pdf",
+        "anchors": "uri_section_level_and_xml_id_anchors",
+        "languages": [
+          "en",
+          "cy"
+        ],
+        "history_mode": "as_enacted_revised_and_point_in_time_date_uris",
+        "status_field": "ukm_document_status_and_restrict_extent",
+        "citations": "persistent_legislation_gov_uk_uris",
+        "auth": "none",
+        "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "tested_doc_types": [
+          "ukpga_atom_search",
+          "ukpga_revised_section_clml",
+          "ukpga_enacted_section_clml",
+          "ukpga_point_in_time_clml",
+          "ukpga_section_akoma_ntoso"
+        ]
+      }
+    },
+    {
+      "source_id": "FR_LEGIFRANCE",
+      "name": "Légifrance / DILA API via PISTE",
+      "region": "Europe",
+      "jurisdiction": "France",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Codes, statutes, decrees, JORF, administrative and judicial jurisprudence",
+      "source_url": "https://www.legifrance.gouv.fr/",
+      "documentation_url": "https://www.data.gouv.fr/dataservices/legifrance",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "access_blocked",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "blocked_piste_oauth2_required_http_400_and_web_cf_403",
+        "metadata": "blocked_without_piste_credentials",
+        "full_text": "blocked_without_piste_credentials",
+        "anchors": "unverified_live",
+        "languages": [
+          "fr"
+        ],
+        "history_mode": "unverified_live",
+        "status_field": "unverified_live",
+        "citations": "unverified_live",
+        "auth": "piste_registration_and_oauth2_bearer_token_required",
+        "license_url": "https://www.data.gouv.fr/dataservices/legifrance",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "DE_GII",
+      "name": "Gesetze im Internet (BMJ / juris GmbH)",
+      "region": "Europe",
+      "jurisdiction": "Germany federal",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Federal statutes and statutory ordinances (current consolidated text)",
+      "source_url": "https://www.gesetze-im-internet.de/",
+      "documentation_url": "https://www.gesetze-im-internet.de/hinweise.html",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "daily_xml_toc_index_6160_items",
+        "metadata": "xml_metadaten_jurabk_ausfertigung_standangabe",
+        "full_text": "per_statute_xml_zip_html_pdf_epub",
+        "anchors": "norm_enbez_article_and_paragraph_nodes",
+        "languages": [
+          "de"
+        ],
+        "history_mode": "current_consolidated_only_no_historical_archive",
+        "status_field": "standangabe_last_amended_note_only",
+        "citations": "doknr_and_jurabk_abbreviations",
+        "auth": "none",
+        "license_url": "https://www.gesetze-im-internet.de/hinweise.html",
+        "tested_doc_types": [
+          "gii_toc_xml",
+          "federal_constitution_gg_xml"
+        ]
+      }
+    },
+    {
+      "source_id": "JP_EGOV",
+      "name": "e-Gov Law API v2 (Digital Agency Japan)",
+      "region": "Asia",
+      "jurisdiction": "Japan",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Japanese Constitution, Acts, Cabinet Orders, Ministerial Ordinances, recorded revisions",
+      "source_url": "https://laws.e-gov.go.jp/api/2/",
+      "documentation_url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "rest_v2_laws_and_keyword_endpoints",
+        "metadata": "json_and_xml_law_info_and_revision_info",
+        "full_text": "structured_json_and_xml_article_tree",
+        "anchors": "law_id_law_revision_id_and_article_num_nodes",
+        "languages": [
+          "ja"
+        ],
+        "history_mode": "recorded_revisions_partial_historical_floor_plus_prospective_unenforced",
+        "status_field": "current_revision_status_and_repeal_status",
+        "citations": "law_id_and_era_law_num",
+        "auth": "none",
+        "license_url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+        "tested_doc_types": [
+          "act_metadata",
+          "act_revision_history",
+          "constitution_full_json",
+          "constitution_full_xml"
+        ]
+      }
+    },
+    {
+      "source_id": "CH_FEDLEX",
+      "name": "Fedlex (Swiss Federal Chancellery Linked Open Data)",
+      "region": "Europe",
+      "jurisdiction": "Switzerland federal",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Systematic Compilation (SR/RS), Official Compilation (AS/RO), Federal Gazette, treaties",
+      "source_url": "https://fedlex.data.admin.ch/sparqlendpoint",
+      "documentation_url": "https://www.fedlex.admin.ch/en/legal-information",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "sparql_public_jolux_ontology",
+        "metadata": "rdf_sparql_frbr_eli_and_taxonomies",
+        "full_text": "filestore_akoma_ntoso_3_0_xml_html_pdf_docx",
+        "anchors": "eli_consolidation_uris_and_akn_article_eids",
+        "languages": [
+          "de",
+          "fr",
+          "it",
+          "rm",
+          "en"
+        ],
+        "history_mode": "historical_and_prospective_date_consolidations",
+        "status_field": "jolux_date_entry_in_force_and_date_applicability",
+        "citations": "eli_uris_and_sr_numbers",
+        "auth": "none",
+        "license_url": "https://www.fedlex.admin.ch/en/legal-information",
+        "tested_doc_types": [
+          "sparql_multilingual_metadata",
+          "sparql_filestore_manifestations",
+          "sr101_akoma_ntoso_xml"
+        ]
+      }
+    },
+    {
+      "source_id": "INT_UNTC",
+      "name": "United Nations Treaty Collection (UNTC)",
+      "region": "International",
+      "jurisdiction": "International (Multilateral Treaties)",
+      "publisher_kind": "Official intergovernmental organization",
+      "corpus_focus": "Multilateral treaties deposited with the UN Secretary-General, participation, reservations",
+      "source_url": "https://treaties.un.org/",
+      "documentation_url": "https://treaties.un.org/Pages/DB.aspx?path=overview%2Foverview%2Fpage1_en.xml",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "html_portal_chapter_and_mtdsg_lookup",
+        "metadata": "html_depositary_tables_entry_into_force_registration",
+        "full_text": "html_status_and_reservations_pdf_treaty_texts",
+        "anchors": "chapter_and_mtdsg_no",
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "history_mode": "participant_signature_ratification_accession_dates",
+        "status_field": "signatories_parties_and_entry_into_force",
+        "citations": "un_registration_no_and_mtdsg_no",
+        "auth": "none",
+        "license_url": "https://treaties.un.org/Pages/TermsAndConditions.aspx",
+        "tested_doc_types": [
+          "multilateral_treaty_status_html",
+          "participant_table",
+          "declarations_and_reservations"
+        ]
+      }
+    },
+    {
+      "source_id": "INT_ICJ",
+      "name": "International Court of Justice (ICJ-CIJ)",
+      "region": "International",
+      "jurisdiction": "International adjudication",
+      "publisher_kind": "Official international court",
+      "corpus_focus": "Contentious cases, advisory opinions, judgments, orders, pleadings",
+      "source_url": "https://www.icj-cij.org/list-of-all-cases",
+      "documentation_url": "https://www.icj-cij.org/copyright",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "html_case_list_177_cases",
+        "metadata": "html_case_pages_ids_and_judgment_dates",
+        "full_text": "official_pdf_judgments_orders_and_pleadings",
+        "anchors": "numeric_case_id_urls",
+        "languages": [
+          "en",
+          "fr"
+        ],
+        "history_mode": "chronological_procedural_and_judgment_dates",
+        "status_field": "pending_vs_concluded_case_lists",
+        "citations": "icj_general_list_case_id",
+        "auth": "none",
+        "license_url": "https://www.icj-cij.org/copyright",
+        "tested_doc_types": [
+          "case_index_html",
+          "case_detail_html_and_pdf_links"
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_CROSSREF",
+      "name": "Crossref REST API",
+      "region": "Global",
+      "jurisdiction": "Global scholarship",
+      "publisher_kind": "Scholarly infrastructure provider",
+      "corpus_focus": "Legal & interdisciplinary journal articles, books, reference entries, DOI metadata",
+      "source_url": "https://api.crossref.org/works",
+      "documentation_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "rest_api_full_query_and_filters",
+        "metadata": "rich_bibliographic_json_and_license_arrays",
+        "full_text": "metadata_only_links_do_not_imply_open_full_text",
+        "anchors": "doi",
+        "languages": [
+          "multilingual"
+        ],
+        "history_mode": "publication_and_deposit_dates_only",
+        "status_field": "work_type_and_publisher_license_url",
+        "citations": "is_referenced_by_count_and_reference_count",
+        "auth": "none_polite_pool_mailto_recommended",
+        "license_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+        "tested_doc_types": [
+          "bibliographic_work_metadata",
+          "license_and_tdm_link_metadata"
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_OPENALEX",
+      "name": "OpenAlex REST API",
+      "region": "Global",
+      "jurisdiction": "Global scholarship",
+      "publisher_kind": "Scholarly infrastructure provider",
+      "corpus_focus": "Global scholarly works, legal journals, open-access locations, citation graph",
+      "source_url": "https://api.openalex.org/works",
+      "documentation_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+      "priority": "P1",
+      "seed_source": true,
+      "lifecycle_status": "live_probe_passed",
+      "probe_date": "2026-12-19",
+      "capabilities": {
+        "search": "rest_api_search_and_faceted_filters",
+        "metadata": "cc0_bibliographic_oa_status_and_primary_location",
+        "full_text": "oa_links_when_available_per_record_license",
+        "anchors": "openalex_id_and_doi",
+        "languages": [
+          "multilingual"
+        ],
+        "history_mode": "publication_year_and_updated_date_only",
+        "status_field": "open_access_oa_status_and_is_oa",
+        "citations": "cited_by_count_and_referenced_works",
+        "auth": "anonymous_credit_capped_api_key_recommended_for_scale",
+        "license_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+        "tested_doc_types": [
+          "scholarly_work_metadata_and_oa_locations"
+        ]
+      }
+    },
+    {
+      "source_id": "GLOBAL_LEXIFINA",
+      "name": "Lexifina Global Law Corpus",
+      "region": "Global",
+      "jurisdiction": "Multiple national/subnational/institutional jurisdictions",
+      "publisher_kind": "Third-party open-data project",
+      "corpus_focus": "Legislation histories and selected case corpora",
+      "source_url": "https://github.com/lexifina/global-law",
+      "documentation_url": "https://github.com/lexifina/global-law/blob/main/MCP.md",
+      "priority": "P0",
+      "seed_source": true,
+      "lifecycle_status": "documentation_reviewed",
+      "probe_date": null,
+      "probe_owner_note": "Reuse and submodule provenance audit delegated to Task T010; not live-probed in T012.",
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "multilingual"
+        ],
+        "history_mode": "corpus_specific_per_submodule",
+        "status_field": "corpus_specific",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://github.com/lexifina/global-law",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "SG_SSO",
+      "name": "Singapore Statutes Online (SSO)",
+      "region": "Asia",
+      "jurisdiction": "Singapore",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Acts of Parliament, Subsidiary Legislation, Bills, Revised Editions",
+      "source_url": "https://sso.agc.gov.sg/",
+      "documentation_url": "https://sso.agc.gov.sg/Terms-Of-Use",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified_portal_offers_point_in_time_views",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://sso.agc.gov.sg/Terms-Of-Use",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "KR_MOLEG_KLRI",
+      "name": "South Korea National Law Information Center (MOLEG) & KLRI Statutes",
+      "region": "Asia",
+      "jurisdiction": "South Korea",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Korean national statutes, presidential decrees, administrative rules, official English translations (KLRI)",
+      "source_url": "https://www.law.go.kr/",
+      "documentation_url": "https://open.law.go.kr/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "ko",
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified_open_api_registration_expected",
+        "license_url": "https://open.law.go.kr/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "IN_INDIACODE",
+      "name": "India Code (Digital Repository of All Central and State Acts)",
+      "region": "Asia",
+      "jurisdiction": "India",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Central Acts, State Acts, Subordinate Legislation",
+      "source_url": "https://www.indiacode.nic.in/",
+      "documentation_url": "https://www.indiacode.nic.in/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en",
+          "hi"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.indiacode.nic.in/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "HK_ELEG",
+      "name": "Hong Kong e-Legislation (HKeL)",
+      "region": "Asia",
+      "jurisdiction": "Hong Kong SAR",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Ordinances, Subsidiary Legislation, Constitutional Instruments (bilingual English/Traditional Chinese)",
+      "source_url": "https://www.elegislation.gov.hk/",
+      "documentation_url": "https://www.elegislation.gov.hk/important-notices",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en",
+          "zh-Hant"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.elegislation.gov.hk/important-notices",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "TW_LAWS_MOJ",
+      "name": "Laws & Regulations Database of the Republic of China (Taiwan MOJ)",
+      "region": "Asia",
+      "jurisdiction": "Taiwan",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Statutes, regulations, judicial interpretations, official English translations",
+      "source_url": "https://law.moj.gov.tw/",
+      "documentation_url": "https://law.moj.gov.tw/Eng/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "zh-Hant",
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://law.moj.gov.tw/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "AF_AFRICANLII",
+      "name": "AfricanLII (Pan-African Legal Information Institute)",
+      "region": "Africa",
+      "jurisdiction": "Pan-African (multi-country)",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "corpus_focus": "African regional court judgments, national legislation, gazettes (Akoma Ntoso / Laws.Africa ecosystem)",
+      "source_url": "https://africanlii.org/",
+      "documentation_url": "https://africanlii.org/about/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en",
+          "fr",
+          "pt",
+          "sw"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://africanlii.org/terms-of-use/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "ZA_SAFLII",
+      "name": "SAFLII (Southern African Legal Information Institute)",
+      "region": "Africa",
+      "jurisdiction": "South Africa and Southern/Eastern Africa",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "corpus_focus": "South African Constitutional Court, Supreme Court of Appeal, High Court judgments, consolidated legislation",
+      "source_url": "https://www.saflii.org/",
+      "documentation_url": "https://www.saflii.org/content/about-saflii",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.saflii.org/content/terms-use",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "KE_KENYALAW",
+      "name": "Kenya Law (National Council for Law Reporting)",
+      "region": "Africa",
+      "jurisdiction": "Kenya",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Laws of Kenya (Akoma Ntoso consolidated legislation), Kenya Law Reports, Gazettes",
+      "source_url": "https://new.kenyalaw.org/",
+      "documentation_url": "https://new.kenyalaw.org/about/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://new.kenyalaw.org/terms-of-use/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "NG_PLAC_GAZETTES",
+      "name": "Nigeria PLAC Laws of the Federation & Official Federal Gazettes (Gazettes.Africa)",
+      "region": "Africa",
+      "jurisdiction": "Nigeria",
+      "publisher_kind": "Open-access legal repository and official gazette archive",
+      "corpus_focus": "Laws of the Federation of Nigeria, National Assembly Acts, Official Federal Gazettes (commercial LawPavilion excluded from open scraping)",
+      "source_url": "https://placng.org/lawsofnigeria/",
+      "documentation_url": "https://gazettes.africa/gazettes/ng/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://gazettes.africa/about/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "BR_PLANALTO_LEXML",
+      "name": "Brazil Planalto Portal da Legislação & LexML Brasil",
+      "region": "Latin America & Caribbean",
+      "jurisdiction": "Brazil",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Federal Constitution, Codes, Federal Laws, Decrees, LexML URN legislative/judicial discovery network",
+      "source_url": "https://www.lexml.gov.br/",
+      "documentation_url": "https://www4.planalto.gov.br/legislacao/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "pt"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified_lexml_urn_standard",
+        "auth": "unverified",
+        "license_url": "https://www.lexml.gov.br/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "MX_DIPUTADOS_DOF",
+      "name": "Mexico Cámara de Diputados (Leyes Federales) & Diario Oficial de la Federación (DOF)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction": "Mexico",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Federal Constitution, Federal Laws, Codes, daily Official Gazette (DOF)",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+      "documentation_url": "https://www.dof.gob.mx/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "es"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "CL_BCN_LEYCHILE",
+      "name": "Chile BCN LeyChile (Biblioteca del Congreso Nacional)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction": "Chile",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Chilean statutes, decrees, historical consolidated versions, XML legal web services",
+      "source_url": "https://www.bcn.cl/leychile/",
+      "documentation_url": "https://www.bcn.cl/leychile/consulta/home",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "es"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.bcn.cl/leychile/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "AR_INFOLEG",
+      "name": "Argentina InfoLEG (Información Legislativa y Documental)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction": "Argentina",
+      "publisher_kind": "Official government",
+      "corpus_focus": "National laws, decrees, resolutions, updated/consolidated texts and original official texts",
+      "source_url": "https://www.argentina.gob.ar/normativa",
+      "documentation_url": "https://servicios.infoleg.gob.ar/",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "es"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.argentina.gob.ar/normativa",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "CB_CARICOM_COMMONLII",
+      "name": "Caribbean Legal Resources (CARICOM Treaties/Model Laws & CommonLII Caribbean)",
+      "region": "Latin America & Caribbean",
+      "jurisdiction": "Caribbean (CARICOM Member States)",
+      "publisher_kind": "Official intergovernmental organization and legal information institute",
+      "corpus_focus": "CARICOM treaties, model legislation, Caribbean Court of Justice and Commonwealth Caribbean legal databases",
+      "source_url": "https://caricom.org/",
+      "documentation_url": "https://www.commonlii.org/resources/267.html",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://caricom.org/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "AE_UAE_LEGISLATION",
+      "name": "UAE Official Legislation Portal",
+      "region": "Middle East",
+      "jurisdiction": "United Arab Emirates",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Federal Constitution, Federal Decree-Laws, Cabinet Resolutions (Arabic & English)",
+      "source_url": "https://uaelegislation.gov.ae/",
+      "documentation_url": "https://uaelegislation.gov.ae/en",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "ar",
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://uaelegislation.gov.ae/en",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "IL_KNESSET_NLD",
+      "name": "Israel Knesset National Legislation Database",
+      "region": "Middle East",
+      "jurisdiction": "Israel",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Basic Laws, Knesset primary statutes, bills, legislative amendment history",
+      "source_url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawHome.aspx",
+      "documentation_url": "https://main.knesset.gov.il/EN/activity/Pages/Laws.aspx",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "he",
+          "ar",
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://main.knesset.gov.il/EN/activity/Pages/Laws.aspx",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "SA_BOE_LAWS",
+      "name": "Saudi Arabia Bureau of Experts at the Council of Ministers (Laws Portal)",
+      "region": "Middle East",
+      "jurisdiction": "Saudi Arabia",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Basic Law of Governance, Royal Decrees, Laws and Implementing Regulations",
+      "source_url": "https://laws.boe.gov.sa/",
+      "documentation_url": "https://laws.boe.gov.sa/BoeLaws/Laws/Folders/1",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "ar",
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://laws.boe.gov.sa/",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "AU_FRL",
+      "name": "Australia Federal Register of Legislation (FRL)",
+      "region": "Oceania",
+      "jurisdiction": "Australia (Commonwealth)",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Authoritative Commonwealth Acts, Legislative Instruments, Compilations, Bills",
+      "source_url": "https://www.legislation.gov.au/",
+      "documentation_url": "https://www.legislation.gov.au/content/whatisfrl",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified_register_tracks_compilations",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.legislation.gov.au/content/copyright",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "AU_AUSTLII",
+      "name": "Australasian Legal Information Institute (AustLII)",
+      "region": "Oceania",
+      "jurisdiction": "Australia and New Zealand",
+      "publisher_kind": "Nonprofit legal-data aggregator",
+      "corpus_focus": "Commonwealth, state, and territory case law, tribunals, legislation, treaties (strict automated-access/robots policy requires review before probing)",
+      "source_url": "https://www.austlii.edu.au/",
+      "documentation_url": "https://www.austlii.edu.au/about.html",
+      "priority": "P2",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en"
+        ],
+        "history_mode": "unverified",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified_check_robots_and_terms_first",
+        "license_url": "https://www.austlii.edu.au/austlii/copyright.html",
+        "tested_doc_types": []
+      }
+    },
+    {
+      "source_id": "NZ_PCO_LEGISLATION",
+      "name": "New Zealand Legislation (Parliamentary Counsel Office)",
+      "region": "Oceania",
+      "jurisdiction": "New Zealand",
+      "publisher_kind": "Official government",
+      "corpus_focus": "Official Acts, Secondary Legislation, Bills, Supplementary Order Papers, point-in-time versions",
+      "source_url": "https://www.legislation.govt.nz/",
+      "documentation_url": "https://www.legislation.govt.nz/subscribe/",
+      "priority": "P1",
+      "seed_source": false,
+      "lifecycle_status": "discovered",
+      "probe_date": null,
+      "capabilities": {
+        "search": "unverified",
+        "metadata": "unverified",
+        "full_text": "unverified",
+        "anchors": "unverified",
+        "languages": [
+          "en",
+          "mi"
+        ],
+        "history_mode": "unverified_pco_publishes_historical_versions",
+        "status_field": "unverified",
+        "citations": "unverified",
+        "auth": "unverified",
+        "license_url": "https://www.legislation.govt.nz/copyright.aspx",
+        "tested_doc_types": []
+      }
+    }
+  ]
+}

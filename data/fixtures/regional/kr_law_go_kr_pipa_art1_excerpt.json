@@ -1,0 +1,27 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "KR_MOLEG_KLRI",
+  "source_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&efYd=20260911&ancYnChk=0",
+  "final_url": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&efYd=20260911&ancYnChk=0",
+  "retrieved_at_utc": "2026-12-20T06:41:26Z",
+  "http_status": 200,
+  "content_type": "text/html;charset=UTF-8",
+  "raw_payload_byte_length": 500153,
+  "raw_payload_sha256": "d54137ce19b30b081defc438e0274a7c5f4f89c616f52f96a570be736c89b6da",
+  "extraction_method": "html_text_excerpt",
+  "text_normalization": "HTML tags stripped, entities decoded, NBSP->space, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "law_name_ko": "개인정보 보호법",
+  "lsiSeq": "283839",
+  "effective_date_param": "20260911",
+  "version_header": [
+    "[시행 2026. 9. 11.]",
+    "[법률 제21445호, 2026. 3. 10., 일부개정]"
+  ],
+  "provisions": [
+    {
+      "label": "제1조",
+      "text": "제1조(목적) 이 법은 개인정보의 처리 및 보호에 관한 사항을 정함으로써 개인의 자유와 권리를 보호하고, 나아가 개인의 존엄과 가치를 구현함을 목적으로 한다. <개정 2014. 3. 24.>"
+    }
+  ]
+}

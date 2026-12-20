@@ -1,0 +1,371 @@
+{
+  "manifest_schema_version": "1.0.0",
+  "min_mcp_version": "0.1.0",
+  "corpus_release": "2026.12.20-r1",
+  "corpus_epoch": 1,
+  "generated_utc": "2026-12-20T00:00:00Z",
+  "origin_id": "global-legal-mcp-static",
+  "index": {
+    "path": "index/lightweight-index.json",
+    "sha256": "8340ce2b410f2d562e146a8935a07548293057d8729707cc5afe437efbfe5a8a",
+    "byte_length": 2329644
+  },
+  "packs": [
+    {
+      "path": "packs/ar-national.pack.json",
+      "sha256": "0db41eda0358810c4e6a15cba884152194505949adfde631069f8e38116808e3",
+      "byte_length": 1569,
+      "pack_id": "ar-national",
+      "jurisdiction_id": "ar-national",
+      "source_ids": [
+        "AR_INFOLEG"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_29df55221852b2a08166": "f3774901b46ff43aee9d9956c4004c77ecec629f318bf940474f0b2547653ae5"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/au-commonwealth.pack.json",
+      "sha256": "712cf3f98970b7bb69aadc76a6737d44fa87a0daa5fd46c52c075b297185a670",
+      "byte_length": 939,
+      "pack_id": "au-commonwealth",
+      "jurisdiction_id": "au-commonwealth",
+      "source_ids": [
+        "AU_FRL"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_acc7e97f8d83d5a99178": "45e1bb476631194eb3545bdf55a3088a376aa7ccbdd402dc1b346496d5441ace"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/br-federal.pack.json",
+      "sha256": "0da6eb3de76031d6ad779e8c5f7a8e5d4ecfbb021a518ed41eba6dedc905fa9a",
+      "byte_length": 1679,
+      "pack_id": "br-federal",
+      "jurisdiction_id": "br-federal",
+      "source_ids": [
+        "BR_PLANALTO_LEXML"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_10755ee41d5eea939682": "5e829a358a479e75fe6e79b0f5ac859defb0fe84235cdbe39a6bcdf359d6f27b"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/ch-federal.pack.json",
+      "sha256": "46cb802a11149ba55dbbea977b38cb419a839c66abb522db398f0b72e2d36eb9",
+      "byte_length": 20493,
+      "pack_id": "ch-federal",
+      "jurisdiction_id": "ch-federal",
+      "source_ids": [
+        "CH_FEDLEX"
+      ],
+      "works_count": 1,
+      "fragments_count": 34,
+      "work_version_digests": {
+        "work_b18ecd5e85f1468ca64b": "bc6b5e6c88c08db5b1ba8a71ba7af6ef88616da516ad9d9d3305f8911b59d400"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/cl-national.pack.json",
+      "sha256": "919d9e3968aa9e118b717d3dded39504d9b0f9a2da2240553ece25963acc97c9",
+      "byte_length": 2026,
+      "pack_id": "cl-national",
+      "jurisdiction_id": "cl-national",
+      "source_ids": [
+        "CL_BCN_LEYCHILE"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_4130c0d6285e18c0a442": "7abeccd2b13c50045d2b3ec06c705a29373946af87dfd21d89cb310a9c46c28a"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/cn-mainland.pack.json",
+      "sha256": "6d486ebdb6c4ed5285904793b699878813b72bd9a722abe9864b13b63153bef6",
+      "byte_length": 1020475,
+      "pack_id": "cn-mainland",
+      "jurisdiction_id": "cn-mainland",
+      "source_ids": [
+        "CN_GOV_POLICY",
+        "CN_MOJ_REGULATIONS",
+        "CN_NPC",
+        "CN_SPC_GUIDING_CASES",
+        "CN_SPC_INTERPRETATIONS"
+      ],
+      "works_count": 8,
+      "fragments_count": 1315,
+      "work_version_digests": {
+        "work_015e59c053c2a49e7a4c": "486fdbb4a22815b0034ffcfb3cf1b046de9873cb72f069fdeaad23ae890cc088",
+        "work_4bdf92373b0a921b69ac": "8d73a981423799893651566aac14a0a2f548e0b3104da962abe371b9ce16660a",
+        "work_5a3888dbc78d4f8f4d64": "09001426cf2c3f5c0321cdb300354444ffe0cdb50791cfecc27290667812cf9f",
+        "work_b01474a3943dbcbc389e": "6c9afee0b43edc21b020b952da4396e3a85770236abb4ddd937bd481a92d6e02",
+        "work_b42e9d7eff7629de45a7": "6b135e011a11aac231e07e461953da81fb5155f969a86f103c49b653f011982b",
+        "work_d397c6a987d3609cb8fe": "05bbc7d948076dccfa33c16d1671d960239b7e99d2b963d383a23dc8dd6ad2ac",
+        "work_e8651f4479f4d87d1a6d": "93f11f885d06a6cd0d13a52c36595fc76d03b4ff1310837a308bb8a0358b4d75",
+        "work_ead097632e74f5cec6be": "991285e8efe3d9431e387d0988d0e0bf92e8b2b647ff8a2e712d7a2abc7659e9"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/de-federal.pack.json",
+      "sha256": "4040203067d196b20bbbaa98858126b9f0029bd17109117029cb95067c3b604d",
+      "byte_length": 30581,
+      "pack_id": "de-federal",
+      "jurisdiction_id": "de-federal",
+      "source_ids": [
+        "DE_GII"
+      ],
+      "works_count": 1,
+      "fragments_count": 22,
+      "work_version_digests": {
+        "work_309953bceecae6b2c481": "063c32c141fbb47c25f09f5319395e91efb5754905564bba2105eac2af00f0b3"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/eu-union.pack.json",
+      "sha256": "580e99126e32e8ca6fb0392e926517f211fffe54855fe66e7d462400ad337219",
+      "byte_length": 2814,
+      "pack_id": "eu-union",
+      "jurisdiction_id": "eu-union",
+      "source_ids": [
+        "EU_EURLEX_CELLAR"
+      ],
+      "works_count": 1,
+      "fragments_count": 3,
+      "work_version_digests": {
+        "work_5b0f2edff17c863ed714": "2d831aeef9fcfa3f82b6463bd00e843b498d9b7f5e4d0ba69893c301bcd9b863"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/global-scholarship.pack.json",
+      "sha256": "385084384eb07c292a4c87d352d73f720f2572e8179c02dcaf09318c533431d8",
+      "byte_length": 11280,
+      "pack_id": "global-scholarship",
+      "jurisdiction_id": "global-scholarship",
+      "source_ids": [
+        "GLOBAL_CROSSREF",
+        "GLOBAL_OPENALEX"
+      ],
+      "works_count": 9,
+      "fragments_count": 9,
+      "work_version_digests": {
+        "work_239357892c62d5441176": "d16f965e04bb2489354d2787887c1af363e987f024371d4498213afd6ab237f3",
+        "work_3d391f9363968b2f202c": "2b96cc6d0ea3c41645d1c7b392ad3a289978cf580f93289924b7194c452b2747",
+        "work_48b914a22938f7bde206": "632e6a75c3d741fcf7e19b149da3d4df60db5650f2f21c0759f11557c514e3b0",
+        "work_7141270d2b4e81182761": "e2f5a301973220bd9fc5cfed2cdbd886da39febadcdffb3099b46e23389f5825",
+        "work_7a13bdd95412a1b94366": "16924358ebed2e2aa9fb53791880bf87d7713debe2fc214ca5be1f56cf0c70dc",
+        "work_abc33b7f9224b4c1faa4": "c607b1facfe511b6474714665b7240a6197e8bfa4100d33278fffc921e235c62",
+        "work_abfcf1638ce10d520001": "c049cf9d04b0f926c9e9fb1d36eca3e5079ba1d9fd45f30c5df665492f322239",
+        "work_bd28a829b79af1d1c90b": "6d658fd9cbbc8d79911909fef44e1b0cd9947d80a250be4d3a51ed0b332b7a68",
+        "work_d1da62da42df050f44e4": "551403e148fe88092310a116e864ed0db72174b6483bf9a746faba97ba69a98d"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/il-national.pack.json",
+      "sha256": "af4d0e9b48f111fb327ea47f57b3f1d8c3d6fd0afe573d63fd4f91a50db59168",
+      "byte_length": 1037,
+      "pack_id": "il-national",
+      "jurisdiction_id": "il-national",
+      "source_ids": [
+        "IL_KNESSET_NLD"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_02c96e4578a1cdb71e1c": "6147844e7e80c780ed24d6b30504b2a2568b8c555691a6cd0aec542a2ff6ce03"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/in-national.pack.json",
+      "sha256": "89fed77f197030081ed1d9139ad599512d775b983a8ce3c7390645182afa60ab",
+      "byte_length": 1797,
+      "pack_id": "in-national",
+      "jurisdiction_id": "in-national",
+      "source_ids": [
+        "IN_INDIACODE"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_f1b6cdcd206f212c95b9": "91a438b380bb081c42a4fe9722f00ca115338fc671612e6ae3b48cd2ccfe5470"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/int-icj.pack.json",
+      "sha256": "062945502431d6ff2fa1a9b22fab8c8853e9f8626428df8a91ebebc2d75d35a8",
+      "byte_length": 1110,
+      "pack_id": "int-icj",
+      "jurisdiction_id": "int-icj",
+      "source_ids": [
+        "INT_ICJ"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_38a3960f46a71dca9ef7": "a268851892662a9a365dc0c0002a675a485fd66ade33f74378b052153e32c185"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/int-un-treaties.pack.json",
+      "sha256": "dc70e17ed0ddfdff3a603441aaa1ba9760ee14ddbe97e4dbd476f547232debb4",
+      "byte_length": 2456,
+      "pack_id": "int-un-treaties",
+      "jurisdiction_id": "int-un-treaties",
+      "source_ids": [
+        "INT_UNTC"
+      ],
+      "works_count": 1,
+      "fragments_count": 2,
+      "work_version_digests": {
+        "work_86ced8792a13f2ecdc6c": "4a2a98eb0b7975416dc13f37b42e95152a9c1bd1b718a1920317af06c23ed24b"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/jp-national.pack.json",
+      "sha256": "5434082a15c3f55f572d3262cf50567884168c2e9eb388fa1e61ace61e6e3602",
+      "byte_length": 14621,
+      "pack_id": "jp-national",
+      "jurisdiction_id": "jp-national",
+      "source_ids": [
+        "JP_EGOV"
+      ],
+      "works_count": 2,
+      "fragments_count": 16,
+      "work_version_digests": {
+        "work_265731868e67f08b762d": "477282352a6a5db1e9e27595e9717b805fd319608131154d27738c8bc0db5554",
+        "work_c0ffd15983b40f60cacd": "35d661fbf8426109f90a92101152856eeb962e9e5f8479495990114512708b80"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/kr-national.pack.json",
+      "sha256": "1233852a9cf7a86805ad625b9d699102410e927a8cf8db21513b99466e3916b8",
+      "byte_length": 1041,
+      "pack_id": "kr-national",
+      "jurisdiction_id": "kr-national",
+      "source_ids": [
+        "KR_MOLEG_KLRI"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_1164bece526952efea20": "cc54cc14b48b9b722b988290a34996233c3a9e72bf36371aa0c25e1f96c0811d"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/mx-federal.pack.json",
+      "sha256": "b266f17a8fc45cac84f878ab3e7698988858b8d437bee7c67d74185ba9f79f95",
+      "byte_length": 1051,
+      "pack_id": "mx-federal",
+      "jurisdiction_id": "mx-federal",
+      "source_ids": [
+        "MX_DIPUTADOS_DOF"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_030f48d1b0d2a6fba752": "f5694c54551e07ae7f6219d80f4560b3fa47e0ff4a72efd301ec63d8a6288bef"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/ng-national.pack.json",
+      "sha256": "4ce50da94c5b22e0651f3506593cd1ecb1e6f5bfb85f21de1c29970338d4f9f8",
+      "byte_length": 7799,
+      "pack_id": "ng-national",
+      "jurisdiction_id": "ng-national",
+      "source_ids": [
+        "NG_PLAC_GAZETTES"
+      ],
+      "works_count": 1,
+      "fragments_count": 6,
+      "work_version_digests": {
+        "work_126b2ae5e49f4f4aa04c": "280074c51e74170c8848dee765dda3d1cc9ab9ee5273a042834e60d55146930a"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/uk-national.pack.json",
+      "sha256": "8dea7df277a448a6bc5650dbc11a9169a04a0821ca28b76cef26ac3e2550bad8",
+      "byte_length": 4905,
+      "pack_id": "uk-national",
+      "jurisdiction_id": "uk-national",
+      "source_ids": [
+        "UK_LEGISLATION"
+      ],
+      "works_count": 2,
+      "fragments_count": 4,
+      "work_version_digests": {
+        "work_443053a6ab47ecedb937": "26a8e125e707ab792dfb62e6e1dc9d8f6bc68d36ad278f3823074ec9403ed4f3",
+        "work_7f8e09748fa3eb55fe0e": "dbb28d8fecf9e7f54a47aa695da2921716e729778764c0901a40fb25acb656ec"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/us-all.pack.json",
+      "sha256": "62b850d894797dab16e85271eee4576695c809b89144d0f3cfe8fa8da3a01fb8",
+      "byte_length": 2062,
+      "pack_id": "us-all",
+      "jurisdiction_id": "us-all",
+      "source_ids": [
+        "US_COURTLISTENER"
+      ],
+      "works_count": 1,
+      "fragments_count": 1,
+      "work_version_digests": {
+        "work_a5db21d8227e59fce39a": "61bcea3b0f15f95b3e3cc1468a9f1f781a34a5c8ce04c7c5e35347e6fbf9bf72"
+      },
+      "stale_after_days": 30
+    },
+    {
+      "path": "packs/us-federal.pack.json",
+      "sha256": "2f895da07e43a478f8f3dc22ea0161924659e7548c4de5b8348a3d8461b729a2",
+      "byte_length": 5274,
+      "pack_id": "us-federal",
+      "jurisdiction_id": "us-federal",
+      "source_ids": [
+        "US_ECFR",
+        "US_GOVINFO"
+      ],
+      "works_count": 2,
+      "fragments_count": 6,
+      "work_version_digests": {
+        "work_b0cb2232b8542e88d684": "3a8786e1555c2e5ce9008d33482736e3d9836426f2c1fa33c10bf783aa1482cb",
+        "work_d37e2f0c21a66a7848e7": "447f95a88aa754652a95f4e60e017c278d2366d5e41f90d77cc9dc9fc41e34d8"
+      },
+      "stale_after_days": 30
+    }
+  ],
+  "stats": {
+    "jurisdictions": 33,
+    "sources": 41,
+    "works": 38,
+    "versions": 85,
+    "renditions": 65,
+    "fragments": 1427,
+    "total_full_text_bytes": 389995,
+    "lightweight_index_bytes": 2329644,
+    "objects_count": 1407
+  },
+  "manifest_sha256": "54cd7eaf44fcb909266ad2229178f5e02f4c0f6cd93606f840ce9e48bb320bda"
+}

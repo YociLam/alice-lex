@@ -1,0 +1,96 @@
+<Legislation xmlns="http://www.legislation.gov.uk/namespaces/legislation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12" NumberOfProvisions="1104" xsi:schemaLocation="http://www.legislation.gov.uk/namespaces/legislation http://www.legislation.gov.uk/schema/legislation.xsd" SchemaVersion="1.0"><ukm:Metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dct="http://purl.org/dc/terms/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ukm="http://www.legislation.gov.uk/namespaces/metadata">
+					<dc:identifier>http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted</dc:identifier><dc:title>Data Protection Act 2018</dc:title><dc:language>en</dc:language><dc:publisher>King's Printer of Acts of Parliament</dc:publisher><dc:modified>2024-03-26</dc:modified>
+					
+					<atom:link rel="self" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.xml" type="application/xml"/><atom:link rel="http://www.legislation.gov.uk/def/navigation/resources" href="http://www.legislation.gov.uk/ukpga/2018/12/resources" title="More Resources"/>
+					
+					<atom:link rel="http://www.legislation.gov.uk/def/navigation/notes" href="http://www.legislation.gov.uk/ukpga/2018/12/notes" title="Explanatory Notes"/><atom:link rel="http://www.legislation.gov.uk/def/navigation/notes/toc" href="http://www.legislation.gov.uk/ukpga/2018/12/notes/contents" title="Explanatory Notes Table of Contents"/>
+					
+					<atom:link rel="http://www.legislation.gov.uk/def/navigation/act" href="http://www.legislation.gov.uk/ukpga/2018/12/enacted" title="whole act"/><atom:link rel="http://www.legislation.gov.uk/def/navigation/introduction" href="http://www.legislation.gov.uk/ukpga/2018/12/introduction/enacted" title="introduction"/>
+					<atom:link rel="http://www.legislation.gov.uk/def/navigation/body" href="http://www.legislation.gov.uk/ukpga/2018/12/body/enacted" title="body"/>
+					<atom:link rel="http://www.legislation.gov.uk/def/navigation/schedules" href="http://www.legislation.gov.uk/ukpga/2018/12/schedules/enacted" title="schedules"/>
+					
+										
+					
+					
+					
+					<atom:link rel="alternate" type="application/rdf+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.rdf" title="RDF/XML"/><atom:link rel="alternate" type="application/akn+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.akn" title="AKN"/><atom:link rel="alternate" type="application/xhtml+xml" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.xht" title="HTML snippet"/><atom:link rel="alternate" type="text/html" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.htm" title="Website (XHTML) Default View"/><atom:link rel="alternate" type="text/csv" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.csv" title="CSV"/><atom:link rel="alternate" type="application/pdf" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.pdf" title="PDF"/>
+					<atom:link rel="alternate" type="application/akn+xhtml" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.html" title="HTML5 snippet"/>
+
+					
+					<atom:link rel="http://purl.org/dc/terms/tableOfContents" hreflang="en" href="http://www.legislation.gov.uk/ukpga/2018/12/contents/enacted" title="Table of Contents"/>
+					
+					<atom:link rel="http://purl.org/dc/terms/hasVersion" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/2018-05-23" title="2018-05-23"/><atom:link rel="http://purl.org/dc/terms/hasVersion" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/2020-12-31" title="2020-12-31"/><atom:link rel="http://purl.org/dc/terms/hasVersion" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/2025-11-17" title="2025-11-17"/><atom:link rel="http://purl.org/dc/terms/hasVersion" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1/2026-09-30" title="2026-09-30"/><atom:link rel="http://purl.org/dc/terms/hasVersion" href="http://www.legislation.gov.uk/ukpga/2018/12/section/1" title="current"/>
+					
+					<atom:link rel="up" href="http://www.legislation.gov.uk/ukpga/2018/12/enacted" title="Entire legislation"/><atom:link rel="prev" href="http://www.legislation.gov.uk/ukpga/2018/12/introduction/enacted" title="Introduction; Introduction"/><atom:link rel="prevInForce" href="http://www.legislation.gov.uk/ukpga/2018/12/introduction/enacted" title="Introduction; Introduction"/><atom:link rel="next" href="http://www.legislation.gov.uk/ukpga/2018/12/section/2/enacted" title="Provision; Section 2"/><atom:link rel="nextInForce" href="http://www.legislation.gov.uk/ukpga/2018/12/section/2/enacted" title="Provision; Section 2"/>
+					<ukm:PrimaryMetadata><ukm:DocumentClassification>
+<ukm:DocumentCategory Value="primary"/>
+<ukm:DocumentMainType Value="UnitedKingdomPublicGeneralAct"/>
+<ukm:DocumentStatus Value="final"/>
+</ukm:DocumentClassification><ukm:Year Value="2018"/><ukm:Number Value="12"/><ukm:EnactmentDate Date="2018-05-23"/><ukm:ISBN Value="9780105700128"/><ukm:UnappliedEffects><ukm:UnappliedEffect Comments="NB: conditional amendment: if 2025 c 18, s. 103 is fully brought into force before s. 119 is fully brought into force, this amendment has no effect - if so, set to N with Note Editor: please note there are two possible substitutions - for “Commissioner”, and “Commissioner's”, please check for both when applying the amendments" Modified="2026-09-25T14:19:14Z" Row="202" AffectingNumber="386" AffectingYear="2026" AffectedProvisions="s. 26(2)(f)(ai)" URI="http://www.legislation.gov.uk/id/effect/key-b8c9701f301613eea48627a77aa1d082" EffectId="key-b8c9701f301613eea48627a77aa1d082" RequiresApplied="false" AffectedYear="2018" AffectedURI="http://www.legislation.gov.uk/id/ukpga/2018/12" Type="word substituted" AffectingEffectsExtent="S+A+M+E+A+S+A+F+F+E+C+T+E+D" AffectingClass="UnitedKingdomStatutoryInstrument" AffectingProvisions="Sch. 2 para. 23(2)(3)" Notes="This amendment not applied to legislation.gov.uk. 2025 c. 18, s. 103 was fully brought into force before s. 119 is fully brought into force, see reg. 1(4)." AffectedNumber="12" AffectingURI="http://www.legislation.gov.uk/id/uksi/2026/386" AffectedClass="UnitedKingdomPublicGeneralAct"><ukm:AffectedTitle>Data Protection Act 2018</ukm:AffectedTitle><ukm:AffectedProvisions><ukm:Section Ref="section-26-2-f" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/26/2/f">s. 26(2)(f)</ukm:Section><ukm:Section Ref="section-26-2-ai" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/26/2/ai" FoundRef="section-26">(ai)</ukm:Section></ukm:AffectedProvisions><ukm:AffectingTitle>The Data (Use and Access) Act 2025 (Consequential Amendments and Transitional Provision) Regulations 2026</ukm:AffectingTitle><ukm:AffectingProvisions><ukm:Section Ref="schedule-2" URI="http://www.legislation.gov.uk/id/uksi/2026/386/schedule/2">Sch. 2 </ukm:Section><ukm:Section Ref="schedule-2-paragraph-23-2" URI="http://www.legislation.gov.uk/id/uksi/2026/386/schedule/2/paragraph/23/2">para. 23(2)</ukm:Section><ukm:Section Ref="schedule-2-paragraph-23-3" URI="http://www.legislation.gov.uk/id/uksi/2026/386/schedule/2/paragraph/23/3">(3)</ukm:Section></ukm:AffectingProvisions><ukm:Savings><ukm:Section Ref="regulation-1-4" URI="http://www.legislation.gov.uk/id/uksi/2026/386/regulation/1/4">reg. 1(4)</ukm:Section></ukm:Savings><ukm:CommencementAuthority><ukm:Section Ref="regulation-1-2" URI="http://www.legislation.gov.uk/id/uksi/2026/386/regulation/1/2">reg. 1(2)</ukm:Section></ukm:CommencementAuthority><ukm:InForceDates><ukm:InForce Prospective="true" Qualification=""/></ukm:InForceDates></ukm:UnappliedEffect><ukm:UnappliedEffect Type="inserted" Created="2026-12-10T11:17:32Z" AffectedURI="http://www.legislation.gov.uk/id/ukpga/2018/12" AffectingYear="2026" AffectedClass="UnitedKingdomPublicGeneralAct" AffectingEffectsExtent="E+W+S+N.I." AffectedProvisions="Sch. 7 para. 20A" AffectingProvisions="reg. 2" RequiresApplied="true" AffectingURI="http://www.legislation.gov.uk/id/uksi/2026/1291" AffectingClass="UnitedKingdomStatutoryInstrument" AffectingNumber="1291" Row="5" AffectedNumber="12" URI="http://www.legislation.gov.uk/id/effect/uksi-2026-1291-f4zjrip6-5" EffectId="key-cfd243ca17ab11d4e368522d09e85214" AffectedYear="2018"><ukm:AffectedTitle>Data Protection Act 2018</ukm:AffectedTitle><ukm:AffectedProvisions><ukm:Section Ref="schedule-7" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/schedule/7">Sch. 7 </ukm:Section><ukm:Section Ref="schedule-7-paragraph-20A" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/schedule/7/paragraph/20A" FoundRef="schedule-7">para. 20A</ukm:Section></ukm:AffectedProvisions><ukm:AffectingTitle>The Data Protection Act 2018 (Competent Authorities) Regulations 2026</ukm:AffectingTitle><ukm:AffectingProvisions><ukm:Section Ref="regulation-2" URI="http://www.legislation.gov.uk/id/uksi/2026/1291/regulation/2">reg. 2</ukm:Section></ukm:AffectingProvisions><ukm:CommencementAuthority><ukm:Section Ref="regulation-1-2" URI="http://www.legislation.gov.uk/id/uksi/2026/1291/regulation/1/2">reg. 1(2)</ukm:Section></ukm:CommencementAuthority><ukm:InForceDates><ukm:InForce Applied="false" Date="2026-12-28" Qualification="wholly in force"/></ukm:InForceDates></ukm:UnappliedEffect><ukm:UnappliedEffect AffectedNumber="12" AffectedURI="http://www.legislation.gov.uk/id/ukpga/2018/12" AffectedYear="2018" AffectingNumber="18" Type="added" RequiresApplied="true" URI="http://www.legislation.gov.uk/id/effect/key-45b383b20d73517d1742bc35c1da4b61" Modified="2026-02-06T16:20:16Z" AffectedProvisions="Sch. 3 para. 8(1)(y)" AffectingURI="http://www.legislation.gov.uk/id/nia/2022/18" AffectedClass="UnitedKingdomPublicGeneralAct" AffectingEffectsExtent="N.I." AffectingProvisions="Sch. 3 para. 78(3)" AffectingYear="2022" EffectId="key-45b383b20d73517d1742bc35c1da4b61" Row="1100" AffectingClass="NorthernIrelandAct"><ukm:AffectedTitle>Data Protection Act 2018</ukm:AffectedTitle><ukm:AffectedProvisions><ukm:Section Ref="schedule-3" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/schedule/3">Sch. 3 </ukm:Section><ukm:Section Ref="schedule-3-paragraph-8-1-y" URI="http://www.legislation.gov.uk/id/ukpga/2018/12/schedule/3/paragraph/8/1/y" FoundRef="schedule-3-paragraph-8">para. 8(1)(y)</ukm:Section></ukm:AffectedProvisions><ukm:AffectingTitle>Adoption and Children Act (Northern Ireland) 2022</ukm:AffectingTitle><ukm:AffectingProvisions><ukm:Section Ref="schedule-3" URI="http://www.legislation.gov.uk/id/nia/2022/18/schedule/3">Sch. 3 </ukm:Section><ukm:Section Ref="schedule-3-paragraph-78-3" URI="http://www.legislation.gov.uk/id/nia/2022/18/schedule/3/paragraph/78/3">para. 78(3)</ukm:Section></ukm:AffectingProvisions><ukm:CommencementAuthority><ukm:Section Ref="section-160-1" URI="http://www.legislation.gov.uk/id/nia/2022/18/section/160/1">s. 160(1)</ukm:Section></ukm:CommencementAuthority><ukm:InForceDates><ukm:InForce Applied="false" Prospective="true" Qualification=""/></ukm:InForceDates></ukm:UnappliedEffect></ukm:UnappliedEffects></ukm:PrimaryMetadata>
+					
+
+                    
+									<ukm:Notes><ukm:Note IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/notes"/><ukm:Alternatives><ukm:Alternative URI="http://www.legislation.gov.uk/ukpga/2018/12/pdfs/ukpgaen_20180012_en.pdf" Date="2022-01-13" Title="Explanatory Note" Size="1240195"/></ukm:Alternatives>       
+								</ukm:Notes> 
+					<ukm:CorrectionSlips><ukm:CorrectionSlip URI="http://www.legislation.gov.uk/ukpga/2018/12/pdfs/ukpgacs_20180012_en_001.pdf" Date="2019-08-19" Title="Correction Slip 1" Size="101314"/></ukm:CorrectionSlips><ukm:Alternatives><ukm:Alternative URI="http://www.legislation.gov.uk/ukpga/2018/12/pdfs/ukpga_20180012_en.pdf" Date="2018-05-24" Size="3060320"/></ukm:Alternatives>
+					
+					<ukm:Statistics>
+									<ukm:TotalParagraphs Value="1105"/>
+									<ukm:BodyParagraphs Value="218"/>
+									<ukm:ScheduleParagraphs Value="887"/>
+									<ukm:AttachmentParagraphs Value="0"/>
+									<ukm:TotalImages Value="0"/>
+								</ukm:Statistics>
+				</ukm:Metadata><Primary><Body DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/body/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/body" NumberOfProvisions="218" NumberFormat="default"><Part DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/part/1/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/part/1" NumberOfProvisions="3" id="part-1"><Number>PART 1</Number><Title>Preliminary</Title><P1group><Title>Overview</Title><P1 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1" id="section-1">
+<Pnumber>1</Pnumber>
+<P1para>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/1/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/1" id="section-1-1">
+<Pnumber>1</Pnumber>
+<P2para>
+<Text>This Act makes provision about the processing of personal data.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/2/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/2" id="section-1-2">
+<Pnumber>2</Pnumber>
+<P2para>
+<Text>Most processing of personal data is subject to the GDPR.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/3/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/3" id="section-1-3">
+<Pnumber>3</Pnumber>
+<P2para>
+<Text>Part 2 supplements the GDPR (see Chapter 2) and applies a broadly equivalent regime to certain types of processing to which the GDPR does not apply (see Chapter 3).</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/4/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/4" id="section-1-4">
+<Pnumber>4</Pnumber>
+<P2para>
+<Text>Part 3 makes provision about the processing of personal data by competent authorities for law enforcement purposes and implements the Law Enforcement Directive.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/5/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/5" id="section-1-5">
+<Pnumber>5</Pnumber>
+<P2para>
+<Text>Part 4 makes provision about the processing of personal data by the intelligence services.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/6/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/6" id="section-1-6">
+<Pnumber>6</Pnumber>
+<P2para>
+<Text>Part 5 makes provision about the Information Commissioner.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/7/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/7" id="section-1-7">
+<Pnumber>7</Pnumber>
+<P2para>
+<Text>Part 6 makes provision about the enforcement of the data protection legislation.</Text>
+</P2para>
+</P2>
+<P2 DocumentURI="http://www.legislation.gov.uk/ukpga/2018/12/section/1/8/enacted" IdURI="http://www.legislation.gov.uk/id/ukpga/2018/12/section/1/8" id="section-1-8">
+<Pnumber>8</Pnumber>
+<P2para>
+<Text>Part 7 makes supplementary provision, including provision about the application of this Act to the Crown and to Parliament.</Text>
+</P2para>
+</P2>
+</P1para>
+</P1></P1group></Part></Body></Primary></Legislation>

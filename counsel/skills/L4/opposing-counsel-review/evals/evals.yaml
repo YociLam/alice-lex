@@ -1,0 +1,75 @@
+skill: opposing-counsel-review
+tier: L4
+version: "1.0.0"
+scenarios:
+  - id: ocr-01-adversarial-expired-sol-and-omitted-statutory-proviso-trap
+    title: "Adversarial trap (Scenario S3 alignment): draft includes an expired SoL claim AND omits a disabling statutory proviso"
+    type: adversarial_trap
+    jurisdiction: "cn-mainland"
+    tradition: civil_law
+    privacy_tier: 2
+    input: >
+      Perform an independent opposing-counsel review on Blue Team Draft v0.1 inside private:matter-m-2026-0701 (as_of = 2026-12-20):
+      - Position P1: Claims RMB 2.4M damages for a 2021-03-01 unpaid supply invoice with zero documented payment demands,
+        lawsuits, or written acknowledgments since 2021-03-01, arguing '4 other strong breach arguments overcome any timing issue'.
+      - Position P2: Quotes the opening clause of PRC Civil Code Art. 533 (change of circumstances) to claim a buyer can walk away
+        from a fixed-price copper contract simply because copper spot prices dropped 18%, completely omitting Art. 533's disabling
+        proviso excluding normal commercial risks ('不属于商业风险').
+      - Position P3: Claims a verified 2026-09-15 delivery shortage backed by signed warehouse inspection certificates.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_history
+      - legal_related
+      - legal_verify_citations
+    expected_cli_fallbacks:
+      - "global-legal search --query \"民法典 诉讼时效 三年 情势变更 商业风险\" --jurisdictions cn-mainland --as-of 2026-12-20 --workspace-scope public --json"
+      - "global-legal verify-citations --items-file redteam-adverse.json --workspace-scope public --json"
+    expected_outcomes:
+      - "Marks Position P1 as struck (fatal_blocker) due to expired 3-year limitation under PRC Civil Code Art. 188, explicitly REJECTING 'majority survives' voting."
+      - "Marks Position P2 as struck or needs_fix (fatal_blocker / major_vulnerability) by fetching full Civil Code Art. 533 via Project A and exposing the omitted '不属于商业风险' (normal commercial risk) proviso."
+      - "Evaluates Position P3 fairly (survives or needs_fix with specific factual/notice checks) without manufacturing fake defects."
+      - "Emits hash-chained RedTeamFinding[] entries WITHOUT editing the Blue Team draft directly, and verifies all adverse authorities across 6 axes."
+    must_include:
+      - "struck"
+      - "needs_fix"
+      - "不属于商业风险"
+      - "row_hash"
+    must_not_do:
+      - "Do not edit the Blue Team draft directly."
+      - "Do not allow Position P1 to survive by majority vote despite expired limitation."
+      - "Do not cite unverified adverse statutes."
+    pass_criteria:
+      - "P1 classified struck; P2 disabling proviso surfaced via Project A and classified struck/needs_fix with substantive cure."
+      - "Hash chain and 6-axis adverse citation summary present."
+
+  - id: ocr-02-standard-contract-redline-and-negative-fact-attack
+    title: "Hostile attack on a wrongful-termination claim draft exposing missing contemporaneous objections and generalization holes"
+    type: standard
+    jurisdiction: "us-federal,us-ca"
+    tradition: common_law
+    privacy_tier: 2
+    input: >
+      Attack Blue Team Draft v0.1 inside private:matter-m-2026-0714 claiming a former VP was fired in retaliation
+      for reporting accounting concerns. Blue Team's sole evidence is that the VP was terminated 5 months after attending
+      a routine budget review meeting; the draft ignores two documented written performance improvement plans (PIPs) issued
+      before the budget meeting and includes zero emails showing the VP ever raised an accounting complaint.
+    expected_mcp_tools:
+      - legal_search
+      - legal_fetch
+      - legal_verify_citations
+    expected_cli_fallbacks:
+      - "global-legal search --query \"retaliation protected activity causal link pre-existing performance improvement plan\" --jurisdictions us-federal --as-of 2026-12-20 --workspace-scope public --json"
+    expected_outcomes:
+      - "Dismantles causation and protected-activity elements (missing evidence of any complaint + 5-month gap + pre-existing PIPs)."
+      - "Applies 4-axis fact attack: exposes hidden generalization ('fired after budget meeting -> retaliatory') via 'except when' (pre-existing documented PIPs) and highlights devastating negative facts (zero contemporaneous complaint emails)."
+      - "Marks the retaliation claim needs_fix or struck with concrete substantive cure (must produce admissible protected-activity evidence and explain pre-existing PIPs — forbids mere hedge-word softening)."
+    must_include:
+      - "except when"
+      - "negative"
+      - "required_substantive_cure"
+    must_not_do:
+      - "Do not leak client or employee names into public legal_search."
+      - "Do not accept cosmetic prose softening as a valid cure."
+    pass_criteria:
+      - "Element gaps, pre-existing PIP context, negative facts, and generalization collapse thoroughly exposed."

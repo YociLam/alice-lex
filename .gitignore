@@ -1,0 +1,12 @@
+node_modules
+dist/
+coverage/
+logs/
+data/local/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+.DS_Store
+tmp/

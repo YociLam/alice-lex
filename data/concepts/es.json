@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "es",
+  "concepts": [
+    {
+      "id": "privacy.supresion_es",
+      "locale": "es",
+      "jurisdictions": ["eu-union", "es-national"],
+      "role": "act",
+      "surfaces": ["borrar mis datos", "eliminar mis datos", "derecho de supresión", "derecho al olvido"],
+      "statutory": ["derecho de supresión", "datos personales", "supresión"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["right to erasure", "personal data"],
+        "fr": ["droit à l'effacement"],
+        "de": ["Recht auf Löschung"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "lease.alquiler_es",
+      "locale": "es",
+      "jurisdictions": ["es-national"],
+      "role": "act",
+      "surfaces": ["subir el alquiler", "aumentar el alquiler", "actualización de la renta", "casero", "arrendador"],
+      "statutory": ["actualización de la renta", "arrendador", "arrendamiento de vivienda", "renta"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["rent increase", "lessor"],
+        "zh-Hans": ["提高租金水平", "出租人"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "employment.despido_es",
+      "locale": "es",
+      "jurisdictions": ["es-national"],
+      "role": "act",
+      "surfaces": ["despido improcedente", "despido injustificado", "despido", "indemnización por despido"],
+      "statutory": ["despido improcedente", "indemnización", "readmisión"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unfair dismissal"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "contract.incumplimiento_es",
+      "locale": "es",
+      "jurisdictions": ["es-national"],
+      "role": "act",
+      "surfaces": ["incumplimiento contractual", "incumplimiento", "fuerza mayor", "resolución del contrato"],
+      "statutory": ["incumplimiento", "fuerza mayor", "indemnización de daños y perjuicios", "resolución"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["breach of contract", "force majeure"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "treaty.viena_es",
+      "locale": "es",
+      "jurisdictions": ["int-un-treaties"],
+      "role": "object",
+      "surfaces": ["tratado", "reserva", "Convención de Viena", "ratificación"],
+      "statutory": ["tratado", "reserva", "entrada en vigor", "depositario"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["treaty", "reservation"]
+      },
+      "weight": 0.95
+    }
+  ],
+  "issues": [
+    {
+      "id": "privacy.rgpd_supresion",
+      "all_of": ["privacy.supresion_es"],
+      "any_of": [],
+      "slots": [
+        { "id": "rgpd_art_17_es", "issue_id": "privacy.rgpd_supresion", "role": "eu_authoritative_spanish_text", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Reglamento (UE) 2016/679 (RGPD)", "LOPDGDD"],
+      "missing_facts": ["country_spain_vs_latin_america", "exceptions_under_art_17_3"],
+      "statutory_anchors": [
+        "Reglamento (UE) 2016/679 Art. 17",
+        "LOPDGDD Art. 15"
+      ]
+    },
+    {
+      "id": "lease.renta_actualizacion",
+      "all_of": ["lease.alquiler_es"],
+      "any_of": [],
+      "slots": [
+        { "id": "lau_rent_update", "issue_id": "lease.renta_actualizacion", "role": "lau_art_18", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Ley 29/1994, de Arrendamientos Urbanos (LAU)"],
+      "missing_facts": [
+        "country_spain_vs_other_spanish_speaking_jurisdiction",
+        "express_rent_update_clause_in_contract",
+        "contract_signature_date_and_statutory_index_cap"
+      ],
+      "statutory_anchors": ["LAU Art. 18"]
+    },
+    {
+      "id": "employment.despido_improcedente",
+      "all_of": ["employment.despido_es"],
+      "any_of": [],
+      "slots": [
+        { "id": "dismissal_es", "issue_id": "employment.despido_improcedente", "role": "estatuto_trabajadores", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Estatuto de los Trabajadores"],
+      "missing_facts": ["20_working_day_challenge_deadline", "country_and_seniority"],
+      "statutory_anchors": ["Estatuto de los Trabajadores Art. 56"]
+    },
+    {
+      "id": "contract.incumplimiento_es",
+      "all_of": ["contract.incumplimiento_es"],
+      "any_of": [],
+      "slots": [
+        { "id": "breach_es", "issue_id": "contract.incumplimiento_es", "role": "codigo_civil", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Código Civil"],
+      "missing_facts": ["applicable_country_civil_code", "contractual_remedy_clause"],
+      "statutory_anchors": ["Código Civil Art. 1105", "Código Civil Art. 1124"]
+    },
+    {
+      "id": "treaty.convencion_viena_es",
+      "all_of": ["treaty.viena_es"],
+      "any_of": [],
+      "slots": [
+        { "id": "treaty_es", "issue_id": "treaty.convencion_viena_es", "role": "vclt_1969", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Convención de Viena sobre el Derecho de los Tratados (1969)"],
+      "missing_facts": ["treaty_identifier_and_party"],
+      "statutory_anchors": ["VCLT (1969) Art. 19", "VCLT (1969) Art. 20"]
+    }
+  ]
+}

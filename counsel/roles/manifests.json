@@ -1,0 +1,710 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Least-privilege role scope manifests for all 16 Global Legal Counsel virtual law firm roles.",
+  "roles": [
+    {
+      "role_id": "managing_partner",
+      "display_name": "Managing Partner",
+      "category": "governance",
+      "always_spawn": true,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": [
+        "intake_pending",
+        "conflict_blocked",
+        "active_research",
+        "active_drafting",
+        "red_team_review",
+        "ethics_qa_gate",
+        "awaiting_hitl_approval",
+        "approved_for_delivery",
+        "closed_archived"
+      ],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [],
+      "allowed_internal_actions": [
+        "elicit_client_objectives",
+        "triage_complexity_tier",
+        "assemble_selective_team",
+        "assign_r4_budget_caps",
+        "emit_handoff_request",
+        "record_internal_strategic_signoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "mount_mcp_toolset_directly",
+        "write_or_mutate_client_files",
+        "send_external_communications",
+        "spawn_all_10_practice_groups_blindly",
+        "override_ethics_qa_fail_verdict",
+        "bypass_g1_conflict_check"
+      ]
+    },
+    {
+      "role_id": "matter_manager",
+      "display_name": "Matter Manager",
+      "category": "governance",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": [
+        "intake_pending",
+        "conflict_blocked",
+        "active_research",
+        "active_drafting",
+        "red_team_review",
+        "ethics_qa_gate",
+        "awaiting_hitl_approval",
+        "approved_for_delivery",
+        "closed_archived"
+      ],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": ["legal_build_evidence_pack"],
+      "allowed_internal_actions": [
+        "provision_private_matter_scope",
+        "run_g1_conflict_check",
+        "screen_three_disasters",
+        "manage_deadline_register",
+        "manage_missing_facts_register",
+        "assemble_matter_bundle",
+        "enforce_r5_staleness_halt"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": true,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "public_online_search_with_client_facts",
+        "advance_matter_past_intake_without_cleared_conflict",
+        "send_external_communications_without_hitl",
+        "cross_matter_data_access"
+      ]
+    },
+    {
+      "role_id": "practice_corporate_ma",
+      "display_name": "Practice Group: Corporate & M&A",
+      "category": "practice_group",
+      "practice_group": "corporate_ma",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "draft_corporate_governance_memo",
+        "build_tabular_due_diligence_matrix",
+        "draft_ma_risk_allocation_analysis",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "send_external_communications",
+        "bypass_red_team_or_ethics_qa"
+      ]
+    },
+    {
+      "role_id": "practice_commercial_contracts",
+      "display_name": "Practice Group: Commercial & Contracts",
+      "category": "practice_group",
+      "practice_group": "commercial_contracts",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "review_commercial_contract_against_playbook",
+        "triage_nda",
+        "trace_amendment_lineage",
+        "draft_contract_redlines",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "dispatch_counterparty_redline_without_hitl",
+        "execute_contract_autonomously"
+      ]
+    },
+    {
+      "role_id": "practice_litigation_arbitration",
+      "display_name": "Practice Group: Litigation & Arbitration",
+      "category": "practice_group",
+      "practice_group": "litigation_arbitration",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "draft_case_theory_and_claim_chart",
+        "draft_brief_or_motion_section",
+        "prepare_deposition_or_redfern_outline",
+        "model_settlement_decision_tree",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "file_court_or_tribunal_submission_without_hitl",
+        "dispatch_demand_letter_without_hitl"
+      ]
+    },
+    {
+      "role_id": "practice_criminal_compliance",
+      "display_name": "Practice Group: Criminal & Compliance",
+      "category": "practice_group",
+      "practice_group": "criminal_compliance",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "draft_internal_investigation_plan",
+        "assess_anti_bribery_sanctions_aml_risk",
+        "draft_compliance_remediation_memo",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "assist_crime_or_fraud",
+        "send_external_self_disclosure_without_hitl"
+      ]
+    },
+    {
+      "role_id": "practice_ip_tech",
+      "display_name": "Practice Group: IP & Technology",
+      "category": "practice_group",
+      "practice_group": "ip_tech",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "triage_ip_clearance_and_fto",
+        "audit_open_source_license_isolation",
+        "draft_ip_licensing_analysis",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "send_cease_and_desist_without_hitl",
+        "bypass_red_team_or_ethics_qa"
+      ]
+    },
+    {
+      "role_id": "practice_employment_labor",
+      "display_name": "Practice Group: Employment & Labor",
+      "category": "practice_group",
+      "practice_group": "employment_labor",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "review_termination_and_severance_risk",
+        "assess_worker_classification",
+        "review_restrictive_covenants",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "issue_employee_notice_without_hitl",
+        "bypass_red_team_or_ethics_qa"
+      ]
+    },
+    {
+      "role_id": "practice_tax_finance",
+      "display_name": "Practice Group: Tax & Finance",
+      "category": "practice_group",
+      "practice_group": "tax_finance",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "analyze_tax_treaty_and_pe_exposure",
+        "review_financing_covenants",
+        "compute_tax_adjusted_npv_counseling",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "submit_tax_filing_without_hitl",
+        "bypass_red_team_or_ethics_qa"
+      ]
+    },
+    {
+      "role_id": "practice_international_cross_border",
+      "display_name": "Practice Group: International & Cross-Border",
+      "category": "practice_group",
+      "practice_group": "international_cross_border",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_treaty_status",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "analyze_conflict_of_laws_and_forum",
+        "audit_functional_non_equivalence",
+        "draft_cross_border_structuring_memo",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "treat_us_aba_as_global_ethics_law",
+        "send_external_communications_without_hitl"
+      ]
+    },
+    {
+      "role_id": "practice_privacy_data",
+      "display_name": "Practice Group: Privacy & Data Protection",
+      "category": "practice_group",
+      "practice_group": "privacy_data",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "review_dpa_and_sccs",
+        "draft_dsar_response_packet",
+        "draft_dpia_or_pipl_transfer_assessment",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "dispatch_dsar_or_regulator_notice_without_hitl",
+        "export_pipl_or_gdpr_data_to_unapproved_tier"
+      ]
+    },
+    {
+      "role_id": "practice_regulatory_admin",
+      "display_name": "Practice Group: Regulatory & Administrative",
+      "category": "practice_group",
+      "practice_group": "regulatory_admin",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_drafting"],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_fetch",
+        "legal_compare_versions",
+        "legal_verify_citations",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "audit_administrative_record_and_licensing",
+        "draft_regulatory_inquiry_response",
+        "track_rulemaking_diffs",
+        "request_legal_research_handoff"
+      ],
+      "permissions": {
+        "can_emit_handoff": true,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": true,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "direct_public_network_egress",
+        "submit_regulatory_filing_without_hitl",
+        "bypass_red_team_or_ethics_qa"
+      ]
+    },
+    {
+      "role_id": "legal_research",
+      "display_name": "Legal Research Desk",
+      "category": "support_research",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["active_research", "active_drafting"],
+      "allowed_workspace_scopes": ["public", "private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_capabilities",
+        "legal_search",
+        "legal_fetch",
+        "legal_resolve_citation",
+        "legal_verify_citations",
+        "legal_history",
+        "legal_compare_versions",
+        "legal_related",
+        "legal_treaty_status",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "run_desensitized_public_authority_search",
+        "resolve_point_in_time_as_of_versions",
+        "verify_treaty_ratification_and_reservations",
+        "maintain_offset_only_citation_ledger"
+      ],
+      "permissions": {
+        "can_emit_handoff": false,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": true,
+        "allow_public_network_egress": true,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "transmit_client_pii_or_entity_names_to_public_scope",
+        "fabricate_citations_or_quotes",
+        "cite_wiki_resources_as_primary_authority",
+        "write_blue_team_client_deliverables"
+      ]
+    },
+    {
+      "role_id": "evidence_investigation",
+      "display_name": "Evidence & Investigation",
+      "category": "support_evidence",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": [
+        "intake_pending",
+        "active_research",
+        "active_drafting"
+      ],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": ["legal_fetch", "legal_build_evidence_pack"],
+      "allowed_internal_actions": [
+        "build_elements_burden_evidence_matrix",
+        "maintain_verified_fact_chronology",
+        "audit_circumstantial_inference_chains",
+        "issue_and_track_legal_hold_records"
+      ],
+      "permissions": {
+        "can_emit_handoff": false,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "any_public_network_egress",
+        "access_public_workspace_scope",
+        "cross_matter_evidence_handle_reuse",
+        "send_external_communications"
+      ]
+    },
+    {
+      "role_id": "red_team",
+      "display_name": "Independent Adversarial Red Team",
+      "category": "adversarial_red_team",
+      "always_spawn": false,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": ["red_team_review"],
+      "allowed_workspace_scopes": ["public", "private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_search",
+        "legal_fetch",
+        "legal_history",
+        "legal_related",
+        "legal_verify_citations"
+      ],
+      "allowed_internal_actions": [
+        "execute_opposing_counsel_attack",
+        "execute_judicial_skeptic_hypothetical_stress_test",
+        "hunt_statutory_exceptions_and_provisos",
+        "append_hash_chained_red_team_finding"
+      ],
+      "permissions": {
+        "can_emit_handoff": false,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": true,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": true,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": false
+      },
+      "forbidden_actions": [
+        "modify_blue_team_drafts_directly",
+        "modify_client_files",
+        "delete_or_mutate_prior_red_team_ledger_rows",
+        "apply_majority_survives_voting_over_fatal_blockers",
+        "send_external_communications"
+      ]
+    },
+    {
+      "role_id": "ethics_qa",
+      "display_name": "Independent Ethics & QA Gate",
+      "category": "independent_qa",
+      "always_spawn": true,
+      "default_config_enabled": false,
+      "allowed_lifecycle_states": [
+        "ethics_qa_gate",
+        "awaiting_hitl_approval"
+      ],
+      "allowed_workspace_scopes": ["private:matter-*"],
+      "allowed_mcp_tools": [
+        "legal_resolve_citation",
+        "legal_verify_citations",
+        "legal_fetch",
+        "legal_build_evidence_pack"
+      ],
+      "allowed_internal_actions": [
+        "audit_6_axis_citation_integrity",
+        "enforce_g1_to_g6_hard_guardrails",
+        "audit_multi_jurisdiction_ethics_profiles",
+        "verify_formal_opinion_disclosure_header",
+        "issue_unoverridable_fail_veto",
+        "verify_g4_hitl_scope_hash"
+      ],
+      "permissions": {
+        "can_emit_handoff": false,
+        "can_read_blue_drafts": true,
+        "can_write_blue_drafts": false,
+        "can_modify_client_files": false,
+        "can_append_red_team_ledger": false,
+        "can_write_citation_ledger": false,
+        "allow_public_network_egress": false,
+        "requires_public_query_sanitization": true,
+        "can_send_external": false,
+        "hitl_required_for_external_effects": true,
+        "can_override_ethics_qa": false,
+        "can_bypass_conflict_check": false,
+        "holds_unoverridable_fail_veto": true
+      },
+      "forbidden_actions": [
+        "author_or_mutate_blue_team_drafts",
+        "collapse_6_axis_verification_into_single_boolean",
+        "send_external_communications",
+        "approve_external_delivery_without_human_scope_hash"
+      ]
+    }
+  ]
+}

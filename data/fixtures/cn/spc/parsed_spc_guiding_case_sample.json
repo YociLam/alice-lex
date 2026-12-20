@@ -1,0 +1,64 @@
+{
+  "source_id": "CN_SPC_CASE_LIBRARY",
+  "generated_at": "2026-12-19T16:39:12Z",
+  "portal_access_status": "access_blocked_login_required_code_401",
+  "portal_evidence": {
+    "portal_url": "https://rmfyalk.court.gov.cn/",
+    "public_index_count_snapshot": {
+      "msg": "获取成功！",
+      "code": 0,
+      "data": {
+        "currDayOnlineCount": 0,
+        "allCount": 5715,
+        "currMonth": "2026-12"
+      }
+    },
+    "anonymous_search_response": {
+      "msg": "未登录",
+      "code": 401
+    },
+    "sso_oauth_provider": "account.court.gov.cn/oauth/authorize (client_id=CBS_FYALK_0)"
+  },
+  "public_official_fallback_channel": {
+    "channel_name": "中华人民共和国最高人民法院官网 — 审判业务 / 指导性案例栏目",
+    "list_url": "https://www.court.gov.cn/shenpan/gengduo/77.html",
+    "coverage_limitation": "Publicly exposes SPC Guiding Cases (指导性案例) and official judicial notices without login, but does NOT expose the full 5,715 curated Reference Cases (参考案例) gated inside rmfyalk.court.gov.cn."
+  },
+  "guiding_case_sample": {
+    "case_identifier": "指导性案例279号",
+    "case_title": "西某工业软件有限公司诉广州沃某模具有限公司侵害计算机软件著作权纠纷案",
+    "approval_and_release_note": "（最高人民法院审判委员会讨论通过2026年2月28日发布）",
+    "website_publish_timestamp": "2026-02-28 18:50:04",
+    "official_url": "https://www.court.gov.cn/shenpan/xiangqing/490521.html",
+    "keywords": [
+      "民事/侵害计算机软件著作权/实质性相似/妨害证据保全/不利后果/损害赔偿"
+    ],
+    "key_holdings_caipan_yaodian": [
+      "1.在侵害计算机软件著作权纠纷中，软件著作权人能够举证证明被诉侵权软件与权利软件的名称、版本号、权利人信息等特有信息相同或者软件界面设计高度近似的，人民法院一般无需进行软件代码比对即可以认定两软件构成实质性相似，但被诉侵权人有相反证据足以反驳的除外。",
+      "2.在侵害知识产权纠纷中，被诉侵权人以暴力、威胁或者其他方法妨害人民法院证据保全的，人民法院可以依法作出对其不利的事实推定，包括认定未能依法保全的产品构成侵权，并在确定具体赔偿数额时将该妨害证据保全的行为作为侵权情节予以考量。"
+    ],
+    "procedural_result_caipan_jieguo": "广州知识产权法院于2019年10月17日作出（2018）粤73民初1099号民事判决：一、沃某模具公司立即停止侵害西某软件公司案涉软件著作权的行为；二、沃某模具公司赔偿西某软件公司经济损失50万元及维权合理费用10万元；三、驳回西某软件公司其他诉讼请求。宣判后，双方当事人均提起上诉。最高人民法院于2020年11月19日作出（2020）最高法知民终155号民事判决：一、维持广州知识产权法院（2018）粤73民初1099号民事判决第一项；二、撤销广州知识产权法院（2018）粤73民初1099号民事判决第三项；三、变更广州知识产权法院（2018）粤73民初1099号民事判决第二项为沃某模具公司赔偿西某软件公司经济损失2612827元及维权合理开支10万元。沃某模具公司不服，向最高人民法院申请再审。最高人民法院于2021年11月18日作出（2021）最高法民申4246号民事裁定：驳回沃某模具公司的再审申请。",
+    "related_statutes_xiangguan_fatiao": [
+      "《中华人民共和国著作权法》（2020年修正）第10条、第53条、第54条（本案适用的是2010年修正的《中华人民共和国著作权法》第10条、第48条、第49条）",
+      "《最高人民法院关于民事诉讼证据的若干规定》（法释〔2001〕33号，2019年修正）第95条"
+    ]
+  },
+  "guiding_case_supersession_notice_sample": {
+    "document_number": "法〔2026〕119号",
+    "title": "最高人民法院关于部分指导性案例不再参照的通知",
+    "official_url": "https://www.court.gov.cn/fabu/xiangqing/508031.html",
+    "website_publish_timestamp": "2026-08-06 16:27:24",
+    "issued_date": "2026-08-05",
+    "effective_date": "2026-08-15",
+    "affected_guiding_cases": [
+      "123号",
+      "136号",
+      "139号",
+      "204号"
+    ],
+    "verbatim_operative_paragraphs": [
+      "为保证国家法律统一正确适用，根据《中华人民共和国生态环境法典》等有关法律规定和审判实际，经最高人民法院审判委员会讨论决定，123号、136号、139号、204号指导性案例不再参照。但该指导性案例的裁判以及参照该指导性案例作出的裁判仍然有效。",
+      "本通知自2026年8月15日起施行。"
+    ]
+  }
+}

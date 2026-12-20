@@ -1,0 +1,31 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "CL_BCN_LEYCHILE",
+  "source_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+  "final_url": "https://www.leychile.cl/Consulta/obtxml?opt=7&idNorma=242302",
+  "retrieved_at_utc": "2026-12-20T06:37:03Z",
+  "http_status": 200,
+  "content_type": "text/xml; charset=utf-8",
+  "raw_payload_byte_length": 574668,
+  "raw_payload_sha256": "1522226f81f1850bcca95d094c67a99a76a70b178d0744479a025b604c166361",
+  "extraction_method": "xml_element_excerpt",
+  "text_normalization": "whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "norma_id": "242302",
+  "norma_fecha_version": "2026-04-16",
+  "derogado": "no derogado",
+  "titulo": "FIJA EL TEXTO REFUNDIDO, COORDINADO Y SISTEMATIZADO DE LA CONSTITUCION POLITICA DE LA REPUBLICA DE CHILE",
+  "fecha_promulgacion": "2005-09-17",
+  "fecha_publicacion": "2005-09-22",
+  "distinct_part_fechaVersion_count": 47,
+  "part_fechaVersion_first": "2005-09-22",
+  "part_fechaVersion_last": "2026-04-16",
+  "provisions": [
+    {
+      "label": "Artículo 1",
+      "idParte": "8563467",
+      "fechaVersion": "2005-09-22",
+      "text_verbatim": "     Artículo 1°.- Las personas nacen libres e iguales en\ndignidad y derechos. \n     La familia es el núcleo                  CPR Art. 1° D.O.\nfundamental de la sociedad.                                         24.10.1980\n     El Estado reconoce y ampara a los grupos intermedios a         LEY N° 19.611 Art.\ntravés de los cuales se organiza y estructura la sociedad y         único\nles garantiza la adecuada autonomía para cumplir sus                Nº1 D.O. 16.06.1999\npropios fines específicos.\n     El Estado está al servicio de la persona humana y su\nfinalidad es promover el bien común, para lo cual debe\ncontribuir a crear las condiciones sociales que permitan a\ntodos y a cada uno de los integrantes de la comunidad\nnacional su mayor realización espiritual y material\nposible, con pleno respeto a los derechos y garantías que\nesta Constitución establece.\n     Es deber del Estado resguardar la seguridad nacional,\ndar protección a la población y a la familia, propender al\nfortalecimiento de ésta, promover la integración armónica\nde todos los sectores de la Nación y asegurar el derecho de\nlas personas a participar con igualdad de oportunidades en\nla vida nacional.\n"
+    }
+  ]
+}

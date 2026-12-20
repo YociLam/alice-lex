@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "revision": "2026-12-20.1",
+  "locale": "de",
+  "concepts": [
+    {
+      "id": "lease.vermieter",
+      "locale": "de",
+      "jurisdictions": ["de-federal"],
+      "role": "actor",
+      "surfaces": ["Vermieter", "Wohnungsgeber"],
+      "statutory": ["Vermieter"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["landlord", "lessor"],
+        "zh-Hans": ["出租人"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "lease.mieterhoehung",
+      "locale": "de",
+      "jurisdictions": ["de-federal"],
+      "role": "act",
+      "surfaces": ["Mieterhöhung", "erhöht Miete", "Miete erhöhen", "Mietsteigerung", "Vergleichsmiete"],
+      "statutory": ["Mieterhöhung", "ortsübliche Vergleichsmiete", "Zustimmung", "Kappungsgrenze"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["rent increase"],
+        "zh-Hans": ["提高租金水平", "涨租"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "lease.sonderformen",
+      "locale": "de",
+      "jurisdictions": ["de-federal"],
+      "role": "condition",
+      "surfaces": ["Staffelmiete", "Indexmiete", "Zeitmietvertrag", "Modernisierung", "Sperrfrist"],
+      "statutory": ["Staffelmiete", "Indexmiete", "Zeitmietvertrag", "Modernisierung"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["stepped rent", "index rent", "fixed-term lease"]
+      },
+      "weight": 0.9
+    },
+    {
+      "id": "employment.kuendigung",
+      "locale": "de",
+      "jurisdictions": ["de-federal"],
+      "role": "act",
+      "surfaces": ["Kündigungsschutz", "Kündigung", "gekündigt", "Entlassung", "Kündigungsfrist"],
+      "statutory": ["Kündigung", "Kündigungsschutz", "sozial ungerechtfertigt", "Klagefrist"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["unfair dismissal", "dismissal protection"],
+        "zh-Hans": ["解除劳动合同"]
+      },
+      "weight": 1.0
+    },
+    {
+      "id": "privacy.datenschutz",
+      "locale": "de",
+      "jurisdictions": ["de-federal", "eu-union"],
+      "role": "object",
+      "surfaces": ["Datenschutzverletzung", "Datenschutz", "personenbezogene Daten", "Löschung", "DSGVO"],
+      "statutory": ["personenbezogene Daten", "Recht auf Löschung", "Verletzung des Schutzes"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["personal data", "data breach", "erasure"],
+        "zh-Hans": ["个人信息", "删除"]
+      },
+      "weight": 0.95
+    },
+    {
+      "id": "contract.leistungsstoerung",
+      "locale": "de",
+      "jurisdictions": ["de-federal"],
+      "role": "act",
+      "surfaces": ["Vertragsverletzung", "Schadensersatz", "Störung der Geschäftsgrundlage", "Rücktritt"],
+      "statutory": ["Pflichtverletzung", "Schadensersatz", "Störung der Geschäftsgrundlage", "Rücktritt"],
+      "requires_any": [],
+      "excludes": [],
+      "translations": {
+        "en": ["breach of contract", "damages", "hardship"],
+        "zh-Hans": ["违约责任", "情势变更"]
+      },
+      "weight": 0.9
+    }
+  ],
+  "issues": [
+    {
+      "id": "lease.rent_increase_bgb",
+      "all_of": ["lease.mieterhoehung"],
+      "any_of": ["lease.vermieter", "lease.sonderformen", "lease.mieterhoehung"],
+      "slots": [
+        { "id": "consent_and_exclusions", "issue_id": "lease.rent_increase_bgb", "role": "bgb_557_exclusions", "limit": 2, "required": true },
+        { "id": "comparative_rent_cap", "issue_id": "lease.rent_increase_bgb", "role": "bgb_558_cap_and_waiting_period", "limit": 3, "required": true },
+        { "id": "form_and_litigation", "issue_id": "lease.rent_increase_bgb", "role": "bgb_558a_558b_procedure", "limit": 2, "required": true }
+      ],
+      "title_keys": ["Bürgerliches Gesetzbuch (BGB)"],
+      "missing_facts": [
+        "staffelmiete_indexmiete_or_zeitmietvertrag_exclusion_557_abs_3",
+        "15_month_sperrfrist_and_3_year_kappungsgrenze_20_or_15_percent",
+        "text_form_justification_558a_and_tenant_deliberation_period_558b",
+        "municipality_tight_housing_market_ordinance"
+      ],
+      "statutory_anchors": [
+        "BGB § 557",
+        "BGB § 557a",
+        "BGB § 557b",
+        "BGB § 558",
+        "BGB § 558a",
+        "BGB § 558b",
+        "BGB § 559",
+        "BGB § 575"
+      ]
+    },
+    {
+      "id": "employment.kuendigungsschutz",
+      "all_of": ["employment.kuendigung"],
+      "any_of": [],
+      "slots": [
+        { "id": "dismissal_protection", "issue_id": "employment.kuendigungsschutz", "role": "kschg_scope_and_deadline", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Kündigungsschutzgesetz (KSchG)", "Bürgerliches Gesetzbuch (BGB)"],
+      "missing_facts": [
+        "three_week_filing_deadline_kschg_4",
+        "establishment_size_over_10_employees_and_6_month_waiting_period"
+      ],
+      "statutory_anchors": ["KSchG § 1", "KSchG § 4", "BGB § 622", "BGB § 626"]
+    },
+    {
+      "id": "privacy.dsgvo_loeschung",
+      "all_of": ["privacy.datenschutz"],
+      "any_of": [],
+      "slots": [
+        { "id": "dsgvo_rule", "issue_id": "privacy.dsgvo_loeschung", "role": "erasure_and_breach", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Datenschutz-Grundverordnung (DSGVO)", "Bundesdatenschutzgesetz (BDSG)"],
+      "missing_facts": ["processing_legal_basis_and_exceptions_art_17_3"],
+      "statutory_anchors": ["DSGVO Art. 17", "DSGVO Art. 33", "BDSG § 35"]
+    },
+    {
+      "id": "contract.leistungsstoerung",
+      "all_of": ["contract.leistungsstoerung"],
+      "any_of": [],
+      "slots": [
+        { "id": "breach_rule", "issue_id": "contract.leistungsstoerung", "role": "bgb_contract_remedies", "limit": 3, "required": true }
+      ],
+      "title_keys": ["Bürgerliches Gesetzbuch (BGB)"],
+      "missing_facts": ["contract_type_and_fault_allocation"],
+      "statutory_anchors": ["BGB § 280", "BGB § 313", "BGB § 323"]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "source_id": "CN_MOJ_REGULATIONS",
+  "generated_at": "2026-12-19T16:39:12Z",
+  "derived_from": [
+    "data/fixtures/cn/moj/raw_detail_lawid_1852.html",
+    "data/fixtures/cn/moj/raw_detail_lawid_324.html",
+    "data/fixtures/cn/moj/raw_detail_lawid_1146.html",
+    "data/fixtures/cn/moj/raw_lawid_1852.docx"
+  ],
+  "regulation_sample": {
+    "law_id": 1852,
+    "title": "戒毒条例",
+    "official_detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1852",
+    "word_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1852",
+    "pdf_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1852&type=pdf",
+    "issuing_body": "中华人民共和国国务院",
+    "original_promulgation_decree": "中华人民共和国国务院令第597号",
+    "promulgation_and_revision_header": "(2011年6月26日中华人民共和国国务院令第597号公布　根据2018年9月18日《国务院关于修改部分行政法规的决定》第一次修订　根据2026年10月29日《国务院关于修改和废止部分行政法规的决定》第二次修订)",
+    "latest_revision_publish_date": "2026-10-29",
+    "latest_revision_effective_date": "2026-10-29",
+    "timeliness_in_catalog": "现行有效",
+    "catalog_total_regulations_observed": 604,
+    "docx_total_non_empty_paragraphs": 99,
+    "history_versions_lsyg": [
+      {
+        "law_id": 1146,
+        "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1146",
+        "word_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1146",
+        "pdf_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1146&type=pdf",
+        "timeline_active_date": "2011-06-26",
+        "revision_note": "2011年6月26日中华人民共和国国务院令第597号公布，原始版本",
+        "raw_snapshot_file": "data/fixtures/cn/moj/raw_detail_lawid_1146.html"
+      },
+      {
+        "law_id": 324,
+        "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=324",
+        "word_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=324",
+        "pdf_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=324&type=pdf",
+        "timeline_active_date": "2018-09-18",
+        "revision_note": "根据2018年9月18日《国务院关于修改部分行政法规的决定》第一次修订",
+        "raw_snapshot_file": "data/fixtures/cn/moj/raw_detail_lawid_324.html"
+      },
+      {
+        "law_id": 1852,
+        "detail_url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1852",
+        "word_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1852",
+        "pdf_download_url": "https://xzfg.moj.gov.cn/law/download?LawID=1852&type=pdf",
+        "timeline_active_date": "2026-10-29",
+        "revision_note": "根据2026年10月29日《国务院关于修改和废止部分行政法规的决定》第二次修订（现行有效）",
+        "raw_snapshot_file": "data/fixtures/cn/moj/raw_detail_lawid_1852.html"
+      }
+    ],
+    "sample_passages": [
+      {
+        "article_number": 1,
+        "article_label": "第一条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第一条　为了规范戒毒工作，帮助吸毒成瘾人员戒除毒瘾，维护社会秩序，根据《中华人民共和国禁毒法》，制定本条例。"
+        ],
+        "verbatim_text": "第一条　为了规范戒毒工作，帮助吸毒成瘾人员戒除毒瘾，维护社会秩序，根据《中华人民共和国禁毒法》，制定本条例。"
+      },
+      {
+        "article_number": 2,
+        "article_label": "第二条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第二条　县级以上人民政府应当建立政府统一领导，禁毒委员会组织、协调、指导，有关部门各负其责，社会力量广泛参与的戒毒工作体制。",
+          "戒毒工作坚持以人为本、科学戒毒、综合矫治、关怀救助的原则，采取自愿戒毒、社区戒毒、强制隔离戒毒、社区康复等多种措施，建立戒毒治疗、康复指导、救助服务兼备的工作体系。"
+        ],
+        "verbatim_text": "第二条　县级以上人民政府应当建立政府统一领导，禁毒委员会组织、协调、指导，有关部门各负其责，社会力量广泛参与的戒毒工作体制。\n戒毒工作坚持以人为本、科学戒毒、综合矫治、关怀救助的原则，采取自愿戒毒、社区戒毒、强制隔离戒毒、社区康复等多种措施，建立戒毒治疗、康复指导、救助服务兼备的工作体系。"
+      },
+      {
+        "article_number": 3,
+        "article_label": "第三条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第三条　县级以上人民政府应当按照国家有关规定将戒毒工作所需经费列入本级财政预算。"
+        ],
+        "verbatim_text": "第三条　县级以上人民政府应当按照国家有关规定将戒毒工作所需经费列入本级财政预算。"
+      },
+      {
+        "article_number": 4,
+        "article_label": "第四条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第四条　县级以上地方人民政府设立的禁毒委员会可以组织公安机关、卫生行政和负责药品监督管理的部门开展吸毒监测、调查，并向社会公开监测、调查结果。",
+          "县级以上地方人民政府公安机关负责对涉嫌吸毒人员进行检测，对吸毒人员进行登记并依法实行动态管控，依法责令社区戒毒、决定强制隔离戒毒、责令社区康复，管理公安机关的强制隔离戒毒场所、戒毒康复场所，对社区戒毒、社区康复工作提供指导和支持。",
+          "设区的市级以上地方人民政府司法行政部门负责管理司法行政部门的强制隔离戒毒场所、戒毒康复场所，对社区戒毒、社区康复工作提供指导和支持。",
+          "县级以上地方人民政府卫生行政部门负责戒毒医疗机构的监督管理，会同公安机关、司法行政等部门在医疗机构设置规划中明确戒毒医疗机构设置管理要求，对戒毒医疗服务提供指导和支持。",
+          "县级以上地方人民政府民政、人力资源社会保障、教育等部门依据各自的职责，对社区戒毒、社区康复工作提供康复和职业技能培训等指导和支持。"
+        ],
+        "verbatim_text": "第四条　县级以上地方人民政府设立的禁毒委员会可以组织公安机关、卫生行政和负责药品监督管理的部门开展吸毒监测、调查，并向社会公开监测、调查结果。\n县级以上地方人民政府公安机关负责对涉嫌吸毒人员进行检测，对吸毒人员进行登记并依法实行动态管控，依法责令社区戒毒、决定强制隔离戒毒、责令社区康复，管理公安机关的强制隔离戒毒场所、戒毒康复场所，对社区戒毒、社区康复工作提供指导和支持。\n设区的市级以上地方人民政府司法行政部门负责管理司法行政部门的强制隔离戒毒场所、戒毒康复场所，对社区戒毒、社区康复工作提供指导和支持。\n县级以上地方人民政府卫生行政部门负责戒毒医疗机构的监督管理，会同公安机关、司法行政等部门在医疗机构设置规划中明确戒毒医疗机构设置管理要求，对戒毒医疗服务提供指导和支持。\n县级以上地方人民政府民政、人力资源社会保障、教育等部门依据各自的职责，对社区戒毒、社区康复工作提供康复和职业技能培训等指导和支持。"
+      },
+      {
+        "article_number": 5,
+        "article_label": "第五条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第五条　乡(镇)人民政府、城市街道办事处负责社区戒毒、社区康复工作。"
+        ],
+        "verbatim_text": "第五条　乡(镇)人民政府、城市街道办事处负责社区戒毒、社区康复工作。"
+      },
+      {
+        "article_number": 6,
+        "article_label": "第六条",
+        "chapter": "第一章　总　　则",
+        "paragraphs": [
+          "第六条　县级、设区的市级人民政府需要设置强制隔离戒毒场所、戒毒康复场所的，应当合理布局，报省、自治区、直辖市人民政府批准，并纳入当地国民经济和社会发展规划。",
+          "强制隔离戒毒场所、戒毒康复场所的建设标准，由国务院建设部门、发展改革部门会同国务院公安部门、司法行政部门制定。"
+        ],
+        "verbatim_text": "第六条　县级、设区的市级人民政府需要设置强制隔离戒毒场所、戒毒康复场所的，应当合理布局，报省、自治区、直辖市人民政府批准，并纳入当地国民经济和社会发展规划。\n强制隔离戒毒场所、戒毒康复场所的建设标准，由国务院建设部门、发展改革部门会同国务院公安部门、司法行政部门制定。"
+      }
+    ]
+  }
+}

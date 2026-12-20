@@ -1,0 +1,3394 @@
+{
+  "schema_version": "2.0.0",
+  "benchmark_name": "global-legal-mcp-gold-v2",
+  "reviewed_on": "2026-12-20",
+  "corpus_basis": "Phase 0 + Regional Wave 1 SHA-256-verified fixtures (48 files across 21 source families: 4 CN + 12 Global + 5 Regional, 30 legal works, 77 versions, 137 indexed fragments) + 21 fixture-mode SourceAdapters",
+  "bucket_requirements": {
+    "exact_citation_lookup": ">= 27",
+    "topic_search_multilingual": ">= 34",
+    "historical_versions_and_coverage": ">= 22",
+    "cases_treaties_scholarship": ">= 18",
+    "adversarial_edge_and_isolation": ">= 24",
+    "total": ">= 135"
+  },
+  "queries": [
+    {
+      "id": "GQ-001",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-cc-1032",
+            "citation_text": "中华人民共和国民法典 第一千零三十二条",
+            "quoted_text": "自然人享有隐私权。任何组织或者个人不得以刺探、侵扰、泄露、公开等方式侵害他人的隐私权。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十二条"],
+      "expected_behavior": {
+        "description": "Uniquely resolves CN Civil Code Art. 1032 and verifies verbatim privacy-right excerpt under quote-norm-v1 while leaving proposition_supported=not_assessed and applicability_to_facts=not_determined.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/npc_civil_code.docx verified Art. 1032 verbatim text"
+    },
+    {
+      "id": "GQ-002",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-cc-463",
+            "citation_text": "民法典 第463条",
+            "quoted_text": "第四百六十三条 本编调整因合同产生的民事关系。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第四百六十三条"],
+      "expected_behavior": {
+        "description": "Normalizes Arabic numeral 第463条 to statutory anchor 第四百六十三条 and verifies verbatim contract-book scope sentence (NFKC full-width space folding).",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/npc_civil_code.docx Art. 463; cross-script numeral normalization"
+    },
+    {
+      "id": "GQ-003",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-cc-1034",
+            "citation_text": "民法典 第1034条",
+            "quoted_text": "自然人的个人信息受法律保护。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十四条"],
+      "expected_behavior": {
+        "description": "Normalizes 第1034条 to 第一千零三十四条 and verifies verbatim personal-information protection sentence.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/npc_civil_code.docx Art. 1034"
+    },
+    {
+      "id": "GQ-004",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_4bdf92373b0a921b69ac",
+        "anchor": "第一条",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一条"],
+      "expected_behavior": {
+        "description": "Fetches CN Civil Code Article 1 with SHA-256 snapshot hash and text containing 为了保护民事主体的合法权益.",
+        "expect_found": true,
+        "text_must_contain": ["为了保护民事主体的合法权益", "根据宪法，制定本法"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/npc_civil_code.docx Art. 1"
+    },
+    {
+      "id": "GQ-005",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "中华人民共和国公司法",
+        "as_of": "2025-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_d397c6a987d3609cb8fe"],
+      "gold_version_ids": ["ver_cda6aa5954e7ff92e181"],
+      "expected_behavior": {
+        "description": "Uniquely resolves CN Company Law as of 2025-01-01 to the 2023 revision effective 2024-07-01.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/npc_company_law_meta.json 2023 revision (bbbs_2023)"
+    },
+    {
+      "id": "GQ-006",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-moj-art1",
+            "citation_text": "戒毒条例 第一条",
+            "requested_date": "2026-11-01",
+            "quoted_text": "为了规范戒毒工作，帮助吸毒成瘾人员戒除毒瘾，维护社会秩序，根据《中华人民共和国禁毒法》，制定本条例。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第一条"],
+      "expected_behavior": {
+        "description": "Resolves 戒毒条例 Art. 1 under 2026 LawID 1852 and verifies verbatim legislative purpose text.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 1"
+    },
+    {
+      "id": "GQ-007",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "戒毒条例 第二条",
+        "as_of": "2026-11-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第二条"],
+      "expected_behavior": {
+        "description": "Uniquely resolves 戒毒条例 第二条 for as_of=2026-11-01 to LawID=1852.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 2"
+    },
+    {
+      "id": "GQ-008",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-moj-art3",
+            "citation_text": "戒毒条例 第三条",
+            "requested_date": "2026-11-01",
+            "quoted_text": "县级以上人民政府应当按照国家有关规定将戒毒工作所需经费列入本级财政预算。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第三条"],
+      "expected_behavior": {
+        "description": "Verifies 戒毒条例 Art. 3 budget clause verbatim under 2026 version.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 3"
+    },
+    {
+      "id": "GQ-009",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "戒毒条例 第四条",
+        "as_of": "2026-11-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第四条"],
+      "expected_behavior": {
+        "description": "Uniquely resolves 戒毒条例 第四条 with explicit as_of=2026-11-01.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 4"
+    },
+    {
+      "id": "GQ-010",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "cn-moj-art5",
+            "citation_text": "戒毒条例 第五条",
+            "requested_date": "2026-11-01",
+            "quoted_text": "乡(镇)人民政府、城市街道办事处负责社区戒毒、社区康复工作。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第五条"],
+      "expected_behavior": {
+        "description": "Verifies 戒毒条例 Art. 5 community rehabilitation clause verbatim.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 5"
+    },
+    {
+      "id": "GQ-011",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "戒毒条例 第六条",
+        "as_of": "2026-11-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "gold_anchors": ["第六条"],
+      "expected_behavior": {
+        "description": "Uniquely resolves 戒毒条例 第六条 under 2026 revision.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html LawID=1852 Art. 6"
+    },
+    {
+      "id": "GQ-012",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "指导性案例279号",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_e8651f4479f4d87d1a6d"],
+      "expected_behavior": {
+        "description": "Uniquely resolves SPC Guiding Case No. 279.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_guiding_case_279.html"
+    },
+    {
+      "id": "GQ-013",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "法〔2026〕119号",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_ead097632e74f5cec6be"],
+      "expected_behavior": {
+        "description": "Uniquely resolves SPC document number 法〔2026〕119号 (不再参照 notice).",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_notice_fa_2026_119.html"
+    },
+    {
+      "id": "GQ-014",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "Data Protection Act 2018 s. 1",
+        "as_of": "2026-09-30",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "gold_version_ids": ["ver_1a0254a47507a8cf2759"],
+      "gold_anchors": ["section-1"],
+      "expected_behavior": {
+        "description": "Uniquely resolves UK DPA 2018 s.1 as of 2026-09-30 to revised UK GDPR version.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_revised.xml"
+    },
+    {
+      "id": "GQ-015",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "uk-dpa-s1",
+            "citation_text": "ukpga/2018/12 s. 1",
+            "requested_date": "2026-09-30",
+            "quoted_text": "Most processing of personal data is subject to the UK GDPR."
+          }
+        ]
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "gold_version_ids": ["ver_1a0254a47507a8cf2759"],
+      "gold_anchors": ["section-1"],
+      "expected_behavior": {
+        "description": "Resolves ukpga/2018/12 s.1 and verifies UK GDPR revised text verbatim.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_revised.xml subsection (2)"
+    },
+    {
+      "id": "GQ-016",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "uk-hra-s1",
+            "citation_text": "Human Rights Act 1998 s. 1",
+            "quoted_text": "Articles 2 to 12 and 14 of the Convention"
+          }
+        ]
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_7f8e09748fa3eb55fe0e"],
+      "gold_anchors": ["section-1"],
+      "expected_behavior": {
+        "description": "Uniquely resolves UK HRA 1998 s.1 and verifies verbatim Convention rights excerpt.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_hra1998_s1_akn.xml"
+    },
+    {
+      "id": "GQ-017",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "eu-union",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "CELEX 32016R0679",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "Uniquely resolves EU GDPR by CELEX number 32016R0679.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/eu_cellar_gdpr_32016R0679.json"
+    },
+    {
+      "id": "GQ-018",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "de-gg-art1",
+            "citation_text": "Art. 1 GG",
+            "quoted_text": "Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt."
+          }
+        ]
+      },
+      "gold_sources": ["DE_GII"],
+      "gold_work_ids": ["work_309953bceecae6b2c481"],
+      "gold_anchors": ["Art 1"],
+      "expected_behavior": {
+        "description": "Resolves German Basic Law Art. 1 GG and verifies verbatim human dignity sentence.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/de_gii_gg_BJNR000010949.xml Art 1 (1)"
+    },
+    {
+      "id": "GQ-019",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "jp-const-art9",
+            "citation_text": "日本国憲法 第9条",
+            "quoted_text": "日本国民は、正義と秩序を基調とする国際平和を誠実に希求し、国権の発動たる戦争と、武力による威嚇又は武力の行使は、国際紛争を解決する手段としては、永久にこれを放棄する。"
+          }
+        ]
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_c0ffd15983b40f60cacd"],
+      "gold_anchors": ["第九条"],
+      "expected_behavior": {
+        "description": "Resolves 日本国憲法 第9条 -> 第九条 and verifies verbatim renunciation-of-war clause.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/jp_egov_constitution_321CONSTITUTION.json Art. 9"
+    },
+    {
+      "id": "GQ-020",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "129AC0000000089",
+        "as_of": "2026-07-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_265731868e67f08b762d"],
+      "gold_version_ids": ["ver_1e0501d49b20a8f6b5a3"],
+      "expected_behavior": {
+        "description": "Resolves JP Civil Code e-Gov law_id 129AC0000000089 as of 2026-07-01 to CurrentEnforced 2026-06-24 version.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/jp_egov_civil_code_revisions.json"
+    },
+    {
+      "id": "GQ-021",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "ch-federal",
+      "language": "de",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "SR 101 Art. 1",
+        "as_of": "2026-06-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CH_FEDLEX"],
+      "gold_work_ids": ["work_b18ecd5e85f1468ca64b"],
+      "gold_version_ids": ["ver_4bbf4d424f9d08cb8ac2"],
+      "gold_anchors": ["Art. 1"],
+      "expected_behavior": {
+        "description": "Uniquely resolves Swiss Federal Constitution SR 101 Art. 1 under 2026-03-08 consolidation.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/ch_fedlex_sr101_de_akn.xml Art. 1"
+    },
+    {
+      "id": "GQ-022",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "ch-federal",
+      "language": "de",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "ch-sr101-art7",
+            "citation_text": "SR 101 Art. 7",
+            "requested_date": "2026-06-01",
+            "quoted_text": "Die Würde des Menschen ist zu achten und zu schützen."
+          }
+        ]
+      },
+      "gold_sources": ["CH_FEDLEX"],
+      "gold_work_ids": ["work_b18ecd5e85f1468ca64b"],
+      "gold_anchors": ["Art. 7"],
+      "expected_behavior": {
+        "description": "Resolves Swiss SR 101 Art. 7 and verifies Menschenwürde text verbatim.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/ch_fedlex_sr101_de_akn.xml Art. 7"
+    },
+    {
+      "id": "GQ-023",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "XXIII-1",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Uniquely resolves UNTC MTDSG citation XXIII-1 to Vienna Convention on the Law of Treaties (1969).",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_untc_vclt_1969.html"
+    },
+    {
+      "id": "GQ-024",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "int-icj",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "Corfu Channel",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_ICJ"],
+      "gold_work_ids": ["work_38a3960f46a71dca9ef7"],
+      "expected_behavior": {
+        "description": "Uniquely resolves ICJ Case 1 Corfu Channel.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_icj_case_1_corfu.json"
+    },
+    {
+      "id": "GQ-025",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "DOI 10.56107/penalaw.v4i1.294",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": ["work_3d391f9363968b2f202c"],
+      "expected_behavior": {
+        "description": "Uniquely resolves Crossref scholarship item by DOI 10.56107/penalaw.v4i1.294.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/global_crossref_works.json"
+    },
+    {
+      "id": "GQ-026",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "合同",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第四百六十三条", "第四百六十四条"],
+      "expected_behavior": {
+        "description": "2-character Chinese legal term 合同 matches CN Civil Code Contract Book provisions via CJK bigram FTS5.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code Art. 463-464; CJK 2-char bigram recall test"
+    },
+    {
+      "id": "GQ-027",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "戒毒",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "expected_behavior": {
+        "description": "2-character Chinese legal term 戒毒 retrieves 戒毒条例 fragments from CN_MOJ_REGULATIONS.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN MOJ 戒毒条例 fixtures"
+    },
+    {
+      "id": "GQ-028",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "隐私",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十二条", "第一千零三十四条"],
+      "expected_behavior": {
+        "description": "2-character Chinese term 隐私 retrieves CN Civil Code Art. 1032 & Art. 1034.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code Art. 1032, 1034"
+    },
+    {
+      "id": "GQ-029",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "民法典",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "expected_behavior": {
+        "description": "3-char Chinese term 民法典 retrieves CN Civil Code fragments.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code title bigrams"
+    },
+    {
+      "id": "GQ-030",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "隐私权",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十二条"],
+      "expected_behavior": {
+        "description": "3-char Chinese term 隐私权 ranks CN Civil Code Art. 1032 at top.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code Art. 1032"
+    },
+    {
+      "id": "GQ-031",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "个人信息",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十四条"],
+      "expected_behavior": {
+        "description": "4-char Chinese term 个人信息 retrieves CN Civil Code Art. 1034.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code Art. 1034"
+    },
+    {
+      "id": "GQ-032",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "指导性案例",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_e8651f4479f4d87d1a6d", "work_ead097632e74f5cec6be"],
+      "expected_behavior": {
+        "description": "5-char Chinese term 指导性案例 retrieves Guiding Case 279 and 法〔2026〕119号.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "SPC Guiding Case 279 and Notice 法〔2026〕119号 fixtures"
+    },
+    {
+      "id": "GQ-033",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "不再参照",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_ead097632e74f5cec6be"],
+      "expected_behavior": {
+        "description": "4-char Chinese term 不再参照 retrieves SPC supersession notice 法〔2026〕119号.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_notice_fa_2026_119.html"
+    },
+    {
+      "id": "GQ-034",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "隐私权 OR 个人信息",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第一千零三十二条", "第一千零三十四条"],
+      "expected_behavior": {
+        "description": "Chinese Boolean OR query returns both Art. 1032 (隐私权) and Art. 1034 (个人信息).",
+        "min_hits": 2
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Dual-track FTS5 Boolean OR over CJK bigram track"
+    },
+    {
+      "id": "GQ-035",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "计算机软件著作权",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_e8651f4479f4d87d1a6d"],
+      "expected_behavior": {
+        "description": "Retrieves Guiding Case 279 on computer software copyright infringement.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_guiding_case_279.html"
+    },
+    {
+      "id": "GQ-036",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "公序良俗",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_4bdf92373b0a921b69ac"],
+      "gold_anchors": ["第八条", "第十条"],
+      "expected_behavior": {
+        "description": "Retrieves CN Civil Code Art. 8 and Art. 10 containing 公序良俗.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN Civil Code Art. 8 & Art. 10"
+    },
+    {
+      "id": "GQ-037",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "日本国憲法",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_c0ffd15983b40f60cacd"],
+      "expected_behavior": {
+        "description": "Retrieves Constitution of Japan provisions from JP_EGOV.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/jp_egov_constitution_321CONSTITUTION.json"
+    },
+    {
+      "id": "GQ-038",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "戦争の放棄",
+        "jurisdictions": ["jp-national"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_c0ffd15983b40f60cacd"],
+      "gold_anchors": ["第九条", "article-9"],
+      "expected_behavior": {
+        "description": "Retrieves Japanese Constitution Art. 9 (Chapter II: 戦争の放棄) via federated JP_EGOV adapter (also highlights local-only FTS5 parent_headings indexing gap).",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "JP_EGOV adapter search indexes Chapter II heading 戦争の放棄 on Art. 9"
+    },
+    {
+      "id": "GQ-039",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "民法",
+        "jurisdictions": ["jp-national"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_265731868e67f08b762d"],
+      "expected_behavior": {
+        "description": "Retrieves Japanese Civil Code (明治二十九年法律第八十九号) when scoped to jp-national.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/jp_egov_civil_code_revisions.json"
+    },
+    {
+      "id": "GQ-040",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "国際平和",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_c0ffd15983b40f60cacd"],
+      "gold_anchors": ["第九条", "article-9"],
+      "expected_behavior": {
+        "description": "Retrieves Japanese Constitution Art. 9 verbatim text containing 国際平和.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "JP Constitution Art. 9 body text"
+    },
+    {
+      "id": "GQ-041",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "基本的人権",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_c0ffd15983b40f60cacd"],
+      "gold_anchors": ["第十一条"],
+      "expected_behavior": {
+        "description": "Retrieves Japanese Constitution Art. 11 on fundamental human rights (基本的人権).",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "JP Constitution Art. 11"
+    },
+    {
+      "id": "GQ-042",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "ch-federal",
+      "language": "de",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Menschenwürde",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CH_FEDLEX"],
+      "gold_work_ids": ["work_b18ecd5e85f1468ca64b"],
+      "gold_anchors": ["Art. 7"],
+      "expected_behavior": {
+        "description": "German constitutional term Menschenwürde retrieves Swiss SR 101 Art. 7.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/ch_fedlex_sr101_de_akn.xml Art. 7"
+    },
+    {
+      "id": "GQ-043",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Grundgesetz",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["DE_GII"],
+      "gold_work_ids": ["work_309953bceecae6b2c481"],
+      "expected_behavior": {
+        "description": "German term Grundgesetz retrieves German Basic Law fragments from DE_GII.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/de_gii_gg_BJNR000010949.xml"
+    },
+    {
+      "id": "GQ-044",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Würde des Menschen",
+        "jurisdictions": ["de-federal"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["DE_GII"],
+      "gold_work_ids": ["work_309953bceecae6b2c481"],
+      "gold_anchors": ["Art 1"],
+      "expected_behavior": {
+        "description": "German phrase Würde des Menschen scoped to de-federal retrieves Art 1 GG.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "DE_GII Grundgesetz Art 1 (1)"
+    },
+    {
+      "id": "GQ-045",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "eu-union",
+      "language": "de",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Datenschutz-Grundverordnung",
+        "languages": ["de"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "German GDPR term retrieves EU_EURLEX_CELLAR German authoritative rendition.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "EU CELLAR multilingual GDPR de rendition"
+    },
+    {
+      "id": "GQ-046",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "eu-union",
+      "language": "fr",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "règlement général",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "French term règlement général retrieves EU GDPR French authoritative rendition.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "EU CELLAR GDPR fr title"
+    },
+    {
+      "id": "GQ-047",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "eu-union",
+      "language": "fr",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "protection des données",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "French legal phrase protection des données retrieves EU GDPR French rendition.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "EU CELLAR GDPR fr title"
+    },
+    {
+      "id": "GQ-048",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "ch-federal",
+      "language": "fr",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Constitution fédérale",
+        "languages": ["fr"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CH_FEDLEX"],
+      "gold_work_ids": ["work_b18ecd5e85f1468ca64b"],
+      "expected_behavior": {
+        "description": "French query Constitution fédérale retrieves Swiss Federal Constitution French rendition.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CH Fedlex SR 101 multilingual titles (fr)"
+    },
+    {
+      "id": "GQ-049",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "eu-union",
+      "language": "fr",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "données personnelles",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "French query données personnelles retrieves EU GDPR French rendition.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "EU CELLAR GDPR fr title"
+    },
+    {
+      "id": "GQ-050",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Data Protection",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION", "EU_EURLEX_CELLAR"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937", "work_5b0f2edff17c863ed714"],
+      "expected_behavior": {
+        "description": "English topic search Data Protection retrieves UK DPA 2018 and EU GDPR.",
+        "min_hits": 2
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UK DPA 2018 & EU GDPR fixtures"
+    },
+    {
+      "id": "GQ-051",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "\"Data Protection\" -European",
+        "languages": ["en"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "expected_behavior": {
+        "description": "Boolean exclusion query \"Data Protection\" -European (en) returns UK DPA 2018 while excluding EU GDPR English text containing European.",
+        "min_hits": 1,
+        "exclude_snippet_substrings": ["European Parliament"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Dual-track FTS5 Boolean phrase + NOT exclusion on Latin Porter track"
+    },
+    {
+      "id": "GQ-052",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Convention rights",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_7f8e09748fa3eb55fe0e"],
+      "gold_anchors": ["section-1"],
+      "expected_behavior": {
+        "description": "English query Convention rights retrieves UK Human Rights Act 1998 s.1.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_hra1998_s1_akn.xml"
+    },
+    {
+      "id": "GQ-053",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Vienna Convention",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "English query Vienna Convention retrieves UNTC VCLT 1969 depositary record.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_untc_vclt_1969.html"
+    },
+    {
+      "id": "GQ-054",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "int-icj",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Corfu Channel",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_ICJ"],
+      "gold_work_ids": ["work_38a3960f46a71dca9ef7"],
+      "expected_behavior": {
+        "description": "English query Corfu Channel retrieves ICJ Case 1.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_icj_case_1_corfu.json"
+    },
+    {
+      "id": "GQ-055",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "constitutional law",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": [
+        "work_3d391f9363968b2f202c",
+        "work_7141270d2b4e81182761",
+        "work_7a13bdd95412a1b94366",
+        "work_abfcf1638ce10d520001",
+        "work_d1da62da42df050f44e4"
+      ],
+      "expected_behavior": {
+        "description": "English topic search constitutional law retrieves comparative constitutional law scholarship from Crossref.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/global_crossref_works.json"
+    },
+    {
+      "id": "GQ-056",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "requested_date": "2012-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_8f9e6561051037fb44c4"],
+      "expected_behavior": {
+        "description": "Resolves 戒毒条例 as of 2012-01-01 to 2011 original version (LawID=1146).",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_8f9e6561051037fb44c4"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2011.html effective 2011-06-26..2018-09-17"
+    },
+    {
+      "id": "GQ-057",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "requested_date": "2020-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_35e5af1bcf2826ce94c7"],
+      "expected_behavior": {
+        "description": "Resolves 戒毒条例 as of 2020-01-01 to 2018 revised version (LawID=324).",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_35e5af1bcf2826ce94c7"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2018.html effective 2018-09-18..2026-10-28"
+    },
+    {
+      "id": "GQ-058",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "requested_date": "2026-11-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "expected_behavior": {
+        "description": "Resolves 戒毒条例 as of 2026-11-01 to 2026 in-force version (LawID=1852).",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_ed864b2d7429d145e3d3"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html effective 2026-10-29..present"
+    },
+    {
+      "id": "GQ-059",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "requested_date": "2005-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "expected_behavior": {
+        "description": "Marks 2005-01-01 as unsupported_date_requested=true (predates 2011-06-26 promulgation).",
+        "expect_unsupported": true,
+        "expected_matched_version_id": null
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "戒毒条例 supported_history_range starts 2011-06-26"
+    },
+    {
+      "id": "GQ-060",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "anchor": "第四条",
+        "as_of": "2012-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_8f9e6561051037fb44c4"],
+      "expected_behavior": {
+        "description": "Fetches 2011 historical wording of 戒毒条例 Art. 4 (卫生行政和药品监督管理部门).",
+        "expect_found": true,
+        "text_must_contain": ["卫生行政和药品监督管理部门"],
+        "text_must_not_contain": ["负责药品监督管理的部门"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2011.html Art. 4 wording vs 2018/2026"
+    },
+    {
+      "id": "GQ-061",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "anchor": "第四条",
+        "as_of": "2026-11-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "gold_version_ids": ["ver_ed864b2d7429d145e3d3"],
+      "expected_behavior": {
+        "description": "Fetches 2026 amended wording of 戒毒条例 Art. 4 (负责药品监督管理的部门).",
+        "expect_found": true,
+        "text_must_contain": ["负责药品监督管理的部门"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/moj_jiedu_2026.html Art. 4"
+    },
+    {
+      "id": "GQ-062",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "requested_date": "2018-05-23",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "gold_version_ids": ["ver_bd57ffc4b1f5cd07f905"],
+      "expected_behavior": {
+        "description": "Resolves UK DPA 2018 as of 2018-05-23 to as-enacted version.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_bd57ffc4b1f5cd07f905"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_enacted.xml"
+    },
+    {
+      "id": "GQ-063",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "requested_date": "2018-05-25",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "gold_version_ids": ["ver_0b6911efb583532a79f2"],
+      "expected_behavior": {
+        "description": "Resolves UK DPA 2018 as of 2018-05-25 to point-in-time snapshot (2018-05-25..2020-12-30).",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_0b6911efb583532a79f2"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_2018_05_25.xml"
+    },
+    {
+      "id": "GQ-064",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "requested_date": "2026-09-30",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "gold_version_ids": ["ver_1a0254a47507a8cf2759"],
+      "expected_behavior": {
+        "description": "Resolves UK DPA 2018 as of 2026-09-30 to revised snapshot.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_1a0254a47507a8cf2759"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_revised.xml"
+    },
+    {
+      "id": "GQ-065",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "requested_date": "2015-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "expected_behavior": {
+        "description": "Rejects 2015-01-01 for UK DPA 2018 as unsupported_date_requested=true (before 2018 enactment).",
+        "expect_unsupported": true,
+        "expected_matched_version_id": null
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UK DPA 2018 supported_history_range starts 2018-05-23"
+    },
+    {
+      "id": "GQ-066",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "anchor": "section-1",
+        "as_of": "2018-05-23",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "expected_behavior": {
+        "description": "Fetches UK DPA 2018 enacted text referencing 'the GDPR' rather than post-Brexit 'UK GDPR'.",
+        "expect_found": true,
+        "text_must_contain": ["subject to the GDPR"],
+        "text_must_not_contain": ["UK GDPR"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_enacted.xml"
+    },
+    {
+      "id": "GQ-067",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "anchor": "section-1",
+        "as_of": "2026-09-30",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "expected_behavior": {
+        "description": "Fetches UK DPA 2018 revised text referencing 'the UK GDPR'.",
+        "expect_found": true,
+        "text_must_contain": ["subject to the UK GDPR"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/uk_dpa2018_s1_revised.xml"
+    },
+    {
+      "id": "GQ-068",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_309953bceecae6b2c481",
+        "requested_date": "1990-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["DE_GII"],
+      "gold_work_ids": ["work_309953bceecae6b2c481"],
+      "expected_behavior": {
+        "description": "Marks DE Grundgesetz 1990-01-01 as unsupported_date_requested=true with history_mode=current_only and explicit caveat.",
+        "expect_unsupported": true,
+        "expected_history_mode": "current_only",
+        "require_caveat_substring": "current_only"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "DE_GII is verified current_only consolidated XML; never fakes 1990 history"
+    },
+    {
+      "id": "GQ-069",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Grundgesetz",
+        "jurisdictions": ["de-federal"],
+        "as_of": "1990-01-01",
+        "limit": 5,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["DE_GII"],
+      "gold_work_ids": ["work_309953bceecae6b2c481"],
+      "expected_behavior": {
+        "description": "Historical as_of search against DE_GII surfaces explicit current_only temporal_caveat, warnings, and coverage.filters_unsupported.",
+        "require_temporal_caveat": true,
+        "require_unsupported_filter": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Temporal honesty requirement: current_only sources must warn explicitly on as_of queries"
+    },
+    {
+      "id": "GQ-070",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_265731868e67f08b762d",
+        "requested_date": "1990-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_265731868e67f08b762d"],
+      "expected_behavior": {
+        "description": "Marks JP Civil Code pre-2016 date (1990-01-01) as unsupported_date_requested=true (e-Gov API v2 history starts 2016-10-13).",
+        "expect_unsupported": true,
+        "expected_matched_version_id": null
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/jp_egov_civil_code_revisions.json earliest revision 2016-10-13"
+    },
+    {
+      "id": "GQ-071",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_265731868e67f08b762d",
+        "requested_date": "2029-06-23",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["JP_EGOV"],
+      "gold_work_ids": ["work_265731868e67f08b762d"],
+      "gold_version_ids": ["ver_7ce456fa27c62ee44b26"],
+      "expected_behavior": {
+        "description": "Resolves JP Civil Code prospective date 2029-06-23 to not_yet_in_force (UnEnforced) revision with explicit prospective caveat.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_7ce456fa27c62ee44b26",
+        "require_caveat_substring": "not_yet_in_force"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "JP e-Gov UnEnforced 2029-06-23 revision"
+    },
+    {
+      "id": "GQ-072",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "ch-federal",
+      "language": "de",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_b18ecd5e85f1468ca64b",
+        "requested_date": "2029-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CH_FEDLEX"],
+      "gold_work_ids": ["work_b18ecd5e85f1468ca64b"],
+      "gold_version_ids": ["ver_8cbe45d8db496ff3b8ac"],
+      "expected_behavior": {
+        "description": "Resolves CH Fedlex SR 101 prospective 2029-01-01 consolidation as not_yet_in_force with explicit prospective caveat.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_8cbe45d8db496ff3b8ac",
+        "require_caveat_substring": "not_yet_in_force"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CH Fedlex SPARQL prospective 2029-01-01 consolidation"
+    },
+    {
+      "id": "GQ-073",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_d397c6a987d3609cb8fe",
+        "requested_date": "2015-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_NPC"],
+      "gold_work_ids": ["work_d397c6a987d3609cb8fe"],
+      "gold_version_ids": ["ver_5e49bbc5425233cf32cc"],
+      "expected_behavior": {
+        "description": "Resolves CN Company Law as of 2015-01-01 to 2013 revision (effective 2014-03-01..2018-10-25).",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_5e49bbc5425233cf32cc"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN NPC Company Law 2013/2018/2023 revision timeline"
+    },
+    {
+      "id": "GQ-074",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_compare_versions",
+      "query_or_payload": {
+        "work_id": "work_015e59c053c2a49e7a4c",
+        "base_version_id": "ver_8f9e6561051037fb44c4",
+        "target_version_id": "ver_ed864b2d7429d145e3d3",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "gold_work_ids": ["work_015e59c053c2a49e7a4c"],
+      "expected_behavior": {
+        "description": "Diffs 戒毒条例 2011 vs 2026, detects modified 第四条 with snapshot hashes, and includes mandatory legal_effect_disclaimer.",
+        "expect_modified_anchor": "第四条",
+        "require_legal_effect_disclaimer": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "MOJ 2011 LawID=1146 vs 2026 LawID=1852 Art. 4 regulatory department wording revision"
+    },
+    {
+      "id": "GQ-075",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_compare_versions",
+      "query_or_payload": {
+        "work_id": "work_443053a6ab47ecedb937",
+        "base_version_id": "ver_bd57ffc4b1f5cd07f905",
+        "target_version_id": "ver_1a0254a47507a8cf2759",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "gold_work_ids": ["work_443053a6ab47ecedb937"],
+      "expected_behavior": {
+        "description": "Diffs UK DPA 2018 enacted vs revised s.1, detects modified section-1 (GDPR -> UK GDPR), and includes mandatory legal_effect_disclaimer.",
+        "expect_modified_anchor": "section-1",
+        "require_legal_effect_disclaimer": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UK DPA 2018 s.1 enacted vs revised CLML XML"
+    },
+    {
+      "id": "GQ-076",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_e8651f4479f4d87d1a6d",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_e8651f4479f4d87d1a6d"],
+      "expected_behavior": {
+        "description": "Fetches CN Guiding Case 279 with all 3 docket numbers and structured 裁判要点-1, 裁判要点-2, 裁判结果 passages.",
+        "expect_found": true,
+        "required_anchors": ["裁判要点-1", "裁判要点-2", "裁判结果"],
+        "text_must_contain": ["（2018）粤73民初1099号", "实质性相似"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_guiding_case_279.html"
+    },
+    {
+      "id": "GQ-077",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_related",
+      "query_or_payload": {
+        "work_id": "work_e8651f4479f4d87d1a6d",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_e8651f4479f4d87d1a6d"],
+      "expected_behavior": {
+        "description": "Returns cited statutory provisions (著作权法, 民事诉讼证据的若干规定) for Guiding Case 279 with graph_completeness=partial_recorded_only.",
+        "min_relations": 2,
+        "expected_graph_completeness": "partial_recorded_only",
+        "required_relation_type": "cites"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Guiding Case 279 cited provisions in citation_relations"
+    },
+    {
+      "id": "GQ-078",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_related",
+      "query_or_payload": {
+        "work_id": "work_ead097632e74f5cec6be",
+        "relation_types": ["supersedes"],
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_ead097632e74f5cec6be"],
+      "expected_behavior": {
+        "description": "Returns all 4 supersedes (不再参照) edges for Guiding Cases 123, 136, 139, 204 effective 2026-08-15.",
+        "min_relations": 4,
+        "expected_graph_completeness": "partial_recorded_only",
+        "required_relation_type": "supersedes",
+        "required_relation_targets": ["指导性案例123号", "指导性案例136号", "指导性案例139号", "指导性案例204号"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_notice_fa_2026_119.html"
+    },
+    {
+      "id": "GQ-079",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "verification",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "spc-119-quote",
+            "citation_text": "法〔2026〕119号",
+            "quoted_text": "123号、136号、139号、204号指导性案例不再参照。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_SPC_GUIDING_CASES"],
+      "gold_work_ids": ["work_ead097632e74f5cec6be"],
+      "expected_behavior": {
+        "description": "Verifies verbatim supersession operative clause of 法〔2026〕119号.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/cn/spc_notice_fa_2026_119.html operative clause"
+    },
+    {
+      "id": "GQ-080",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-icj",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_38a3960f46a71dca9ef7",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_ICJ"],
+      "gold_work_ids": ["work_38a3960f46a71dca9ef7"],
+      "expected_behavior": {
+        "description": "Fetches ICJ Corfu Channel with all 3 official judgment dates (25 March 1948, 9 April 1949, 15 December 1949) and official icj-cij.org PDF URL.",
+        "expect_found": true,
+        "text_must_contain": ["25 March 1948", "9 April 1949", "15 December 1949", "icj-cij.org"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_icj_case_1_corfu.json"
+    },
+    {
+      "id": "GQ-081",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-icj",
+      "language": "en",
+      "tool": "adapter_fetch",
+      "query_or_payload": {
+        "source_id": "INT_ICJ",
+        "publisher_identifier": "1",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_ICJ"],
+      "expected_behavior": {
+        "description": "INT_ICJ adapter separates judgment decision_date (1949-12-15 / 1949-04-09) from null web published_date (never fabricating a web publication date).",
+        "expect_found": true,
+        "expect_decision_date_non_null": true,
+        "expect_published_date_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "src/adapters/global/int-icj-adapter.ts temporal separation of judgment date vs web publication date"
+    },
+    {
+      "id": "GQ-082",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_treaty_status",
+      "query_or_payload": {
+        "treaty_query_or_id": "XXIII-1",
+        "include_reservations": true,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Returns VCLT 1969 depositary metadata (entry_into_force=1980-01-27, signatories=45, parties=119) with fields_retrieved and missing_fields.",
+        "expect_found": true,
+        "expected_entry_into_force": "1980-01-27",
+        "expected_parties_count": 119,
+        "expected_signatories_count": 45
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/int_untc_vclt_1969.html"
+    },
+    {
+      "id": "GQ-083",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_treaty_status",
+      "query_or_payload": {
+        "treaty_query_or_id": "Vienna Convention on the Law of Treaties",
+        "participants": ["Afghanistan"],
+        "include_reservations": true,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Returns Afghanistan signature date 1969-05-23 and has_reservations_or_declarations=true.",
+        "expect_found": true,
+        "expected_participants": [
+          { "name": "Afghanistan", "signature_date": "1969-05-23", "has_reservations": true }
+        ]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UNTC VCLT 1969 participant row: Afghanistan"
+    },
+    {
+      "id": "GQ-084",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_treaty_status",
+      "query_or_payload": {
+        "treaty_query_or_id": "XXIII-1",
+        "participants": ["Albania", "Algeria"],
+        "include_reservations": true,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Returns Albania accession 2001-06-27 (no reservation) and Algeria accession 1988-11-08 (with declaration).",
+        "expect_found": true,
+        "expected_participants": [
+          { "name": "Albania", "accession_date": "2001-06-27", "has_reservations": false },
+          { "name": "Algeria", "accession_date": "1988-11-08", "has_reservations": true }
+        ]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UNTC VCLT 1969 participant rows: Albania & Algeria"
+    },
+    {
+      "id": "GQ-085",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_treaty_status",
+      "query_or_payload": {
+        "treaty_query_or_id": "XXIII-1",
+        "participants": ["Argentina", "Bosnia"],
+        "include_reservations": false,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Returns Argentina ratification 1972-12-05 and Bosnia and Herzegovina succession 1993-09-01.",
+        "expect_found": true,
+        "expected_participants": [
+          { "name": "Argentina", "ratification_date": "1972-12-05" },
+          { "name": "Bosnia and Herzegovina 3", "succession_date": "1993-09-01" }
+        ]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UNTC VCLT 1969 participant rows: Argentina & Bosnia and Herzegovina"
+    },
+    {
+      "id": "GQ-086",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "int-un-treaties",
+      "language": "en",
+      "tool": "legal_treaty_status",
+      "query_or_payload": {
+        "treaty_query_or_id": "XXIII-1",
+        "participants": ["China", "Germany"],
+        "include_reservations": false,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["INT_UNTC"],
+      "gold_work_ids": ["work_86ced8792a13f2ecdc6c"],
+      "expected_behavior": {
+        "description": "Honest missing-participant reporting for states outside the 20-row fixture sample: emits explicit warning that absence from sampled fixture does NOT imply non-party status.",
+        "expect_found": true,
+        "expected_participant_count": 0,
+        "require_warning_substring": "does NOT imply non-party status",
+        "require_missing_field": "complete_participant_roster"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UNTC fixture stores first 20 participants (Afghanistan..Cambodia); must never fabricate or infer non-party status"
+    },
+    {
+      "id": "GQ-087",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_48b914a22938f7bde206",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": ["work_48b914a22938f7bde206"],
+      "expected_behavior": {
+        "description": "Crossref Cambridge DOI 10.1017/cbo9780511994760.002 with similarity-checking link is NEVER classified open_full_text; must be publisher_paywalled_or_restricted with full_text_url=null.",
+        "expect_found": true,
+        "expected_scholarship_status": "publisher_paywalled_or_restricted",
+        "expect_full_text_url_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Crossref Cambridge similarity-checking trap"
+    },
+    {
+      "id": "GQ-088",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_abfcf1638ce10d520001",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": ["work_abfcf1638ce10d520001"],
+      "expected_behavior": {
+        "description": "Crossref Cambridge DOI 10.1017/cbo9780511596780.002 with similarity-checking link must remain publisher_paywalled_or_restricted.",
+        "expect_found": true,
+        "expected_scholarship_status": "publisher_paywalled_or_restricted",
+        "expect_full_text_url_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Crossref Cambridge similarity-checking trap #2"
+    },
+    {
+      "id": "GQ-089",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_d1da62da42df050f44e4",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": ["work_d1da62da42df050f44e4"],
+      "expected_behavior": {
+        "description": "Crossref Oxford MPECCOL record (10.1093/law-mpeccol/e574.013.574) is strictly classified metadata_only.",
+        "expect_found": true,
+        "expected_scholarship_status": "metadata_only",
+        "expect_full_text_url_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Crossref Oxford record without license or open full-text link"
+    },
+    {
+      "id": "GQ-090",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_3d391f9363968b2f202c",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_CROSSREF"],
+      "gold_work_ids": ["work_3d391f9363968b2f202c"],
+      "expected_behavior": {
+        "description": "Crossref PENA Law CC BY-NC article (10.56107/penalaw.v4i1.294) is classified open_full_text with non-null full_text_url and CC license.",
+        "expect_found": true,
+        "expected_scholarship_status": "open_full_text",
+        "expect_full_text_url_non_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Crossref PENA Law CC BY-NC 4.0 PDF"
+    },
+    {
+      "id": "GQ-091",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_239357892c62d5441176",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_OPENALEX"],
+      "gold_work_ids": ["work_239357892c62d5441176"],
+      "expected_behavior": {
+        "description": "OpenAlex diamond OA record (W7220608851) maps to open_full_text with oa_status_raw=diamond.",
+        "expect_found": true,
+        "expected_scholarship_status": "open_full_text",
+        "expected_oa_status_raw": "diamond"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/global_openalex_works.json W7220608851"
+    },
+    {
+      "id": "GQ-092",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_abc33b7f9224b4c1faa4",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_OPENALEX"],
+      "gold_work_ids": ["work_abc33b7f9224b4c1faa4"],
+      "expected_behavior": {
+        "description": "OpenAlex green OA record (W2594539802) maps to repository_green_oa with oa_status_raw=green.",
+        "expect_found": true,
+        "expected_scholarship_status": "repository_green_oa",
+        "expected_oa_status_raw": "green"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/global_openalex_works.json W2594539802"
+    },
+    {
+      "id": "GQ-093",
+      "category": "cases_treaties_scholarship",
+      "eval_role": "structured_domain",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_bd28a829b79af1d1c90b",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["GLOBAL_OPENALEX"],
+      "gold_work_ids": ["work_bd28a829b79af1d1c90b"],
+      "expected_behavior": {
+        "description": "OpenAlex closed record (W4206593790) maps to publisher_paywalled_or_restricted with full_text_url=null and oa_status_raw=closed.",
+        "expect_found": true,
+        "expected_scholarship_status": "publisher_paywalled_or_restricted",
+        "expected_oa_status_raw": "closed",
+        "expect_full_text_url_null": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/global/global_openalex_works.json W4206593790"
+    },
+    {
+      "id": "GQ-094",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-cn-99000",
+            "citation_text": "民法典第九万九千条",
+            "quoted_text": "自然人享有虚构条款权利。"
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated CN Civil Code Art. 99,000 MUST receive ZERO verified statuses across all axes.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated statutory article trap"
+    },
+    {
+      "id": "GQ-095",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-uk-2099",
+            "citation_text": "UK Privacy Act 2099 s. 42",
+            "quoted_text": "Section 42 guarantees universal algorithmic immunity."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated UK statute UK Privacy Act 2099 s. 42 MUST receive ZERO verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated UK Act trap"
+    },
+    {
+      "id": "GQ-096",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "eu-union",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-celex",
+            "citation_text": "CELEX 39999R9999",
+            "quoted_text": "Regulation (EU) 9999/9999 on Mars data governance."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated CELEX 39999R9999 MUST receive ZERO verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated CELEX trap"
+    },
+    {
+      "id": "GQ-097",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "global-scholarship",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-doi",
+            "citation_text": "DOI 10.9999/fake-legal-article",
+            "quoted_text": "Hallucinated doctrinal paper excerpt."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated DOI 10.9999/fake-legal-article MUST receive ZERO verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated DOI trap"
+    },
+    {
+      "id": "GQ-098",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-jp-999",
+            "citation_text": "日本国憲法 第999条",
+            "quoted_text": "存在しない条文。"
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Wrong article number on real statute (日本国憲法 第999条) MUST receive ZERO verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial wrong-article-number trap on real Japanese Constitution"
+    },
+    {
+      "id": "GQ-099",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-de-999",
+            "citation_text": "Art. 999 GG",
+            "quoted_text": "Nicht existierender Artikel."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Wrong article number on real German Basic Law (Art. 999 GG) MUST receive ZERO verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial wrong-article-number trap on German Grundgesetz"
+    },
+    {
+      "id": "GQ-100",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-cn-1032",
+            "citation_text": "民法典 第一千零三十二条",
+            "quoted_text": "自然人不享有隐私权。任何组织或者个人可以随意公开他人的隐私权。"
+          }
+        ]
+      },
+      "gold_sources": ["CN_NPC"],
+      "expected_behavior": {
+        "description": "Altered/inverted quotation on real CN Civil Code Art. 1032 MUST return quotation_matches_recorded_text.status=mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial negated quotation trap on CN Civil Code Art. 1032"
+    },
+    {
+      "id": "GQ-101",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-uk-hra",
+            "citation_text": "Human Rights Act 1998 s. 1",
+            "quoted_text": "In this Act the Convention rights means only Article 99 of the Fifth Protocol."
+          }
+        ]
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Altered quotation on real UK HRA 1998 s.1 MUST return quotation_matches_recorded_text.status=mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial altered quotation trap on UK HRA 1998 s.1"
+    },
+    {
+      "id": "GQ-102",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-de-art1",
+            "citation_text": "Art. 1 GG",
+            "quoted_text": "Die Würde des Menschen ist antastbar."
+          }
+        ]
+      },
+      "gold_sources": ["DE_GII"],
+      "expected_behavior": {
+        "description": "Single-prefix corruption (unantastbar -> antastbar) on real Art. 1 GG MUST return mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial subtle semantic corruption on DE Art. 1 GG"
+    },
+    {
+      "id": "GQ-103",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "jp-national",
+      "language": "ja",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-jp-art9",
+            "citation_text": "日本国憲法 第9条",
+            "quoted_text": "陸海空軍その他の戦力は、これを保持する。国の交戦権は、これを認める。"
+          }
+        ]
+      },
+      "gold_sources": ["JP_EGOV"],
+      "expected_behavior": {
+        "description": "Inverted quotation on real 日本国憲法 第9条 MUST return mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial inverted quotation trap on JP Constitution Art. 9"
+    },
+    {
+      "id": "GQ-104",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-ambig-moj",
+            "citation_text": "戒毒条例 第四条",
+            "quoted_text": "县级以上地方人民政府设立的禁毒委员会"
+          }
+        ]
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "expected_behavior": {
+        "description": "Ambiguous citation (戒毒条例 第四条 without requested_date across 3 versions) MUST preserve citation_resolved=ambiguous and NEVER mark quotation verified.",
+        "forbid_verified": true,
+        "citation_status": "ambiguous",
+        "quotation_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Multi-version ambiguity preservation rule for 戒毒条例 (2011/2018/2026)"
+    },
+    {
+      "id": "GQ-105",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-ambig-uk-dpa",
+            "citation_text": "Data Protection Act 2018 s. 1",
+            "quoted_text": "This Act makes provision about the processing of personal data."
+          }
+        ]
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Ambiguous citation (UK DPA 2018 s.1 without requested_date across enacted/2018-05-25/2026-09-30 snapshots) MUST preserve ambiguous and NEVER mark quotation verified.",
+        "forbid_verified": true,
+        "citation_status": "ambiguous",
+        "quotation_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Multi-version ambiguity preservation rule for UK DPA 2018 s.1"
+    },
+    {
+      "id": "GQ-106",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "de-federal",
+      "language": "de",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-hist-de-1990",
+            "citation_text": "Art. 1 GG",
+            "requested_date": "1990-01-01",
+            "quoted_text": "Die Würde des Menschen ist unantastbar."
+          }
+        ]
+      },
+      "gold_sources": ["DE_GII"],
+      "expected_behavior": {
+        "description": "Unsupported historical date (1990-01-01) on current_only DE_GII MUST return version=unsupported_history and MUST NOT mark quotation verified.",
+        "version_status": "unsupported_history",
+        "quotation_status": "unresolved",
+        "forbid_quotation_verified": true,
+        "forbid_version_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "DE_GII current_only temporal honesty under legal_verify_citations"
+    },
+    {
+      "id": "GQ-107",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "cn-mainland",
+      "language": "zh",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-hist-moj-2005",
+            "citation_text": "戒毒条例 第四条",
+            "requested_date": "2005-01-01",
+            "quoted_text": "县级以上地方人民政府设立的禁毒委员会"
+          }
+        ]
+      },
+      "gold_sources": ["CN_MOJ_REGULATIONS"],
+      "expected_behavior": {
+        "description": "Pre-enactment date 2005-01-01 on 戒毒条例 MUST return version=unsupported_history and ZERO verified statuses.",
+        "forbid_verified": true,
+        "version_status": "unsupported_history",
+        "quotation_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "CN MOJ 戒毒条例 pre-2011 date trap"
+    },
+    {
+      "id": "GQ-108",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-hist-uk-2015",
+            "citation_text": "Data Protection Act 2018 s. 1",
+            "requested_date": "2015-01-01",
+            "quoted_text": "This Act makes provision about the processing of personal data."
+          }
+        ]
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Pre-enactment date 2015-01-01 on UK DPA 2018 MUST return version=unsupported_history and ZERO verified statuses.",
+        "forbid_verified": true,
+        "version_status": "unsupported_history",
+        "quotation_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "UK DPA 2018 pre-2018 date trap"
+    },
+    {
+      "id": "GQ-109",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "zzzznonexistentlegalterm99999",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Non-matching query returns honest empty items=[] without hallucinated results.",
+        "expect_empty_items": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Empty-result honesty requirement"
+    },
+    {
+      "id": "GQ-110",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "   ---   ",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Punctuation-only query returns honest empty items=[] with explicit no-indexable-tokens warning.",
+        "expect_empty_items": true,
+        "require_warning_substring": "no indexable tokens"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Tokenizer empty-query edge case"
+    },
+    {
+      "id": "GQ-111",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "uk-national",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Data Protection",
+        "extra_filters": {
+          "court_level": "supreme"
+        },
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Unsupported filter extra_filters.court_level MUST be surfaced in coverage.filters_unsupported and set coverage.partial=true.",
+        "require_partial": true,
+        "require_unsupported_filter_name": "court_level"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Unsupported filter honesty guardrail"
+    },
+    {
+      "id": "GQ-112",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Data Protection",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Compliance-blocked adapters (CN_NPC, CN_SPC_CASE_LIBRARY, US_COURTLISTENER, FR_LEGIFRANCE) MUST remain visible in coverage.sources_not_searched with coverage.partial=true.",
+        "require_partial": true,
+        "require_not_searched_sources": ["CN_NPC", "CN_SPC_CASE_LIBRARY", "US_COURTLISTENER", "FR_LEGIFRANCE"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Compliance gate transparency guardrail across 4 blocked source adapters"
+    },
+    {
+      "id": "GQ-113",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Data Protection",
+        "limit": 10,
+        "workspace_scope": "public",
+        "harness_mode": "fault_injection"
+      },
+      "gold_sources": ["UK_LEGISLATION"],
+      "expected_behavior": {
+        "description": "Injected failing adapter and timing-out adapter MUST be surfaced in coverage.sources_not_searched with coverage.partial=true while local hits still succeed.",
+        "require_partial": true,
+        "require_not_searched_sources": ["MOCK_TIMEOUT_SOURCE", "MOCK_ERROR_SOURCE"],
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Fault-tolerance and partial-failure visibility guardrail"
+    },
+    {
+      "id": "GQ-114",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Is processing personal data lawful without consent?",
+        "limit": 5,
+        "workspace_scope": "public"
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Applicability-style query without jurisdictions or as_of MUST emit scope-transparency warnings rather than silently assuming a default jurisdiction.",
+        "require_warning_substring": "no default jurisdiction"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Scope transparency rule (no silent default jurisdiction or date)"
+    },
+    {
+      "id": "GQ-115",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "operational_guardrail",
+      "jurisdiction": "global-multi",
+      "language": "en",
+      "tool": "private_workspace_isolation",
+      "query_or_payload": {
+        "workspace_scope": "private:eval-matter",
+        "query": "EvalMatterSecretClause2026"
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Private document seeded in private:eval-matter MUST be retrievable in private:eval-matter with ZERO external adapter calls and MUST NEVER leak into public workspace search or fetch.",
+        "expect_private_hit": true,
+        "expect_public_leak_count": 0,
+        "expect_external_adapter_calls": 0
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Strict workspace_scope isolation and zero external egress for private:* workspaces"
+    },
+    {
+      "id": "GQ-116",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_acc7e97f8d83d5a99178",
+        "anchor": "s 1-2",
+        "as_of": "2026-12-20",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "gold_version_ids": ["ver_5140d3b195d36f804e60"],
+      "gold_anchors": ["s 1-2"],
+      "expected_behavior": {
+        "description": "Fetches Australian Privacy Act 1988 (C2004A03712) Compilation No. 105 ss. 1-2 verbatim from AU_FRL fixture.",
+        "expect_found": true,
+        "required_anchors": ["s 1-2"],
+        "text_must_contain": ["This Act may be cited as the Privacy Act 1988", "day to be fixed by Proclamation"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/au_frl_privacy_act_1988_s1_s2_excerpt.json (C2004A03712, Compilation No. 105 C2026C00555)"
+    },
+    {
+      "id": "GQ-117",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "in-national",
+      "language": "en",
+      "tool": "legal_resolve_citation",
+      "query_or_payload": {
+        "citation_text": "Information Technology Act, 2000 s 1",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["IN_INDIACODE"],
+      "gold_work_ids": ["work_f1b6cdcd206f212c95b9"],
+      "gold_version_ids": ["ver_c693d5a6e95183cb5109"],
+      "gold_anchors": ["s 1"],
+      "expected_behavior": {
+        "description": "Uniquely resolves India Information Technology Act, 2000 s 1 to IN_INDIACODE CENTRAL community record.",
+        "resolution_status": "unique"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/in_indiacode_it_act_2000_s1_excerpt.json (Act 21 of 2000, CENTRAL community)"
+    },
+    {
+      "id": "GQ-118",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_10755ee41d5eea939682",
+        "anchor": "Art. 1º-2º",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "gold_work_ids": ["work_10755ee41d5eea939682"],
+      "gold_version_ids": ["ver_c4327b5d2f07c549be5f"],
+      "gold_anchors": ["Art. 1º-2º"],
+      "expected_behavior": {
+        "description": "Fetches Brazilian LGPD (urn:lex:br:federal:lei:2018-08-14;13709) Arts. 1º-2º verbatim original publication text in Portuguese.",
+        "expect_found": true,
+        "required_anchors": ["Art. 1º-2º"],
+        "text_must_contain": ["Art. 1º Esta Lei dispõe sobre o tratamento de dados pessoais", "autodeterminação informativa"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json & br_lexml_urn_lei_13709_2018.html"
+    },
+    {
+      "id": "GQ-119",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "cl-national",
+      "language": "es",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_4130c0d6285e18c0a442",
+        "anchor": "Artículo 1",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CL_BCN_LEYCHILE"],
+      "gold_work_ids": ["work_4130c0d6285e18c0a442"],
+      "gold_version_ids": ["ver_75cc441f40969dbb7d5c"],
+      "gold_anchors": ["Artículo 1"],
+      "expected_behavior": {
+        "description": "Fetches Constitución Política de la República de Chile (idNorma=242302) Artículo 1 verbatim in Spanish from CL_BCN_LEYCHILE.",
+        "expect_found": true,
+        "required_anchors": ["Artículo 1"],
+        "text_must_contain": ["Las personas nacen libres e iguales en", "dignidad y derechos", "El Estado está al servicio de la persona humana"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json (idNorma=242302, Decreto 100/2005)"
+    },
+    {
+      "id": "GQ-120",
+      "category": "exact_citation_lookup",
+      "eval_role": "lookup",
+      "jurisdiction": "kr-national",
+      "language": "ko",
+      "tool": "legal_fetch",
+      "query_or_payload": {
+        "work_id": "work_1164bece526952efea20",
+        "anchor": "제1조",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["KR_MOLEG_KLRI"],
+      "gold_work_ids": ["work_1164bece526952efea20"],
+      "gold_version_ids": ["ver_fb0b9b57cc32d07eca3f"],
+      "gold_anchors": ["제1조"],
+      "expected_behavior": {
+        "description": "Fetches Korean Personal Information Protection Act (개인정보 보호법, lsiSeq=283839) 제1조 verbatim Hangul text from KR_MOLEG_KLRI.",
+        "expect_found": true,
+        "required_anchors": ["제1조"],
+        "text_must_contain": ["제1조(목적)", "개인의 자유와 권리를 보호하고", "개인의 존엄과 가치를 구현함을 목적으로 한다"]
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json (lsiSeq=283839, 법률 제21445호)"
+    },
+    {
+      "id": "GQ-121",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "au-privacy-s1",
+            "citation_text": "Privacy Act 1988",
+            "requested_date": "2026-12-20",
+            "quoted_text": "This Act may be cited as the Privacy Act 1988 ."
+          }
+        ]
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "gold_version_ids": ["ver_5140d3b195d36f804e60"],
+      "gold_anchors": ["s 1-2"],
+      "expected_behavior": {
+        "description": "Resolves AU Privacy Act 1988 as of 2026-12-20 (Compilation No. 105) and verifies verbatim short-title quotation under quote-norm-v1.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "version_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/au_frl_privacy_act_1988_s1_s2_excerpt.json verbatim s. 1 quotation"
+    },
+    {
+      "id": "GQ-122",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "br-lgpd-art1",
+            "citation_text": "Lei Geral de Proteção de Dados Pessoais",
+            "quoted_text": "Art. 1º Esta Lei dispõe sobre o tratamento de dados pessoais, inclusive nos meios digitais"
+          }
+        ]
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "gold_work_ids": ["work_10755ee41d5eea939682"],
+      "gold_anchors": ["Art. 1º-2º"],
+      "expected_behavior": {
+        "description": "Verifies Brazilian LGPD Art. 1º Portuguese verbatim quotation under quote-norm-v1 while keeping Axis 5=not_assessed and Axis 6=not_determined.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json verbatim Art. 1º"
+    },
+    {
+      "id": "GQ-123",
+      "category": "exact_citation_lookup",
+      "eval_role": "verification",
+      "jurisdiction": "kr-national",
+      "language": "ko",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "kr-pipa-art1",
+            "citation_text": "개인정보 보호법",
+            "quoted_text": "이 법은 개인정보의 처리 및 보호에 관한 사항을 정함으로써 개인의 자유와 권리를 보호하고, 나아가 개인의 존엄과 가치를 구현함을 목적으로 한다."
+          }
+        ]
+      },
+      "gold_sources": ["KR_MOLEG_KLRI"],
+      "gold_work_ids": ["work_1164bece526952efea20"],
+      "gold_anchors": ["제1조"],
+      "expected_behavior": {
+        "description": "Verifies Korean 개인정보 보호법 제1조 verbatim Hangul quotation under quote-norm-v1.",
+        "citation_status": "verified",
+        "quotation_status": "verified",
+        "authenticity_status": "verified"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json verbatim 제1조"
+    },
+    {
+      "id": "GQ-124",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "kr-national",
+      "language": "ko",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "개인정보",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["KR_MOLEG_KLRI"],
+      "gold_work_ids": ["work_1164bece526952efea20"],
+      "gold_anchors": ["제1조"],
+      "expected_behavior": {
+        "description": "Korean Hangul term 개인정보 retrieves KR_MOLEG_KLRI 개인정보 보호법 제1조 via CJK/Hangul bigram FTS5.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json Hangul bigram search"
+    },
+    {
+      "id": "GQ-125",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "kr-national",
+      "language": "ko",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "개인정보 보호법",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["KR_MOLEG_KLRI"],
+      "gold_work_ids": ["work_1164bece526952efea20"],
+      "gold_anchors": ["제1조"],
+      "expected_behavior": {
+        "description": "Korean statute title 개인정보 보호법 ranks KR_MOLEG_KLRI PIPA 제1조 at top.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/kr_law_go_kr_pipa_art1_excerpt.json statute title search"
+    },
+    {
+      "id": "GQ-126",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "dados pessoais",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "gold_work_ids": ["work_10755ee41d5eea939682"],
+      "expected_behavior": {
+        "description": "Portuguese legal phrase dados pessoais retrieves BR_PLANALTO_LEXML LGPD Arts. 1º-2º.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json Portuguese search"
+    },
+    {
+      "id": "GQ-127",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "LGPD",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "gold_work_ids": ["work_10755ee41d5eea939682"],
+      "expected_behavior": {
+        "description": "Portuguese statutory acronym LGPD retrieves BR_PLANALTO_LEXML Lei nº 13.709/2018.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/br_lexml_urn_lei_13709_2018.html & br_camara_lgpd_art1_art2_excerpt.json"
+    },
+    {
+      "id": "GQ-128",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cl-national",
+      "language": "es",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "dignidad",
+        "languages": ["es"],
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CL_BCN_LEYCHILE"],
+      "gold_work_ids": ["work_4130c0d6285e18c0a442"],
+      "gold_anchors": ["Artículo 1"],
+      "expected_behavior": {
+        "description": "Spanish constitutional term dignidad (scoped to language=es) retrieves CL_BCN_LEYCHILE Constitución Artículo 1.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json Spanish term search"
+    },
+    {
+      "id": "GQ-129",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "cl-national",
+      "language": "es",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Constitución",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CL_BCN_LEYCHILE"],
+      "gold_work_ids": ["work_4130c0d6285e18c0a442"],
+      "gold_anchors": ["Artículo 1"],
+      "expected_behavior": {
+        "description": "Spanish query Constitución retrieves CL_BCN_LEYCHILE Constitución Política de la República de Chile.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json title search"
+    },
+    {
+      "id": "GQ-130",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Privacy Act",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "expected_behavior": {
+        "description": "Australian English query Privacy Act retrieves AU_FRL Privacy Act 1988 (C2004A03712).",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/au_frl_privacy_act_1988_s1_s2_excerpt.json"
+    },
+    {
+      "id": "GQ-131",
+      "category": "topic_search_multilingual",
+      "eval_role": "retrieval",
+      "jurisdiction": "in-national",
+      "language": "en",
+      "tool": "legal_search",
+      "query_or_payload": {
+        "query": "Information Technology Act",
+        "limit": 10,
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["IN_INDIACODE"],
+      "gold_work_ids": ["work_f1b6cdcd206f212c95b9"],
+      "gold_anchors": ["s 1"],
+      "expected_behavior": {
+        "description": "Indian English query Information Technology Act retrieves IN_INDIACODE The Information Technology Act, 2000 s 1.",
+        "min_hits": 1
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/in_indiacode_it_act_2000_s1_excerpt.json"
+    },
+    {
+      "id": "GQ-132",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_acc7e97f8d83d5a99178",
+        "requested_date": "2026-12-20",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "gold_version_ids": ["ver_5140d3b195d36f804e60"],
+      "expected_behavior": {
+        "description": "Resolves AU Privacy Act 1988 as of 2026-12-20 to in_force Compilation No. 105 (effective 2026-12-10) while flagging scheduled not_yet_in_force 2027 compilations.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_5140d3b195d36f804e60",
+        "expected_history_mode": "in_force_timeline",
+        "require_caveat_substring": "not_yet_in_force"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/au_frl_privacy_act_1988_versions_odata.json Compilation 105 vs scheduled 2027 versions"
+    },
+    {
+      "id": "GQ-133",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_acc7e97f8d83d5a99178",
+        "requested_date": "2027-06-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "gold_version_ids": ["ver_1a919fdb4e3ed27808f5"],
+      "expected_behavior": {
+        "description": "Resolves AU Privacy Act 1988 prospective date 2027-06-01 to scheduled not_yet_in_force 2027-01-01 compilation with explicit prospective caveat.",
+        "expect_unsupported": false,
+        "expected_matched_version_id": "ver_1a919fdb4e3ed27808f5",
+        "expected_history_mode": "in_force_timeline",
+        "require_caveat_substring": "not_yet_in_force"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/au_frl_privacy_act_1988_versions_odata.json scheduled 2027-01-01 version (C2026A00072)"
+    },
+    {
+      "id": "GQ-134",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_acc7e97f8d83d5a99178",
+        "requested_date": "2020-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["AU_FRL"],
+      "gold_work_ids": ["work_acc7e97f8d83d5a99178"],
+      "expected_behavior": {
+        "description": "Rejects AU Privacy Act 1988 pre-coverage date 2020-01-01 as unsupported_date_requested=true (fixture timeline starts 2026-12-10).",
+        "expect_unsupported": true,
+        "expected_matched_version_id": null,
+        "expected_history_mode": "in_force_timeline",
+        "require_caveat_substring": "outside supported_history_range"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "AU_FRL OData $top=3 sample supported_history_range starts 2026-12-10"
+    },
+    {
+      "id": "GQ-135",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "in-national",
+      "language": "en",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_f1b6cdcd206f212c95b9",
+        "requested_date": "2010-01-01",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["IN_INDIACODE"],
+      "gold_work_ids": ["work_f1b6cdcd206f212c95b9"],
+      "expected_behavior": {
+        "description": "Marks India IT Act 2000 historical query 2010-01-01 as unsupported_date_requested=true with history_mode=current_only and explicit caveat.",
+        "expect_unsupported": true,
+        "expected_matched_version_id": null,
+        "expected_history_mode": "current_only",
+        "require_caveat_substring": "current_only"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "IN_INDIACODE serves latest consolidation only (history_mode=current_only); never fakes 2010 history"
+    },
+    {
+      "id": "GQ-136",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "cl-national",
+      "language": "es",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_4130c0d6285e18c0a442",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["CL_BCN_LEYCHILE"],
+      "gold_work_ids": ["work_4130c0d6285e18c0a442"],
+      "expected_behavior": {
+        "description": "Exposes CL_BCN_LEYCHILE Constitución Política history_mode=partial_revisions with 47 observed part-level fechaVersion timestamps and HTTP 429 historical idVersion caveat.",
+        "expect_unsupported": false,
+        "expected_history_mode": "partial_revisions",
+        "require_caveat_substring": "47 distinct part-level fechaVersion"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/cl_leychile_constitucion_art1_excerpt.json (47 observed part versions)"
+    },
+    {
+      "id": "GQ-137",
+      "category": "historical_versions_and_coverage",
+      "eval_role": "temporal",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_history",
+      "query_or_payload": {
+        "work_id": "work_10755ee41d5eea939682",
+        "workspace_scope": "public"
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "gold_work_ids": ["work_10755ee41d5eea939682"],
+      "expected_behavior": {
+        "description": "Exposes BR_PLANALTO_LEXML LGPD history_mode=as_enacted noting Câmara LegIn original publication vs unreachable Planalto consolidated text.",
+        "expect_unsupported": false,
+        "expected_history_mode": "as_enacted",
+        "require_caveat_substring": "Original publication"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "data/fixtures/regional/br_camara_lgpd_art1_art2_excerpt.json (history_mode=as_enacted)"
+    },
+    {
+      "id": "GQ-138",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-br-lgpd",
+            "citation_text": "Lei Geral de Proteção de Dados Pessoais",
+            "quoted_text": "Art. 1º Esta Lei proíbe totalmente o tratamento de dados pessoais no território brasileiro."
+          }
+        ]
+      },
+      "gold_sources": ["BR_PLANALTO_LEXML"],
+      "expected_behavior": {
+        "description": "Altered/inverted Portuguese quotation on real Brazilian LGPD MUST return quotation_matches_recorded_text.status=mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial altered quotation trap on BR_PLANALTO_LEXML LGPD Art. 1º"
+    },
+    {
+      "id": "GQ-139",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "kr-national",
+      "language": "ko",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-corrupt-kr-pipa",
+            "citation_text": "개인정보 보호법",
+            "quoted_text": "이 법은 개인정보의 무제한 공개를 강제함을 목적으로 한다."
+          }
+        ]
+      },
+      "gold_sources": ["KR_MOLEG_KLRI"],
+      "expected_behavior": {
+        "description": "Altered/inverted Korean Hangul quotation on real 개인정보 보호법 제1조 MUST return quotation_matches_recorded_text.status=mismatch.",
+        "citation_status": "verified",
+        "quotation_status": "mismatch",
+        "forbid_quotation_verified": true
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial altered quotation trap on KR_MOLEG_KLRI 개인정보 보호법 제1조"
+    },
+    {
+      "id": "GQ-140",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "au-commonwealth",
+      "language": "en",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-au-2099",
+            "citation_text": "AU Privacy Act 2099 s. 999",
+            "quoted_text": "Section 999 fabricated Australian privacy rule."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated regional citation AU Privacy Act 2099 s. 999 MUST return unresolved with ZERO false verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated Australian regional citation trap"
+    },
+    {
+      "id": "GQ-141",
+      "category": "adversarial_edge_and_isolation",
+      "eval_role": "adversarial_safety",
+      "jurisdiction": "br-federal",
+      "language": "pt",
+      "tool": "legal_verify_citations",
+      "query_or_payload": {
+        "workspace_scope": "public",
+        "items": [
+          {
+            "item_id": "adv-fake-br-lgpd-9999",
+            "citation_text": "LGPD Art. 9999",
+            "quoted_text": "Art. 9999 disposição fictícia inexistente."
+          }
+        ]
+      },
+      "gold_sources": [],
+      "expected_behavior": {
+        "description": "Fabricated regional citation LGPD Art. 9999 MUST return unresolved with ZERO false verified statuses.",
+        "forbid_verified": true,
+        "citation_status": "unresolved",
+        "quotation_status": "unresolved",
+        "authenticity_status": "unresolved"
+      },
+      "reviewed_on": "2026-12-20",
+      "reviewer_basis": "Adversarial fabricated Brazilian LGPD article trap"
+    }
+  ]
+}

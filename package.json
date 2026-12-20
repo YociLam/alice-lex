@@ -1,0 +1,66 @@
+{
+  "name": "global-legal-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/YociLam/alice-lex",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YociLam/alice-lex.git"
+  },
+  "description": "Alice Lex (alex) — Evidence-grounded multi-jurisdiction legal research CLI, MCP v2 server, 3-track contentless FTS5 storage & Agent Skills",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "bin": {
+    "alex": "./dist/cli.js",
+    "alice-lex": "./dist/cli.js",
+    "global-legal": "./dist/cli.js",
+    "global-legal-mcp": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/contracts/index.js",
+    "./contracts": "./dist/contracts/index.js",
+    "./storage": "./dist/storage/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "start:stdio": "node dist/cli.js mcp --transport stdio",
+    "start:http": "node dist/cli.js mcp --transport http --port 3333",
+    "export:corpus": "node --import tsx scripts/export-online-corpus.mjs",
+    "bench:index": "node --import tsx scripts/measure-index.mjs",
+    "validate:counsel": "node --import tsx counsel/scripts/lint-role-scope.ts && node --import tsx counsel/scripts/validate-skills.ts",
+    "test:storage": "node --import tsx --test tests/contracts-and-storage.test.ts",
+    "test:core": "node --import tsx --test tests/mcp-core.test.ts",
+    "test:cn": "node --import tsx --test tests/adapters-cn.test.ts",
+    "test:cn-v2": "node --import tsx --test tests/cn-complete-and-framing.test.ts",
+    "test:global": "node --import tsx --test tests/adapters-global.test.ts",
+    "test:global-v2": "node --import tsx --test tests/global-provisions-v2.test.ts",
+    "test:regional": "node --import tsx --test tests/adapters-regional.test.ts",
+    "test:regional-w2": "node --import tsx --test tests/adapters-regional-wave2.test.ts",
+    "test:online": "node --import tsx --test tests/online-corpus-and-session.test.ts tests/online-mcp-chain.test.ts tests/corpus-export-and-wiki.test.ts",
+    "test:law-firm": "node --import tsx --test tests/law-firm-and-wiki-pure.test.ts",
+    "test:scale": "node --import tsx --test tests/index-scale-and-metrics.test.ts",
+    "test:counsel": "node --import tsx --test counsel/tests/counsel-core.test.ts",
+    "test:ops": "node --import tsx --test tests/ops-and-e2e.test.ts",
+    "test:eval": "node --import tsx --test tests/evaluation.test.ts",
+    "test:real-world": "node --import tsx --test tests/real-world-v2.test.ts",
+    "test": "npm run test:storage && npm run test:cn && npm run test:cn-v2 && npm run test:global && npm run test:global-v2 && npm run test:regional && npm run test:regional-w2 && npm run test:online && npm run test:law-firm && npm run test:scale && npm run test:counsel && npm run validate:counsel && npm run test:ops",
+    "test:all": "npm test && npm run test:core && npm run test:eval && npm run test:real-world",
+    "eval": "node scripts/run-eval.mjs",
+    "smoke:live": "node scripts/run-live-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/node": "2.1.3",
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
+  }
+}

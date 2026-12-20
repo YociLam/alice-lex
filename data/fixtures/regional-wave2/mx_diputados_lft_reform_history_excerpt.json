@@ -1,0 +1,36 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "MX_DIPUTADOS_DOF",
+  "source_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+  "final_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+  "retrieved_at_utc": "2026-12-20T07:55:26Z",
+  "http_status": 200,
+  "content_type": "text/html; charset=ISO-8859-1",
+  "raw_payload_byte_length": 111701,
+  "raw_payload_sha256": "c3850d0e45b01726dbab4fd7a8c28b1cfb86efd890beba16af6f4284d5002b47",
+  "extraction_method": "html_text_excerpt",
+  "text_normalization": "HTML tags removed, HTML entities decoded, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "declared_charset": "ISO-8859-1",
+  "law_title": "Ley Federal del Trabajo",
+  "last_reform_published_dof": "14 de mayo de 2026",
+  "original_publication": "DOF 01-04-1970",
+  "reform_decree_count_listed": 54,
+  "most_recent_reform_decrees_first_3": [
+    {
+      "decree_number": 54,
+      "title": "DECRETO por el que se reforman y adicionan diversas disposiciones de la Ley Federal del Trabajo y de la Ley Federal del Derecho de Autor, en materia de derechos de las personas trabajadoras artistas intérpretes o ejecutantes.",
+      "dof_date": "DOF 14-05-2026"
+    },
+    {
+      "decree_number": 53,
+      "title": "DECRETO por el que se reforman los artículos 40, fracción I, de la Ley Orgánica de la Administración Pública Federal; 15, fracciones IV y VI, de la Ley de Comercio Exterior y se adiciona el artículo 283 Quáter a la Ley Federal del Trabajo, en materia de certificación laboral para la agroexportación y protección de los ecosistemas forestales.",
+      "dof_date": "DOF 01-05-2026"
+    },
+    {
+      "decree_number": 52,
+      "title": "DECRETO por el que se reforman, adicionan y derogan diversas disposiciones de la Ley Federal del Trabajo, en materia de reducción de la jornada laboral.",
+      "dof_date": "DOF 01-05-2026"
+    }
+  ]
+}

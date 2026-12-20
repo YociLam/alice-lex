@@ -1,0 +1,1005 @@
+{
+  "schema_version": "0.2",
+  "probe_suite": "T120-regional-wave2-live-probes",
+  "task_id": "T120",
+  "executed_date_utc": "2026-12-20",
+  "generated_utc": "2026-12-20T08:02:37Z",
+  "user_agent": "GlobalLegalMCP/0.1-research-probe (+read-only legal metadata research)",
+  "timeout_seconds_max": 20,
+  "probe_environment_note": "Node fetch requests left via the host network path (local VPN with fake-IP DNS, 198.19.0.0/15); curl requests went through a local HTTP proxy (127.0.0.1). Receipts tagged [curl via local proxy] in notes. The Saudi BOE connect timeouts may be egress-specific and should be re-tested from a different network.",
+  "compliance_policy": {
+    "read_only_probes": true,
+    "captcha_or_waf_bypass_attempted": false,
+    "auth_bypass_attempted": false,
+    "tls_verification_disabled": false,
+    "robots_txt_and_content_signals_respected": true,
+    "anthropic_agent_disallow_treated_as_binding": true,
+    "honest_status_reporting": true
+  },
+  "summary": {
+    "total_sources_probed": 8,
+    "by_region": {
+      "Africa": 2,
+      "Latin America & Caribbean": 3,
+      "Middle East": 2,
+      "Oceania": 1
+    },
+    "by_lifecycle_status": {
+      "documentation_reviewed": 3,
+      "live_probe_passed": 4,
+      "access_blocked": 1
+    },
+    "by_operational_ingestion_gate": {
+      "restricted_by_robots_txt": 3,
+      "permitted_with_polite_rate_limiting_and_attribution": 4,
+      "unverified_pending_probe": 1
+    },
+    "by_adapter_feasibility": {
+      "blocked_waf_or_robots": 4,
+      "recommended_later_wave": 1,
+      "recommended_next_wave": 3
+    },
+    "total_http_requests": 46,
+    "content_fetches_on_robots_restricted_sources": 0,
+    "total_fixtures_saved": 8,
+    "recommended_next_wave_priority": [
+      "MX_DIPUTADOS_DOF",
+      "AR_INFOLEG",
+      "IL_KNESSET_NLD (OData metadata only)",
+      "NG_PLAC_GAZETTES (later wave, secondary/non-official)"
+    ]
+  },
+  "sources": [
+    {
+      "source_id": "ZA_SAFLII",
+      "region": "Africa",
+      "jurisdiction_id": "za-southern-africa",
+      "official_urls": [
+        "https://www.saflii.org/"
+      ],
+      "probed_at_utc": "2026-12-20T07:52:35Z",
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "robots_txt_status": "restricted_for_ai_use",
+      "robots_txt_summary": "Cloudflare-managed: User-agent * Content-Signal search=yes, ai-train=no, use=reference; Allow: /. ClaudeBot, anthropic-ai, Claude-Web and other AI agents Disallow: /. Response header cf-mitigated: challenge (Cloudflare bot challenge active on the zone).",
+      "license_or_terms_url": "https://www.saflii.org/content/terms-use",
+      "license_assessment": "Terms page not fetched (Anthropic AI agents disallowed site-wide; Content-Signal reserves rights under EU DSM Art. 4). Not verified.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://www.saflii.org/robots.txt",
+          "final_url": "https://www.saflii.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 2676,
+          "latency_ms": 944,
+          "requested_at_utc": "2026-12-20T07:52:35Z",
+          "sha256": "3073d1e371afb3271c7666148766fedc5145f7d8440f7114062db79b7bd58add",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd11b3c9165614-LAX",
+            "cf-mitigated": "challenge"
+          },
+          "notes": "Cloudflare-managed robots.txt (byte-identical across saflii.org, austlii.edu.au, commonlii.org; sha256 3073d1e3…): User-agent * Content-Signal search=yes, ai-train=no, use=reference (ai-input not stated), Allow: /; ClaudeBot, anthropic-ai, Claude-Web, GPTBot, CCBot, Google-Extended and 29 other crawler/AI agents Disallow: /. Response carried cf-mitigated: challenge. The probing agent is an Anthropic AI agent covered by the anthropic-ai/Claude-Web disallow; no further requests sent (terms page not fetched)."
+        }
+      ],
+      "sample_records_summary": "None: only robots.txt read (0 content fetches).",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "robots.txt disallows anthropic-ai / Claude-Web / ClaudeBot; the probing agent is an Anthropic AI agent, so no content or terms pages were requested.",
+        "Content-Signal ai-train=no, use=reference; ai-input is not stated (neither granted nor restricted) - insufficient basis for an LLM-grounding MCP server.",
+        "cf-mitigated: challenge header indicates Cloudflare bot management would challenge non-browser clients.",
+        "Lawful route: written permission / data agreement with SAFLII (Wits Law School) or a licensed upstream (Laws.Africa for SA legislation)."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    },
+    {
+      "source_id": "NG_PLAC_GAZETTES",
+      "region": "Africa",
+      "jurisdiction_id": "ng-national",
+      "official_urls": [
+        "https://placng.org/lawsofnigeria/",
+        "https://placng.org/i/acts/",
+        "https://gazettes.africa/ (closed)",
+        "https://nigerialii.org/ (successor for gazettes; robots-restricted)"
+      ],
+      "probed_at_utc": "2026-12-20T07:52:51Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "not_served",
+      "robots_txt_summary": "placng.org: 404 (no robots.txt); lawsofnigeria.placng.org: catch-all HTML (no rules). Gazettes.Africa closed (redirects to closure page). NigeriaLII (successor for gazettes) robots: Content-Signal ai-input=no, ai-train=no; Claude-User and other AI agents Disallow: / - not used.",
+      "license_or_terms_url": "https://placng.org/lawsofnigeria/faq.php",
+      "license_assessment": "No reuse licence or terms of use located; footer \"© Copyright Policy and Legal Advocacy Centre 2026\". Underlying statute text is Nigerian federal legislation; PLAC compilation/editorial layer is NGO copyright - attribute PLAC and treat as secondary (non-official) source.",
+      "auth_required": false,
+      "history_mode": "none: single static LFN 2004 revised edition (law as at 31 Dec 2002, not updated); post-2002 Acts as standalone PDFs (incl. an Official Gazette PDF) without consolidation or version history.",
+      "languages_observed": [
+        "en"
+      ],
+      "tested_doc_types": [
+        "statute_index_html",
+        "statute_full_text_html(LFN 2004)",
+        "statute_pdf(HEAD only)",
+        "post_2002_act_pdf_listing",
+        "faq_scope_statement"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://placng.org/robots.txt",
+          "final_url": "https://placng.org/robots.txt",
+          "http_status": 404,
+          "content_type": "text/html; charset=iso-8859-1",
+          "byte_length": 355,
+          "latency_ms": 1391,
+          "requested_at_utc": "2026-12-20T07:52:51Z",
+          "sha256": "cc0b4e42510d49c6decd464123ecf3b14ae9b47f9b4ed2ee64893e2d6520a264",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "No robots.txt served (Apache 404) - no restriction declared for placng.org."
+        },
+        {
+          "url": "https://gazettes.africa/robots.txt",
+          "final_url": "https://gazettes.africa/",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 5135,
+          "latency_ms": 2590,
+          "requested_at_utc": "2026-12-20T07:53:18Z",
+          "sha256": "bdf4d7d673f6a02bf56b2eda21c4862d74b7347ef953335c70c922ced19c8bad",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx"
+          },
+          "notes": "Redirected to closure page \"Gazettes.Africa has closed\"; Nigerian gazettes now pointed to https://nigerialii.org/gazettes/. No robots.txt rules."
+        },
+        {
+          "url": "https://placng.org/lawsofnigeria/",
+          "final_url": "https://placng.org/lawsofnigeria/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 5533,
+          "latency_ms": 918,
+          "requested_at_utc": "2026-12-20T07:54:27Z",
+          "sha256": "a55acd72dbd343b427049be4fca8d1716f1f981fd2fe52ffa1b19c704ac424a4",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "LFN 2004 compendium index: alphabetical statute list (paged ?page=1..69), links to view2.php?sn=N (HTML) or laws/*.pdf; search form searchlaw.php. Footer \"© Copyright Policy and Legal Advocacy Centre 2026\"; no licence statement."
+        },
+        {
+          "url": "https://nigerialii.org/robots.txt",
+          "final_url": "https://nigerialii.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 6568,
+          "latency_ms": 1464,
+          "requested_at_utc": "2026-12-20T07:54:28Z",
+          "sha256": "b89e7417afa2ee6c7859a57f47d8623a75e8de47d468c27c138b7988d4fe74d6",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd147778142ee4-LAX"
+          },
+          "notes": "Laws.Africa robots.txt: Content-Signal ai-train=no, search=yes, ai-input=no for *; Claude-User, ClaudeBot, anthropic-ai, Claude-Web, ChatGPT-User etc. Disallow: /; /api/, /search/, /judgments/, /gazettes/ disallowed; Crawl-delay 5. No NigeriaLII content requested."
+        },
+        {
+          "url": "https://placng.org/lawsofnigeria/view2.php?sn=14",
+          "final_url": "https://placng.org/lawsofnigeria/view2.php?sn=14",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 10606,
+          "latency_ms": 961,
+          "requested_at_utc": "2026-12-20T07:54:55Z",
+          "sha256": "a1fb828b1569d2d97a99175b1e106cc884c51e9fbbb2436dfab8f8beb21330a7",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Acts Authentication Act (LFN 2004) full text as HTML: arrangement of sections, long title, commencement [1st January, 1962], ss 1-6 with historical notes (e.g. [L.N. 139 of 1965.]). Saved verbatim as fixture."
+        },
+        {
+          "url": "https://lawsofnigeria.placng.org/robots.txt",
+          "final_url": "https://lawsofnigeria.placng.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 5519,
+          "latency_ms": 1250,
+          "requested_at_utc": "2026-12-20T07:54:58Z",
+          "sha256": "70df8d752fe831162b7a1606740e9e2bf76649315982ad62fdf1a8f44f15d96c",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "Host serves the LFN index HTML for /robots.txt (HTTP 200 text/html, catch-all) - no robots rules declared."
+        },
+        {
+          "url": "https://placng.org/lawsofnigeria/faq.php",
+          "final_url": "https://placng.org/lawsofnigeria/faq.php",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 8099,
+          "latency_ms": 1036,
+          "requested_at_utc": "2026-12-20T07:55:02Z",
+          "sha256": "90cd538b9a14acc71dabd6aa6253c25494ae46841fa940fd7295af0b0edfce72",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "FAQ: LFN 2004 = 16 volumes, revised to 31 Dec 2002 and not updated since; post-2002 Acts at https://placng.org/i/acts/ and placbillstrack.org. No reuse licence stated."
+        },
+        {
+          "url": "https://placng.org/i/acts/",
+          "final_url": "https://placng.org/i/acts/",
+          "http_status": 200,
+          "content_type": "text/html; charset=UTF-8",
+          "byte_length": 177905,
+          "latency_ms": 3001,
+          "requested_at_utc": "2026-12-20T07:58:02Z",
+          "sha256": "915d758fd1bf6c1906dc05a4d3996c2b684c91879a46342c91a74bcde06e518c",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache"
+          },
+          "notes": "WordPress \"Acts\" listing of post-2002 federal Acts as PDF uploads (20 distinct Act PDFs on page, incl. 2026 Appropriation Act, Official Gazette Electoral Act 2026). Parsed link excerpt saved as fixture."
+        },
+        {
+          "url": "https://placng.org/lawsofnigeria/laws/A1.pdf",
+          "final_url": "https://placng.org/lawsofnigeria/laws/A1.pdf",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "byte_length": 0,
+          "latency_ms": null,
+          "requested_at_utc": "2026-12-20T07:58:06Z",
+          "sha256": null,
+          "error": null,
+          "notable_headers": {
+            "server": "Apache",
+            "last-modified": "Tue, 18 May 2021 09:33:15 GMT",
+            "content-length": "1118791"
+          },
+          "notes": "HEAD only (curl via local proxy): application/pdf, Content-Length 1,118,791, Last-Modified 2021-05-18. Body not downloaded."
+        }
+      ],
+      "sample_records_summary": "Acts Authentication Act (LFN 2004) full HTML text (commencement 1 January 1962; ss 1-6); 20 post-2002 Act PDF links incl. Electoral Act 2026 and 2026 Appropriation Act.",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/ng_plac_lfn2004_acts_authentication_act_view2_sn14.html",
+        "data/fixtures/regional-wave2/ng_plac_post2002_acts_listing_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Non-official NGO compilation; LFN 2004 frozen at 31 Dec 2002 per PLAC FAQ - must not be presented as current consolidated law.",
+        "Most LFN statutes are linked as scanned PDFs (laws/*.pdf); only some have HTML view2.php pages.",
+        "No explicit licence; attribution to PLAC required at minimum.",
+        "Gazettes.Africa (matrix documentation_url) has closed; its NigeriaLII successor reserves ai-input=no and disallows Claude-User - excluded."
+      ],
+      "adapter_feasibility": "recommended_later_wave"
+    },
+    {
+      "source_id": "MX_DIPUTADOS_DOF",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "mx-federal",
+      "official_urls": [
+        "https://www.diputados.gob.mx/LeyesBiblio/",
+        "https://dof.gob.mx/"
+      ],
+      "probed_at_utc": "2026-12-20T07:52:53Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "not_served",
+      "robots_txt_summary": "www.diputados.gob.mx: 404 (no robots.txt). dof.gob.mx: User-agent * Disallow /nota_detalle.php?, /nota_to_doc.php?, /copias_cert.php? and ~100 dated index pages (DOF gazette detail pages out of bounds). www.dof.gob.mx: TLS certificate host-name mismatch.",
+      "license_or_terms_url": null,
+      "license_assessment": "No licence or terms page located on LeyesBiblio. Federal laws are official public texts (Mexican Ley Federal del Derecho de Autor art. 14 excludes legal texts from copyright protection - confirm); attribute Cámara de Diputados and DOF.",
+      "auth_required": false,
+      "history_mode": "current consolidated text only (PDF/DOC) + per-law reform-history page (ref/*.htm) listing every reform decree with DOF date and Word file; abrogated laws listed separately (abroga.htm). No point-in-time text API.",
+      "languages_observed": [
+        "es"
+      ],
+      "tested_doc_types": [
+        "federal_law_index_html",
+        "reform_history_html",
+        "consolidated_text_pdf(HEAD only)"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.diputados.gob.mx/robots.txt",
+          "final_url": "https://www.diputados.gob.mx/robots.txt",
+          "http_status": 404,
+          "content_type": "text/html; charset=iso-8859-1",
+          "byte_length": 208,
+          "latency_ms": 1571,
+          "requested_at_utc": "2026-12-20T07:52:53Z",
+          "sha256": "e10aa5cfb3a2675cfb50f056b3c0b1b08e96f4ed5da21c4a7744773374e35fbe",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx"
+          },
+          "notes": "No robots.txt served (nginx 404) - no restriction declared for www.diputados.gob.mx."
+        },
+        {
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm",
+          "final_url": "https://www.diputados.gob.mx/LeyesBiblio/index.htm",
+          "http_status": 200,
+          "content_type": "text/html; charset=ISO-8859-1",
+          "byte_length": 638949,
+          "latency_ms": 2151,
+          "requested_at_utc": "2026-12-20T07:54:30Z",
+          "sha256": "cb5b0d187ad926349c285a674f4f92c987dd10461029a595a09caa1ed8e784ee",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "last-modified": "Sat, 19 Dec 2026 01:50:36 GMT"
+          },
+          "notes": "Leyes Federales Vigentes index: 321 law rows, each with title, original DOF date, last-reform DOF date, PDF/DOC/mobile-PDF links and ref/*.htm reform-history page. Last-Modified 2026-12-19."
+        },
+        {
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+          "final_url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lft.htm",
+          "http_status": 200,
+          "content_type": "text/html; charset=ISO-8859-1",
+          "byte_length": 111701,
+          "latency_ms": 1672,
+          "requested_at_utc": "2026-12-20T07:55:26Z",
+          "sha256": "c3850d0e45b01726dbab4fd7a8c28b1cfb86efd890beba16af6f4284d5002b47",
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "last-modified": "Wed, 14 Oct 2026 19:14:08 GMT"
+          },
+          "notes": "Ley Federal del Trabajo reform-history page: last reform DOF 14 May 2026, original DOF 01-04-1970 (+ fe de erratas), 54 numbered reform decrees with DOF dates and Word links."
+        },
+        {
+          "url": "https://www.dof.gob.mx/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 994,
+          "requested_at_utc": "2026-12-20T07:55:30Z",
+          "sha256": null,
+          "error": "ERR_TLS_CERT_ALTNAME_INVALID",
+          "notable_headers": {},
+          "notes": "www.dof.gob.mx certificate does not cover the www host name. Verification was NOT disabled; apex dof.gob.mx tried instead."
+        },
+        {
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+          "final_url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf",
+          "http_status": 200,
+          "content_type": "application/pdf",
+          "byte_length": 0,
+          "latency_ms": null,
+          "requested_at_utc": "2026-12-20T07:55:40Z",
+          "sha256": null,
+          "error": null,
+          "notable_headers": {
+            "server": "nginx",
+            "last-modified": "Mon, 18 May 2026 23:36:36 GMT",
+            "content-length": "4225835",
+            "accept-ranges": "bytes"
+          },
+          "notes": "HEAD only (curl via local proxy): application/pdf, Content-Length 4,225,835, Last-Modified 2026-05-18, Accept-Ranges bytes. Body not downloaded."
+        },
+        {
+          "url": "https://www.dof.gob.mx/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 726,
+          "requested_at_utc": "2026-12-20T07:55:40Z",
+          "sha256": null,
+          "error": "curl: (60) SSL: no alternative certificate subject name matches target host name www.dof.gob.mx",
+          "notable_headers": {},
+          "notes": "curl retry also rejected the certificate host name; verification not disabled. [Node TLS failed with ERR_TLS_CERT_ALTNAME_INVALID; curl also rejected the certificate. Not retried with verification disabled.]"
+        },
+        {
+          "url": "https://dof.gob.mx/robots.txt",
+          "final_url": "https://dof.gob.mx/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=UTF-8",
+          "byte_length": 7989,
+          "latency_ms": 1257,
+          "requested_at_utc": "2026-12-20T07:55:50Z",
+          "sha256": "f102f6ef43b17aa159b990b0ebeb55bd96f9fe1aa221b013dc47b28af036b998",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache",
+            "last-modified": "Thu, 20 Aug 2026 15:51:50 GMT"
+          },
+          "notes": "DOF apex host robots.txt: User-agent * Disallow /nota_detalle.php?, /nota_to_doc.php?, /copias_cert.php? plus ~100 specific dated index pages; AdsBot-Google Disallow /. DOF gazette detail pages are therefore out of bounds; not requested."
+        }
+      ],
+      "sample_records_summary": "321 federal laws in force (index Last-Modified 2026-12-19); CPEUM last reform DOF 07/10/2026; Ley Federal del Trabajo: original DOF 01-04-1970, 54 reform decrees, latest DOF 14-05-2026.",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/mx_diputados_leyesbiblio_index_excerpt.json",
+        "data/fixtures/regional-wave2/mx_diputados_lft_reform_history_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "HTML is ISO-8859-1 table markup (no API); adapter must parse index + reform pages and fetch PDF/DOC for text.",
+        "DOF gazette detail pages (nota_detalle.php) are robots-disallowed; reform decrees must be cited via Diputados Word files or DOF dates only.",
+        "Index rows include status flags (e.g. \"Nueva reforma\", \"Abrogado en un plazo...\") that need normalisation."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "AR_INFOLEG",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "ar-national",
+      "official_urls": [
+        "https://servicios.infoleg.gob.ar/infolegInternet/",
+        "https://www.argentina.gob.ar/normativa"
+      ],
+      "probed_at_utc": "2026-12-20T07:52:55Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "allows_with_crawl_delay",
+      "robots_txt_summary": "www.argentina.gob.ar: Crawl-delay 10; Disallow /search, /buscar, /servicios, /tramitar, /sites/default/files/infoleg/, /*.pdf$ (normativa pages allowed). servicios.infoleg.gob.ar: 404 (no robots.txt).",
+      "license_or_terms_url": "https://www.argentina.gob.ar/normativa/aviso-legal",
+      "license_assessment": "Aviso legal is a disclaimer (Boletín Oficial texts are authentic; updated texts not guaranteed); no explicit reuse licence. A CC BY 4.0 footer for Argentina.gob.ar exists only inside an HTML comment (not displayed) - do not rely on it. InfoLEG pages show \"Copyright 2005 Ministerio de Justicia\". Treat as official public legal text with attribution; confirm reuse.",
+      "auth_required": false,
+      "history_mode": "original text (norma.htm) + single current consolidated text (texact.htm) + bidirectional modification links (verVinculos.do modo=1/2: 4 modified / 145 modifying norms for Ley 25.326). No dated point-in-time versions.",
+      "languages_observed": [
+        "es"
+      ],
+      "tested_doc_types": [
+        "norm_summary_html",
+        "consolidated_text_html",
+        "legal_notice",
+        "portal_landing"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://www.argentina.gob.ar/robots.txt",
+          "final_url": "https://www.argentina.gob.ar/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain",
+          "byte_length": 3420,
+          "latency_ms": 1133,
+          "requested_at_utc": "2026-12-20T07:52:55Z",
+          "sha256": "3a2d932e7d4e714928d0ce6f953b57c3022cb53a8b493412edd9368d2c8e900c",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd122feb95dbae-LAX",
+            "last-modified": "Fri, 18 Dec 2026 15:14:40 GMT"
+          },
+          "notes": "User-agent * Crawl-delay 10; Disallow /search, /buscar, /servicios, /tramitar, /sites/default/files/infoleg/, /*.pdf$, /*.doc$; /normativa not disallowed. No Content-Signal. Crawl-delay honoured for all later argentina.gob.ar requests."
+        },
+        {
+          "url": "https://servicios.infoleg.gob.ar/robots.txt",
+          "final_url": "https://servicios.infoleg.gob.ar/robots.txt",
+          "http_status": 404,
+          "content_type": "text/html; charset=iso-8859-1",
+          "byte_length": 307,
+          "latency_ms": 2176,
+          "requested_at_utc": "2026-12-20T07:52:56Z",
+          "sha256": "32dbc70f6d589211197c5a4f910a892cb448b090bd4bd5a8c40dd3156fdd59d8",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache/2.2.22 (Debian)"
+          },
+          "notes": "No robots.txt served (Apache/2.2.22 404) on the InfoLEG services host - no restriction declared."
+        },
+        {
+          "url": "https://www.argentina.gob.ar/normativa",
+          "final_url": "https://www.argentina.gob.ar/normativa",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 445176,
+          "latency_ms": 938,
+          "requested_at_utc": "2026-12-20T07:55:59Z",
+          "sha256": "37059ab819746cdf63b0ad711307dfbd335e44fbfc3a72b9a2ca6f78eca72cc4",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd16b0bc582590-LAX",
+            "last-modified": "Sun, 20 Dec 2026 03:57:57 GMT"
+          },
+          "notes": "Normativa landing (Drupal, Cloudflare): links to /normativa/buscar-boletin, /codigos, /constituciones, /aviso-legal. Footer CC BY 4.0 notice is present only inside an HTML comment (<!-- ... -->), i.e. not rendered. Crawl-delay 10 honored (>10 s since robots.txt)."
+        },
+        {
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=64790",
+          "final_url": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=64790",
+          "http_status": 200,
+          "content_type": "text/html;charset=iso-8859-1",
+          "byte_length": 4752,
+          "latency_ms": 1692,
+          "requested_at_utc": "2026-12-20T07:56:03Z",
+          "sha256": "ecee0effd9dcf7895fea2fd43cd46b0b17e67be672c18ee00987dd4ea29f1048",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache-Coyote/1.1"
+          },
+          "notes": "InfoLEG norm summary for Ley 25.326 (Habeas Data): sanction 04-oct-2000, Boletín Oficial 02-nov-2000 No 29517 p 1, links to texto completo (norma.htm) and texto actualizado (texact.htm), 4 norms modified / 145 modifying norms (verVinculos.do). Footer \"Copyright 2005 Ministerio de Justicia\". Saved verbatim as fixture."
+        },
+        {
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+          "final_url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+          "http_status": 200,
+          "content_type": "text/html",
+          "byte_length": 53108,
+          "latency_ms": 1810,
+          "requested_at_utc": "2026-12-20T07:56:17Z",
+          "sha256": "61548a0fba22550e19a4189c101876238501cb6a9b5821cea5e36478708a3b61",
+          "error": null,
+          "notable_headers": {
+            "server": "Apache-Coyote/1.1"
+          },
+          "notes": "Consolidated (texto actualizado) Ley 25.326, windows-1252 HTML; Art. 1 extracted into fixture."
+        },
+        {
+          "url": "https://www.argentina.gob.ar/normativa/aviso-legal",
+          "final_url": "https://www.argentina.gob.ar/normativa/aviso-legal",
+          "http_status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 35677,
+          "latency_ms": 846,
+          "requested_at_utc": "2026-12-20T07:56:27Z",
+          "sha256": "2e5b7fdb08ad95b49f88307d32ec881477273dc8fdd35af79843fbae8c0a647d",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd175c7a81de63-LAX",
+            "last-modified": "Sun, 20 Dec 2026 04:07:45 GMT"
+          },
+          "notes": "Aviso legal: only Boletín Oficial texts are authentic (Decretos 659/1947, 207/2016); site disclaims accuracy of updated texts; follows Manual de Técnica Legislativa (Ley 24.967). No explicit reuse licence on this page. Crawl-delay 10 honored."
+        }
+      ],
+      "sample_records_summary": "Ley 25.326 Protección de los Datos Personales: sanctioned 04-oct-2000, Boletín Oficial 02-nov-2000 No 29517 p 1; Art. 1 (Objeto) extracted from consolidated text.",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/ar_infoleg_ley_25326_vernorma_64790.html",
+        "data/fixtures/regional-wave2/ar_infoleg_ley_25326_texact_art1_excerpt.json"
+      ],
+      "blockers_or_caveats": [
+        "Legacy Java (Apache-Coyote) host issues JSESSIONID in links; adapter should strip jsessionid.",
+        "Mixed encodings: verNorma iso-8859-1, texact windows-1252 with HTML entities.",
+        "argentina.gob.ar Crawl-delay 10 and PDF/search disallows must be honoured; prefer servicios.infoleg.gob.ar HTML.",
+        "No structured API/XML observed in this probe."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "CB_CARICOM_COMMONLII",
+      "region": "Latin America & Caribbean",
+      "jurisdiction_id": "cb-caricom",
+      "official_urls": [
+        "https://caricom.org/",
+        "https://www.commonlii.org/"
+      ],
+      "probed_at_utc": "2026-12-20T07:53:03Z",
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "robots_txt_status": "restricted_for_ai_use",
+      "robots_txt_summary": "caricom.org: Disallow: / for anthropic-ai, GPTBot, CCBot, SemrushBot, AhrefsBot; * blocked only from admin/image paths. commonlii.org: Cloudflare-managed Content-Signal ai-train=no, use=reference; ClaudeBot/anthropic-ai/Claude-Web Disallow: /; cf-mitigated: challenge.",
+      "license_or_terms_url": "https://caricom.org/",
+      "license_assessment": "Not verified - both hosts disallow Anthropic agents, so no terms pages were fetched.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://caricom.org/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 841,
+          "requested_at_utc": "2026-12-20T07:53:03Z",
+          "sha256": null,
+          "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+          "notable_headers": {},
+          "notes": "Node TLS could not verify caricom.org certificate chain (likely missing intermediate). Verification was NOT disabled."
+        },
+        {
+          "url": "https://www.commonlii.org/robots.txt",
+          "final_url": "https://www.commonlii.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 2676,
+          "latency_ms": 976,
+          "requested_at_utc": "2026-12-20T07:53:04Z",
+          "sha256": "3073d1e371afb3271c7666148766fedc5145f7d8440f7114062db79b7bd58add",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd12694dde999a-LAX",
+            "cf-mitigated": "challenge"
+          },
+          "notes": "Cloudflare-managed robots.txt (byte-identical across saflii.org, austlii.edu.au, commonlii.org; sha256 3073d1e3…): User-agent * Content-Signal search=yes, ai-train=no, use=reference (ai-input not stated), Allow: /; ClaudeBot, anthropic-ai, Claude-Web, GPTBot, CCBot, Google-Extended and 29 other crawler/AI agents Disallow: /. Response carried cf-mitigated: challenge. No CommonLII content or terms page requested."
+        },
+        {
+          "url": "https://caricom.org/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 1076,
+          "requested_at_utc": "2026-12-20T07:53:29Z",
+          "sha256": null,
+          "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+          "notable_headers": {},
+          "notes": "Node TLS could not verify caricom.org certificate chain (likely missing intermediate). Verification was NOT disabled. [retry with system CA store (incomplete chain under Node bundled CAs)]"
+        },
+        {
+          "url": "https://caricom.org/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 732,
+          "requested_at_utc": "2026-12-20T07:54:05Z",
+          "sha256": null,
+          "error": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+          "notable_headers": {},
+          "notes": "Node TLS could not verify caricom.org certificate chain (likely missing intermediate). Verification was NOT disabled. [Retried via local HTTP proxy egress (NODE_USE_ENV_PROXY=1); direct Node TLS failed with UNABLE_TO_VERIFY_LEAF_SIGNATURE.]"
+        },
+        {
+          "url": "https://caricom.org/robots.txt",
+          "final_url": "https://caricom.org/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain",
+          "byte_length": 423,
+          "latency_ms": 1242,
+          "requested_at_utc": "2026-12-20T07:54:19Z",
+          "sha256": "d9f76a65cb7238260668f6ddc3c7bda2d8fe08e2644868cb671e416aef654cbd",
+          "error": null,
+          "notable_headers": {
+            "server": "openresty",
+            "last-modified": "Fri, 30 Oct 2026 11:07:58 GMT"
+          },
+          "notes": "Fetched via curl (system TLS) after Node TLS failures. User-agent * Disallow /wp-admin/, /images/, /newsletterfiles/, /Infokiosk/; SemrushBot, AhrefsBot, GPTBot, CCBot and anthropic-ai Disallow: /. Probing agent is an Anthropic AI agent covered by anthropic-ai disallow; no CARICOM content or terms page requested."
+        }
+      ],
+      "sample_records_summary": "None: only robots.txt read on both hosts (0 content fetches).",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "Both component hosts explicitly disallow anthropic-ai; the probing agent is an Anthropic AI agent.",
+        "caricom.org certificate chain fails Node TLS verification (UNABLE_TO_VERIFY_LEAF_SIGNATURE); robots.txt read via curl - production client would need the missing intermediate.",
+        "Lawful route: CARICOM Secretariat permission for treaty/model-law corpus; CCJ judgments directly from ccj.org (not probed here)."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    },
+    {
+      "source_id": "IL_KNESSET_NLD",
+      "region": "Middle East",
+      "jurisdiction_id": "il-national",
+      "official_urls": [
+        "https://knesset.gov.il/Odata/ParliamentInfo.svc/",
+        "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawHome.aspx"
+      ],
+      "probed_at_utc": "2026-12-20T07:53:05Z",
+      "lifecycle_status": "live_probe_passed",
+      "operational_ingestion_gate": "permitted_with_polite_rate_limiting_and_attribution",
+      "robots_txt_status": "partially_restricted",
+      "robots_txt_summary": "main.knesset.gov.il: Disallow: / only for 8 SEO crawlers (laboraybot, YandexBot, SemrushBot, Barkrowler, PetalBot, MJ12bot, dotbot, BLEXBot); no rule for * or AI agents. knesset.gov.il (OData host): 404, no robots.txt.",
+      "license_or_terms_url": "https://main.knesset.gov.il/EN/activity/Pages/Laws.aspx",
+      "license_assessment": "Not verified - portal pages (incl. terms) are behind a Reblaze JS challenge (HTTP 247) and were not bypassed. OData is published openly without auth; reuse terms remain to be confirmed with the Knesset.",
+      "auth_required": false,
+      "history_mode": "metadata-level amendment history: KNS_LawBinding rows (amending law, direct/indirect amendment, Reshumot page) and LatestPublicationDate/LawValidity per law. No consolidated or point-in-time full text observed via OData (KNS_DocumentIsraelLaw / KNS_DocumentLaw returned empty for tested IDs).",
+      "languages_observed": [
+        "he"
+      ],
+      "tested_doc_types": [
+        "odata_service_document",
+        "odata_edmx_metadata",
+        "israel_law_metadata_json",
+        "law_binding_amendments_json",
+        "portal_html(JS-challenged)"
+      ],
+      "http_receipts": [
+        {
+          "url": "https://main.knesset.gov.il/robots.txt",
+          "final_url": "https://main.knesset.gov.il/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain",
+          "byte_length": 184,
+          "latency_ms": 1292,
+          "requested_at_utc": "2026-12-20T07:53:05Z",
+          "sha256": "d1b87cae6cfff6c3fc0b60a0bf107fc0ff08a6da1946122c902a5a1753c65cf8",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Disallow: / only for laboraybot, YandexBot, SemrushBot, Barkrowler, PetalBot, MJ12bot, dotbot, BLEXBot; no rule for * or AI agents."
+        },
+        {
+          "url": "https://knesset.gov.il/robots.txt",
+          "final_url": "https://knesset.gov.il/robots.txt",
+          "http_status": 404,
+          "content_type": "text/html",
+          "byte_length": 1245,
+          "latency_ms": 1452,
+          "requested_at_utc": "2026-12-20T07:53:06Z",
+          "sha256": "dc1d54dab6ec8c00f70137927504e4f222c8395f10760b6beecfcfa94e08249f",
+          "error": null,
+          "notable_headers": {},
+          "notes": "No robots.txt served (IIS 404) on the OData host - no restriction declared."
+        },
+        {
+          "url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawHome.aspx",
+          "final_url": "https://main.knesset.gov.il/Activity/Legislation/Laws/Pages/LawHome.aspx",
+          "http_status": 247,
+          "content_type": "text/html; charset=utf-8",
+          "byte_length": 525,
+          "latency_ms": 1416,
+          "requested_at_utc": "2026-12-20T07:56:37Z",
+          "sha256": "94780d1081001a9f6a0641b2fd128e111df8c3aa8971ddfbb173bf1e142277d7",
+          "error": null,
+          "notable_headers": {},
+          "notes": "HTTP 247 with Reblaze JS anti-bot challenge page (kramericaindustries.ac_v2.lib.js, window.rbzns seed). Not executed or bypassed; portal HTML and terms unreadable."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/",
+          "http_status": 200,
+          "content_type": "application/xml;charset=utf-8",
+          "byte_length": 3662,
+          "latency_ms": 1096,
+          "requested_at_utc": "2026-12-20T07:56:40Z",
+          "sha256": "406c30cb3ad80c55952eccba30b0c0436b1d07cc914a63496d0b38696371f6ba",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Public OData (WCF Data Services, DataServiceVersion 1.0/max 3.0) service document: KNS_IsraelLaw, KNS_IsraelLawName, KNS_IsraelLawBinding, KNS_Law, KNS_LawBinding, KNS_DocumentIsraelLaw, KNS_DocumentLaw, KNS_Bill, ... No auth."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_IsraelLaw?$top=2&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_IsraelLaw?$top=2&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 1617,
+          "latency_ms": 1277,
+          "requested_at_utc": "2026-12-20T07:56:45Z",
+          "sha256": "3ed74b7d616a97d4678adcc04c51b298bb198d7c0b6637bcc105996618651e31",
+          "error": null,
+          "notable_headers": {},
+          "notes": "JSON (odata=minimalmetadata): IsraelLawID, Hebrew Name, IsBasicLaw, PublicationDate, LatestPublicationDate, LawValidityDesc (תקף), ValidityStart/Finish, LastUpdatedDate."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/$metadata",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/$metadata",
+          "http_status": 200,
+          "content_type": "application/xml;charset=utf-8",
+          "byte_length": 86764,
+          "latency_ms": 1199,
+          "requested_at_utc": "2026-12-20T07:56:49Z",
+          "sha256": "97c28dec8914e37f95886f1048232486583407d02ff3f966fdb178c5926bd568",
+          "error": null,
+          "notable_headers": {},
+          "notes": "EDMX metadata (86,764 bytes): entity types incl. KNS_LawBinding (BindingTypeDesc, AmendmentTypeDesc ישיר/עקיף, PageNumber), KNS_DocumentIsraelLaw (FilePath)."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_IsraelLaw?$filter=IsBasicLaw%20eq%20true&$orderby=PublicationDate&$top=3&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_IsraelLaw?$filter=IsBasicLaw%20eq%20true&$orderby=PublicationDate&$top=3&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 1659,
+          "latency_ms": 1357,
+          "requested_at_utc": "2026-12-20T07:56:59Z",
+          "sha256": "ca471e6ef82aac1d942e985b46a9cda731308bb4d10e11fb88d200b82c63d8cb",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Earliest 3 Basic Laws: חוק-יסוד: הכנסת (2000037, published 1958-02-20, latest 2025-05-13), חוק-יסוד: מקרקעי ישראל (2000048), חוק-יסוד: נשיא המדינה (2000050). Saved verbatim as fixture."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_DocumentIsraelLaw?$filter=IsraelLawID%20eq%202000037&$top=5&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_DocumentIsraelLaw?$filter=IsraelLawID%20eq%202000037&$top=5&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 111,
+          "latency_ms": 1170,
+          "requested_at_utc": "2026-12-20T07:57:04Z",
+          "sha256": "e92538597cdfb4c97cd21dce0daff9fe3d864bfbf6ab3d222b4c5b4f3dc64538",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Empty value[] - no document file paths exposed for Basic Law: The Knesset via this entity."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_LawBinding?$filter=IsraelLawID%20eq%202000037&$orderby=LawID%20desc&$top=5&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_LawBinding?$filter=IsraelLawID%20eq%202000037&$orderby=LawID%20desc&$top=5&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 1674,
+          "latency_ms": 1254,
+          "requested_at_utc": "2026-12-20T07:57:08Z",
+          "sha256": "81663b2fc3a6fcb69f61f3a8f724ab815913d72703ba9f38b6b9547c2b6793bd",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Amendment bindings for Basic Law: The Knesset (BindingTypeDesc מתקן, AmendmentTypeDesc ישיר/עקיף, Reshumot page numbers, LastUpdatedDate up to 2025-05-14). Saved verbatim as fixture."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_DocumentLaw?$filter=LawID%20eq%202223298&$top=5&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_DocumentLaw?$filter=LawID%20eq%202223298&$top=5&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 105,
+          "latency_ms": 1290,
+          "requested_at_utc": "2026-12-20T07:57:12Z",
+          "sha256": "e4ea358e157a9a201cca5b3f7758f6dda609bd41af86e0386f3e43a88ed68e1c",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Empty value[] for amending LawID 2223298 - full-text file paths not confirmed via OData."
+        },
+        {
+          "url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_Law?$filter=LawID%20eq%202223298&$format=json",
+          "final_url": "https://knesset.gov.il/Odata/ParliamentInfo.svc/KNS_Law?$filter=LawID%20eq%202223298&$format=json",
+          "http_status": 200,
+          "content_type": "application/json;odata=minimalmetadata;streaming=true;charset=utf-8",
+          "byte_length": 97,
+          "latency_ms": 1098,
+          "requested_at_utc": "2026-12-20T07:57:19Z",
+          "sha256": "08652e2d2439b771cdd640f93efddd664e55270fa8ccf7e2eb3f8b4e12324186",
+          "error": null,
+          "notable_headers": {},
+          "notes": "Empty value[] - amending LawID from KNS_LawBinding does not resolve in KNS_Law; join semantics need further mapping."
+        }
+      ],
+      "sample_records_summary": "Basic Law: The Knesset (IsraelLawID 2000037, published 1958-02-20, latest publication 2025-05-13, valid); 5 most recent amendment bindings (direct/indirect).",
+      "fixture_refs": [
+        "data/fixtures/regional-wave2/il_knesset_odata_basic_laws_top3.json",
+        "data/fixtures/regional-wave2/il_knesset_odata_lawbinding_basic_law_the_knesset_top5.json"
+      ],
+      "blockers_or_caveats": [
+        "main.knesset.gov.il returns HTTP 247 Reblaze anti-bot JS challenge - portal HTML, English pages and terms unreadable; not bypassed.",
+        "OData is metadata-only for tested laws; Hebrew only; English/Arabic names not observed.",
+        "KNS_LawBinding.LawID did not resolve in KNS_Law for the tested amending law - join semantics need mapping.",
+        "OData v1-3 (WCF) JSON verbose format; paging via $skip/$top."
+      ],
+      "adapter_feasibility": "recommended_next_wave"
+    },
+    {
+      "source_id": "SA_BOE_LAWS",
+      "region": "Middle East",
+      "jurisdiction_id": "sa-national",
+      "official_urls": [
+        "https://laws.boe.gov.sa/"
+      ],
+      "probed_at_utc": "2026-12-20T07:53:08Z",
+      "lifecycle_status": "access_blocked",
+      "operational_ingestion_gate": "unverified_pending_probe",
+      "robots_txt_status": "unreadable_connect_timeout",
+      "robots_txt_summary": "robots.txt unreadable: TCP connect timeout on laws.boe.gov.sa (3 Node attempts, 1 Node-via-proxy, 1 curl 20 s) and on www.boe.gov.sa.",
+      "license_or_terms_url": "https://laws.boe.gov.sa/",
+      "license_assessment": "Not verified - host unreachable from probe egress.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://laws.boe.gov.sa/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 10553,
+          "requested_at_utc": "2026-12-20T07:53:08Z",
+          "sha256": null,
+          "error": "UND_ERR_CONNECT_TIMEOUT",
+          "notable_headers": {},
+          "notes": "TCP connect timed out (Node/undici 10 s connect timeout); no HTTP response. DNS resolved to 198.19.0.x (local VPN fake-IP range) - likely egress/geo-specific."
+        },
+        {
+          "url": "https://laws.boe.gov.sa/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 20004,
+          "requested_at_utc": "2026-12-20T07:53:30Z",
+          "sha256": null,
+          "error": "curl (28) Connection timed out after 20004 ms",
+          "notable_headers": {},
+          "notes": "curl retry through local HTTP proxy also timed out after 20 s. [Second attempt via curl with 20 s connect timeout.]"
+        },
+        {
+          "url": "https://laws.boe.gov.sa/",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 10530,
+          "requested_at_utc": "2026-12-20T07:54:32Z",
+          "sha256": null,
+          "error": "UND_ERR_CONNECT_TIMEOUT",
+          "notable_headers": {},
+          "notes": "TCP connect timed out (Node/undici 10 s connect timeout); no HTTP response. DNS resolved to 198.19.0.x (local VPN fake-IP range) - likely egress/geo-specific."
+        },
+        {
+          "url": "https://laws.boe.gov.sa/BoeLaws/Laws/Folders/1",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 10525,
+          "requested_at_utc": "2026-12-20T07:57:21Z",
+          "sha256": null,
+          "error": "UND_ERR_CONNECT_TIMEOUT",
+          "notable_headers": {},
+          "notes": "TCP connect timed out (Node/undici 10 s connect timeout); no HTTP response. DNS resolved to 198.19.0.x (local VPN fake-IP range) - likely egress/geo-specific. [Third connection attempt (documentation URL).]"
+        },
+        {
+          "url": "https://laws.boe.gov.sa/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 10515,
+          "requested_at_utc": "2026-12-20T07:57:31Z",
+          "sha256": null,
+          "error": "UND_ERR_CONNECT_TIMEOUT",
+          "notable_headers": {},
+          "notes": "TCP connect timed out (Node/undici 10 s connect timeout); no HTTP response. DNS resolved to 198.19.0.x (local VPN fake-IP range) - likely egress/geo-specific. [Retry via local HTTP proxy egress.]"
+        },
+        {
+          "url": "https://www.boe.gov.sa/robots.txt",
+          "final_url": null,
+          "http_status": null,
+          "content_type": null,
+          "byte_length": 0,
+          "latency_ms": 10526,
+          "requested_at_utc": "2026-12-20T07:57:45Z",
+          "sha256": null,
+          "error": "UND_ERR_CONNECT_TIMEOUT",
+          "notable_headers": {},
+          "notes": "TCP connect timed out (Node/undici 10 s connect timeout); no HTTP response. DNS resolved to 198.19.0.x (local VPN fake-IP range) - likely egress/geo-specific. [Parent-domain check to separate host-specific vs domain-wide unreachability.]"
+        }
+      ],
+      "sample_records_summary": "None: no HTTP response received.",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "All 6 connection attempts to *.boe.gov.sa timed out at TCP connect; DNS answers were 198.19.0.65/.73 (benchmarking range used by local VPN fake-IP routing), so the failure is likely egress/geo-specific rather than a WAF decision.",
+        "Re-test from a direct (ideally Gulf-region) network before final classification; check WAF and bilingual AR/EN law pages then."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    },
+    {
+      "source_id": "AU_AUSTLII",
+      "region": "Oceania",
+      "jurisdiction_id": "oc-australasia",
+      "official_urls": [
+        "https://www.austlii.edu.au/"
+      ],
+      "probed_at_utc": "2026-12-20T07:52:36Z",
+      "lifecycle_status": "documentation_reviewed",
+      "operational_ingestion_gate": "restricted_by_robots_txt",
+      "robots_txt_status": "restricted_for_ai_use",
+      "robots_txt_summary": "Cloudflare-managed (identical to SAFLII/CommonLII): Content-Signal search=yes, ai-train=no, use=reference for *; ClaudeBot, anthropic-ai, Claude-Web and other AI agents Disallow: /; cf-mitigated: challenge.",
+      "license_or_terms_url": "https://www.austlii.edu.au/austlii/copyright.html",
+      "license_assessment": "Copyright/terms page not fetched (Anthropic agents disallowed; task requires stopping after robots.txt). Not verified.",
+      "auth_required": null,
+      "history_mode": "unverified",
+      "languages_observed": [],
+      "tested_doc_types": [],
+      "http_receipts": [
+        {
+          "url": "https://www.austlii.edu.au/robots.txt",
+          "final_url": "https://www.austlii.edu.au/robots.txt",
+          "http_status": 200,
+          "content_type": "text/plain; charset=utf-8",
+          "byte_length": 2676,
+          "latency_ms": 929,
+          "requested_at_utc": "2026-12-20T07:52:36Z",
+          "sha256": "3073d1e371afb3271c7666148766fedc5145f7d8440f7114062db79b7bd58add",
+          "error": null,
+          "notable_headers": {
+            "server": "cloudflare",
+            "cf-ray": "a6cd11ba2b8e5ea4-LAX",
+            "cf-mitigated": "challenge"
+          },
+          "notes": "Cloudflare-managed robots.txt (byte-identical across saflii.org, austlii.edu.au, commonlii.org; sha256 3073d1e3…): User-agent * Content-Signal search=yes, ai-train=no, use=reference (ai-input not stated), Allow: /; ClaudeBot, anthropic-ai, Claude-Web, GPTBot, CCBot, Google-Extended and 29 other crawler/AI agents Disallow: /. Response carried cf-mitigated: challenge. Probing agent is an Anthropic AI agent covered by anthropic-ai/Claude-Web disallow; stopped immediately per task instruction (terms/copyright page not fetched)."
+        }
+      ],
+      "sample_records_summary": "None: only robots.txt read (0 content fetches).",
+      "fixture_refs": [],
+      "blockers_or_caveats": [
+        "robots.txt disallows anthropic-ai / Claude-Web / ClaudeBot; stopped immediately after robots.txt as instructed.",
+        "Content-Signal ai-train=no, use=reference; Cloudflare challenge active.",
+        "Australian Commonwealth legislation is already covered lawfully by AU_FRL (CC BY 4.0 OData API, T100); AustLII case law would require a written agreement with AustLII."
+      ],
+      "adapter_feasibility": "blocked_waf_or_robots"
+    }
+  ]
+}

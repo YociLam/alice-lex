@@ -1,0 +1,22 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "BR_PLANALTO_LEXML",
+  "source_url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+  "final_url": "https://www2.camara.leg.br/legin/fed/lei/2018/lei-13709-14-agosto-2018-787077-publicacaooriginal-156212-pl.html",
+  "retrieved_at_utc": "2026-12-20T06:41:51Z",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "raw_payload_byte_length": 118519,
+  "raw_payload_sha256": "86bae0909373bb21f28e7dc0b61a67fa84f734994f1f3ba910d03d01a5d8d5d0",
+  "extraction_method": "html_text_excerpt",
+  "text_normalization": "HTML tags stripped, entities decoded, NBSP->space, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "urn_lex": "urn:lex:br:federal:lei:2018-08-14;13709",
+  "version": "publicação original (DOU Seção 1, 15/08/2018, p. 59)",
+  "provisions": [
+    {
+      "label": "Art. 1º-2º",
+      "text": "Art. 1º Esta Lei dispõe sobre o tratamento de dados pessoais, inclusive nos meios digitais, por pessoa natural ou por pessoa jurídica de direito público ou privado, com o objetivo de proteger os direitos fundamentais de liberdade e de privacidade e o livre desenvolvimento da personalidade da pessoa natural. Art. 2º A disciplina da proteção de dados pessoais tem como fundamentos: I - o respeito à privacidade; II - a autodeterminação informativa; III - a liberdade de expressão, de informação, de comunicação e de opinião; IV - a inviolabilidade da intimidade, da honra e da imagem; V - o desenvolvimento econômico e tecnológico e a inovação; VI - a livre iniciativa, a livre concorrência e a defesa do consumidor; e VII - os direitos humanos, o livre desenvolvimento da personalidade, a dignidade e o exercício da cidadania pelas pessoas naturais."
+    }
+  ]
+}

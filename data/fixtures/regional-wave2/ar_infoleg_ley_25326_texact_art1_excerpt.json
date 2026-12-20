@@ -1,0 +1,24 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "AR_INFOLEG",
+  "source_url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+  "final_url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm",
+  "retrieved_at_utc": "2026-12-20T07:56:17Z",
+  "http_status": 200,
+  "content_type": "text/html",
+  "raw_payload_byte_length": 53108,
+  "raw_payload_sha256": "61548a0fba22550e19a4189c101876238501cb6a9b5821cea5e36478708a3b61",
+  "extraction_method": "html_text_excerpt",
+  "text_normalization": "HTML tags removed, HTML entities decoded, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": "https://www.argentina.gob.ar/normativa/aviso-legal",
+  "declared_charset": "windows-1252",
+  "infoleg_id": "64790",
+  "text_variant": "texto_actualizado (consolidated; InfoLEG disclaims accuracy of updated texts, authentic text is the Boletín Oficial publication)",
+  "header_verbatim": "PROTECCION DE LOS DATOS PERSONALES Ley 25.326 Disposiciones Generales. Principios generales relativos a la protección de datos. Derechos de los titulares de datos. Usuarios y responsables de archivos, registros y bancos de datos. Control. Sanciones. Acción de protección de los datos personales. Sancionada: Octubre 4 de 2000. Promulgada Parcialmente: Octubre 30 de 2000.",
+  "provisions": [
+    {
+      "label": "ARTICULO 1°",
+      "text_verbatim": "ARTICULO 1° — (Objeto). La presente ley tiene por objeto la protección integral de los datos personales asentados en archivos, registros, bancos de datos, u otros medios técnicos de tratamiento de datos, sean éstos públicos, o privados destinados a dar informes, para garantizar el derecho al honor y a la intimidad de las personas, así como también el acceso a la información que sobre las mismas se registre, de conformidad a lo establecido en el artículo 43, párrafo tercero de la Constitución Nacional. Las disposiciones de la presente ley también serán aplicables, en cuanto resulte pertinente, a los datos relativos a personas de existencia ideal. En ningún caso se podrán afectar la base de datos ni las fuentes de información periodísticas."
+    }
+  ]
+}

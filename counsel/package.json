@@ -1,0 +1,29 @@
+{
+  "name": "@global-legal/counsel",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Project B: Global Legal Counsel — Optional, zero-App, CLI/Agent-installable virtual law firm governance, 4-jurisdiction legal ethics, G1-G6 hard guardrails, matter/conflict/Red-Team ledger engine, and L1-L5 Agent Skills installer.",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./schemas": "./schemas/index.ts",
+    "./ethics/gates": "./ethics/gates.ts",
+    "./matter/store": "./matter/store.ts"
+  },
+  "bin": {
+    "global-legal-counsel-install-skills": "./scripts/install-skills.mjs"
+  },
+  "scripts": {
+    "test": "node --import tsx --test tests/counsel-core.test.ts",
+    "lint:roles": "node --import tsx scripts/lint-role-scope.ts",
+    "validate:skills": "node --import tsx scripts/validate-skills.ts",
+    "install:skills": "node scripts/install-skills.mjs"
+  },
+  "peerDependencies": {
+    "zod": "^4.0.0"
+  }
+}

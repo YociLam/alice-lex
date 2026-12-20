@@ -1,0 +1,1552 @@
+{
+  "schema_version": "0.2",
+  "probe_suite": "T012-global-multi-jurisdiction-live-probes",
+  "task_id": "T012",
+  "executed_date_utc": "2026-12-19",
+  "generated_utc": "2026-12-19T16:39:33Z",
+  "user_agent": "GlobalLegalMCP/0.1-research-probe",
+  "timeout_seconds_max": 20,
+  "compliance_policy": {
+    "read_only_probes": true,
+    "captcha_or_waf_bypass_attempted": false,
+    "auth_bypass_attempted": false,
+    "honest_status_reporting": true
+  },
+  "summary": {
+    "total_sources_probed": 12,
+    "live_probe_passed": 10,
+    "access_blocked": 2,
+    "total_http_requests": 50,
+    "total_fixtures_saved": 22
+  },
+  "sources": [
+    {
+      "source_id": "EU_EURLEX_CELLAR",
+      "source_family": "European Union",
+      "jurisdiction_scope": "European Union",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for CELLAR SPARQL (`publications.europa.eu/webapi/rdf/sparql`) and CELLAR REST content negotiation (`publications.europa.eu/resource/celex/{celex}`). Note: EUR-Lex SOAP Webservice requires registration, and `eur-lex.europa.eu` HTML pages triggered an AWS WAF challenge (HTTP 202 `x-amzn-waf-action`), which was not bypassed.",
+      "rate_limits_observed": "No explicit `X-RateLimit-*` headers returned on CELLAR SPARQL or REST; polite concurrency recommended.",
+      "license_reuse_evidence_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+      "license_assessment": "Official EU legal texts subject to Commission Decision 2011/833/EU reuse policy (generally reusable with acknowledgement; copyright conditions apply to select third-party/editorial elements).",
+      "date_version_semantics": {
+        "observed_dates": {
+          "celex": "32016R0679",
+          "eli": "http://data.europa.eu/eli/reg/2016/679/oj",
+          "work_date_document": "2016-04-27",
+          "date_entry_into_force": "2016-05-24"
+        },
+        "version_model": "FRBR work -> language expressions (.0006 ENG, .0009 FRA, .0004 DEU) -> manifestations; 12 consolidated versions linked via `cdm:act_consolidated_consolidates_resource_legal`."
+      },
+      "observed_payload_highlights": {
+        "cellar_work_uri": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1",
+        "languages_verified": [
+          "en",
+          "fr",
+          "de"
+        ],
+        "consolidation_links_count": 12,
+        "notice_branch_xml_bytes": 1853204,
+        "eurlex_html_waf_observed": true
+      },
+      "fixture_files": [
+        "data/fixtures/global/eu_eurlex_cellar_gdpr_sparql_metadata.json",
+        "data/fixtures/global/eu_eurlex_cellar_gdpr_sparql_languages.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "sparql_metadata",
+          "requested_url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A//publications.europa.eu/ontology/cdm%23%3E%0ASELECT%20%3Fwork%20%3Fcelex%20%3Feli%20%3FdateDoc%20%3FdateForce%20%3Fconsolidated%20WHERE%20%7B%0A%20%20%3Fwork%20cdm%3Aresource_legal_id_celex%20%2232016R0679%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23string%3E%20.%0A%20%20BIND%28%2232016R0679%22%20AS%20%3Fcelex%29%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Aresource_legal_eli%20%3Feli%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Awork_date_document%20%3FdateDoc%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Aresource_legal_date_entry-into-force%20%3FdateForce%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fconsolidated%20cdm%3Aact_consolidated_consolidates_resource_legal%20%3Fwork%20.%20%7D%0A%7D%20LIMIT%2015",
+          "final_url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A//publications.europa.eu/ontology/cdm%23%3E%0ASELECT%20%3Fwork%20%3Fcelex%20%3Feli%20%3FdateDoc%20%3FdateForce%20%3Fconsolidated%20WHERE%20%7B%0A%20%20%3Fwork%20cdm%3Aresource_legal_id_celex%20%2232016R0679%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23string%3E%20.%0A%20%20BIND%28%2232016R0679%22%20AS%20%3Fcelex%29%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Aresource_legal_eli%20%3Feli%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Awork_date_document%20%3FdateDoc%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fwork%20cdm%3Aresource_legal_date_entry-into-force%20%3FdateForce%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fconsolidated%20cdm%3Aact_consolidated_consolidates_resource_legal%20%3Fwork%20.%20%7D%0A%7D%20LIMIT%2015",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:01Z",
+          "status_code": 200,
+          "elapsed_ms": 1855,
+          "content_type": "application/sparql-results+json",
+          "content_length_bytes": 8330,
+          "truncated": false,
+          "sha256": "3c0c98825aeb148e8ba4970d3bfced86ead856be0faa36ef11a05781b9d404b5",
+          "headers_subset": {
+            "content-type": "application/sparql-results+json"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "sparql_languages",
+          "requested_url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A//publications.europa.eu/ontology/cdm%23%3E%0ASELECT%20%3Fexpr%20%3Flang%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fwork%20cdm%3Aresource_legal_id_celex%20%2232016R0679%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23string%3E%20.%0A%20%20%3Fexpr%20cdm%3Aexpression_belongs_to_work%20%3Fwork%20.%0A%20%20%3Fexpr%20cdm%3Aexpression_uses_language%20%3Flang%20.%0A%20%20OPTIONAL%20%7B%20%3Fexpr%20cdm%3Aexpression_title%20%3Ftitle%20.%20%7D%0A%20%20FILTER%28%3Flang%20IN%20%28%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ENG%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/FRA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/DEU%3E%0A%20%20%29%29%0A%7D%20LIMIT%2010",
+          "final_url": "https://publications.europa.eu/webapi/rdf/sparql?query=PREFIX%20cdm%3A%20%3Chttp%3A//publications.europa.eu/ontology/cdm%23%3E%0ASELECT%20%3Fexpr%20%3Flang%20%3Ftitle%20WHERE%20%7B%0A%20%20%3Fwork%20cdm%3Aresource_legal_id_celex%20%2232016R0679%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23string%3E%20.%0A%20%20%3Fexpr%20cdm%3Aexpression_belongs_to_work%20%3Fwork%20.%0A%20%20%3Fexpr%20cdm%3Aexpression_uses_language%20%3Flang%20.%0A%20%20OPTIONAL%20%7B%20%3Fexpr%20cdm%3Aexpression_title%20%3Ftitle%20.%20%7D%0A%20%20FILTER%28%3Flang%20IN%20%28%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ENG%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/FRA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/DEU%3E%0A%20%20%29%29%0A%7D%20LIMIT%2010",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:03Z",
+          "status_code": 200,
+          "elapsed_ms": 1526,
+          "content_type": "application/sparql-results+json",
+          "content_length_bytes": 2027,
+          "truncated": false,
+          "sha256": "446f655d8be71ca6631a0a5105dc3faae6b0093ce5cc12a7f477805268d50847",
+          "headers_subset": {
+            "content-type": "application/sparql-results+json"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "cellar_rest_notice_branch",
+          "requested_url": "https://publications.europa.eu/resource/celex/32016R0679",
+          "final_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006/xml/branch?decoding=en",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:05Z",
+          "status_code": 200,
+          "elapsed_ms": 3504,
+          "content_type": "application/xml;notice=branch;charset=UTF-8",
+          "content_length_bytes": 1853204,
+          "truncated": false,
+          "sha256": "bc03b71673726c557544521c110be8b1bcf4111db3a3212a39d72960c9623e53",
+          "headers_subset": {
+            "cache-control": "no-cache",
+            "content-type": "application/xml;notice=branch;charset=UTF-8",
+            "etag": "\"BEx-20260129062604000\"",
+            "last-modified": "Thu, 29 Jan 2026 05:26:04 GMT"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "cellar_rest_xhtml_en",
+          "requested_url": "https://publications.europa.eu/resource/celex/32016R0679",
+          "final_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:32:56Z",
+          "status_code": 200,
+          "elapsed_ms": 3043,
+          "content_type": "application/xhtml+xml;charset=UTF-8",
+          "content_length_bytes": 120000,
+          "truncated": true,
+          "sha256": "dac34c8a405710e57041d5992e6fdbf48377994c25e425866e538c238419f01d",
+          "headers_subset": {
+            "cache-control": "no-cache",
+            "content-language": "",
+            "content-type": "application/xhtml+xml;charset=UTF-8",
+            "etag": "\"Con-20250205163118000\"",
+            "last-modified": "Wed, 05 Feb 2025 15:31:18 GMT"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "cellar_rest_xhtml_fr",
+          "requested_url": "https://publications.europa.eu/resource/celex/32016R0679",
+          "final_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0009.03/DOC_1",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:08Z",
+          "status_code": 200,
+          "elapsed_ms": 2882,
+          "content_type": "application/xhtml+xml;charset=UTF-8",
+          "content_length_bytes": 120000,
+          "truncated": true,
+          "sha256": "ad91c730e8ea4fec22a2eaeae75c2bc6b445d87db52c24d52eeea801d710075a",
+          "headers_subset": {
+            "cache-control": "no-cache",
+            "content-language": "",
+            "content-type": "application/xhtml+xml;charset=UTF-8",
+            "etag": "\"Con-20250205163118000\"",
+            "last-modified": "Wed, 05 Feb 2025 15:31:18 GMT"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "cellar_rest_xhtml_de",
+          "requested_url": "https://publications.europa.eu/resource/celex/32016R0679",
+          "final_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0004.03/DOC_1",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:32:59Z",
+          "status_code": 200,
+          "elapsed_ms": 2964,
+          "content_type": "application/xhtml+xml;charset=UTF-8",
+          "content_length_bytes": 120000,
+          "truncated": true,
+          "sha256": "069f2727876f9803ae36fea1373cffbcc19addf0e6c5aad467e081d14042fad8",
+          "headers_subset": {
+            "cache-control": "no-cache",
+            "content-language": "",
+            "content-type": "application/xhtml+xml;charset=UTF-8",
+            "etag": "\"Con-20250205163118000\"",
+            "last-modified": "Wed, 05 Feb 2025 15:31:18 GMT"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "eurlex_reuse_policy_html_waf",
+          "requested_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+          "final_url": "https://eur-lex.europa.eu/content/help/data-reuse/reuse-contents-eurlex-details.html",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:11Z",
+          "status_code": 202,
+          "elapsed_ms": 1269,
+          "content_type": "text/html; charset=UTF-8",
+          "content_length_bytes": 0,
+          "truncated": false,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers_subset": {
+            "server": "CloudFront",
+            "cache-control": "no-store, max-age=0",
+            "content-type": "text/html; charset=UTF-8",
+            "access-control-allow-origin": "*",
+            "access-control-max-age": "86400",
+            "access-control-allow-methods": "OPTIONS,GET,POST",
+            "access-control-expose-headers": "x-amzn-waf-action",
+            "x-amz-cf-pop": "LAX53-P5",
+            "x-amz-cf-id": "jD6AjLUObgz8KqLB6yZw5hmbJlUpn6nhaJvujGG1ZtkcTl-kRWfC_Q=="
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "UK_LEGISLATION",
+      "source_family": "Common Law",
+      "jurisdiction_scope": "United Kingdom (E+W+S+N.I. and devolved legislatures)",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for public Atom feeds, CLML XML (`/data.xml`), and Akoma Ntoso (`/data.akn`).",
+      "rate_limits_observed": "No explicit rate-limit headers returned; CDN (`cache-control: max-age=3600` for XML, `604800` for Atom feeds). Note: `ukpga/2018/12/section/1/data.akn` timed out once at 18s while `ukpga/1998/42/section/1/data.akn` returned HTTP 200 in <20s.",
+      "license_reuse_evidence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+      "license_assessment": "Crown Copyright; generally licensed under Open Government Licence v3.0 (OGL v3.0) with exceptions for third-party rights/crests.",
+      "date_version_semantics": {
+        "observed_versions": {
+          "revised_uri": "http://www.legislation.gov.uk/ukpga/2018/12/section/1",
+          "revised_dct_valid": "2026-09-30",
+          "revised_status": "revised",
+          "enacted_uri": "http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted",
+          "enacted_status": "final",
+          "point_in_time_uri": "http://www.legislation.gov.uk/ukpga/2018/12/section/1/2018-05-25",
+          "point_in_time_dct_valid": "2018-05-25"
+        },
+        "extent_and_anchors": {
+          "restrict_extent": "E+W+S+N.I.",
+          "section_anchor_id": "section-1",
+          "akoma_ntoso_namespace": "http://docs.oasis-open.org/legaldocml/ns/akn/3.0"
+        }
+      },
+      "observed_payload_highlights": {
+        "atom_feed_entries": 11,
+        "dpa2018_provisions_revised": 1185,
+        "dpa2018_provisions_enacted": 1104,
+        "akoma_ntoso_verified": true,
+        "openapi_page_status": 200
+      },
+      "fixture_files": [
+        "data/fixtures/global/uk_legislation_dpa2018_search.atom.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_revised.clml.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_enacted.clml.xml",
+        "data/fixtures/global/uk_legislation_dpa2018_s1_pit_20180525.clml.xml",
+        "data/fixtures/global/uk_legislation_hra1998_s1.akn.xml"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "search_atom_feed",
+          "requested_url": "https://www.legislation.gov.uk/all/data.feed?title=Data+Protection+Act+2018",
+          "final_url": "https://www.legislation.gov.uk/all/data.feed?title=Data+Protection+Act+2018",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:12Z",
+          "status_code": 200,
+          "elapsed_ms": 1526,
+          "content_type": "application/atom+xml;charset=utf-8",
+          "content_length_bytes": 30627,
+          "truncated": false,
+          "sha256": "0ca20cc8b60d64e69ee4c057503a52323654ca16b45c29bbec9eda8fe3890f08",
+          "headers_subset": {
+            "content-type": "application/atom+xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Wed, 09 Dec 2026 23:59:59 GMT",
+            "cache-control": "max-age=604800, s-maxage=604800, public",
+            "content-location": "http://www.legislation.gov.uk/title/data%20protection%20act%202018/data.feed",
+            "link": "<https://www.legislation.gov.uk/all>; rel=\"canonical\"",
+            "access-control-allow-origin": "*",
+            "vary": "Accept-Encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "R-5DTqqBhtKm-0I7nO_Wxy9jkqYBrdocq4mfKUtD4Ik-ySFVUg15kw=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "dpa2018_section1_revised_xml",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/data.xml",
+          "final_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/data.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:14Z",
+          "status_code": 200,
+          "elapsed_ms": 1026,
+          "content_type": "application/xml;charset=utf-8",
+          "content_length_bytes": 24573,
+          "truncated": false,
+          "sha256": "b892ba3c7bd2742a8e7f32655a7e3276d0045c88ac0db00ade111db37a933c39",
+          "headers_subset": {
+            "content-type": "application/xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=3600, s-maxage=3600, public",
+            "content-location": "http://www.legislation.gov.uk/ukpga/2018/12/section/1/data.xml",
+            "link": "<https://www.legislation.gov.uk/ukpga/2018/12/section/1>; rel=\"canonical\"",
+            "access-control-allow-origin": "*",
+            "vary": "accept-encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "ZOVlb6Ib_DS4-aYRe7SNqvGK2AHcUH1hctnmvTwLY2WUJ8U0-HTihw=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "dpa2018_section1_enacted_xml",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.xml",
+          "final_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:15Z",
+          "status_code": 200,
+          "elapsed_ms": 3192,
+          "content_type": "application/xml;charset=utf-8",
+          "content_length_bytes": 15521,
+          "truncated": false,
+          "sha256": "1e964503494739befbcf7228142f8fd78aee104bfd6bce8092e006d1efc9b54b",
+          "headers_subset": {
+            "content-type": "application/xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=3600, s-maxage=3600, public",
+            "content-location": "http://www.legislation.gov.uk/ukpga/2018/12/section/1/enacted/data.xml",
+            "link": "<https://www.legislation.gov.uk/ukpga/2018/12/section/1>; rel=\"canonical\"",
+            "access-control-allow-origin": "*",
+            "vary": "accept-encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "GJbu6wW5lJRonR_4KC6Vb3BuANCxS7hRBExDdvq-BXHWnlR0ycQQCQ=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "dpa2018_section1_pit_20180525_xml",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/2018-05-25/data.xml",
+          "final_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/2018-05-25/data.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:06Z",
+          "status_code": 200,
+          "elapsed_ms": 3225,
+          "content_type": "application/xml;charset=utf-8",
+          "content_length_bytes": 17110,
+          "truncated": false,
+          "sha256": "69482046781ac432aebe7399acec7a3c6cb632682da31eb1375d4e783c5afcd1",
+          "headers_subset": {
+            "content-type": "application/xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=3600, s-maxage=3600, public",
+            "content-location": "http://www.legislation.gov.uk/ukpga/2018/12/section/1/2018-05-25/data.xml",
+            "link": "<https://www.legislation.gov.uk/ukpga/2018/12/section/1>; rel=\"canonical\"",
+            "access-control-allow-origin": "*",
+            "vary": "accept-encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "HuHAbOkgj3k2E7mQ9R0YjeD3crahu_DcCLpLo1KAk9xqHTYe23xaFw=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "dpa2018_section1_akn_timeout",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/data.akn",
+          "final_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/1/data.akn",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:18Z",
+          "status_code": null,
+          "elapsed_ms": 18735,
+          "content_type": null,
+          "content_length_bytes": null,
+          "truncated": null,
+          "sha256": null,
+          "headers_subset": null,
+          "error": "timeout: The read operation timed out"
+        },
+        {
+          "probe_name": "hra1998_section1_akn",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/1998/42/section/1/data.akn",
+          "final_url": "https://www.legislation.gov.uk/ukpga/1998/42/section/1/data.akn",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:02Z",
+          "status_code": 200,
+          "elapsed_ms": 3829,
+          "content_type": "application/xml;charset=utf-8",
+          "content_length_bytes": 8952,
+          "truncated": false,
+          "sha256": "42a618c1e51ff587db945e81cc80218f8d8687c61f1efdd501af1ca58b85b309",
+          "headers_subset": {
+            "content-type": "application/xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=3600, s-maxage=3600, public",
+            "content-location": "http://www.legislation.gov.uk/ukpga/1998/42/section/1/data.akn",
+            "access-control-allow-origin": "*",
+            "vary": "accept-encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "CxLaZeUbYN7afvm2Jtvb34QXZ3jIaqvNCKruYT7WqS8NH3ioWzwIUg=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "hra1998_contents_xml",
+          "requested_url": "https://www.legislation.gov.uk/ukpga/1998/42/contents/data.xml",
+          "final_url": "https://www.legislation.gov.uk/ukpga/1998/42/contents/data.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:37Z",
+          "status_code": 200,
+          "elapsed_ms": 1281,
+          "content_type": "application/xml;charset=utf-8",
+          "content_length_bytes": 64818,
+          "truncated": false,
+          "sha256": "e7c579d850aaa91951d6faa9a603b6457b056a42c12a5d558950ce7f7e7bced4",
+          "headers_subset": {
+            "content-type": "application/xml;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=3600, s-maxage=3600, public",
+            "content-location": "http://www.legislation.gov.uk/ukpga/1998/42/contents/data.xml",
+            "link": "<https://www.legislation.gov.uk/ukpga/1998/42/contents>; rel=\"canonical\"",
+            "access-control-allow-origin": "*",
+            "vary": "accept-encoding",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "gIXyUeV_7qnh2KopWkS9Du62DTb3_F2gct7y4PoFfeuuZGI-XG2NrQ=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "openapi_docs_page",
+          "requested_url": "https://www.legislation.gov.uk/openapi",
+          "final_url": "https://www.legislation.gov.uk/openapi",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:09Z",
+          "status_code": 200,
+          "elapsed_ms": 1193,
+          "content_type": "text/html;charset=utf-8",
+          "content_length_bytes": 13491,
+          "truncated": false,
+          "sha256": "4fdaacbdedf5f96e1d5a30dd2de962171ff3a9a83b38e0f877d55911a60932c3",
+          "headers_subset": {
+            "content-type": "text/html;charset=utf-8",
+            "server": "Apache",
+            "last-modified": "Thu, 26 Nov 2026 17:05:01 GMT",
+            "cache-control": "max-age=604800, s-maxage=604800, public, no-transform",
+            "content-location": "http://www.legislation.gov.uk/openapi/data.htm",
+            "vary": "accept-encoding,accept",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "sW7Z_JolAD613APlLrDk5ZUvlaY-ZeNOYwHlG7H0axmmKZDLzLFOAw=="
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "US_GOVINFO",
+      "source_family": "Common Law",
+      "jurisdiction_scope": "United States federal",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "Public bulk data JSON/XML (`www.govinfo.gov/bulkdata/json/...`) requires NO authentication. `api.govinfo.gov` strictly requires a free api.data.gov key (confirmed HTTP 401 `API_KEY_MISSING`).",
+      "rate_limits_observed": "No explicit rate-limit headers on `bulkdata/json`; `api.govinfo.gov` enforces api.data.gov key quotas.",
+      "license_reuse_evidence_url": "https://www.govinfo.gov/about/policies#copyright",
+      "license_assessment": "U.S. federal government works generally in the public domain under 17 U.S.C. 105; verify collection-specific third-party material notices.",
+      "date_version_semantics": {
+        "bulkdata_collections_count": 15,
+        "bulkdata_collections_sample": [
+          "CFR",
+          "FR",
+          "BILLSTATUS",
+          "CBD",
+          "PPP",
+          "SCD",
+          "BILLS",
+          "GOVMAN"
+        ],
+        "cfr_yearly_snapshots": "Annual CFR bulkdata folders from 1996 through 2026 (32 entries including index); USCODE is NOT exposed under `/bulkdata/json/USCODE` (HTTP 404) — USLM XML is published via OLRC (`uscode.house.gov`) or GovInfo API packages."
+      },
+      "observed_payload_highlights": {
+        "bulkdata_root_collections": 15,
+        "cfr_years_count": 32,
+        "api_unauth_error_code": "API_KEY_MISSING"
+      },
+      "fixture_files": [
+        "data/fixtures/global/us_govinfo_bulkdata_root.json",
+        "data/fixtures/global/us_govinfo_bulkdata_cfr.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "bulkdata_json_root",
+          "requested_url": "https://www.govinfo.gov/bulkdata/json",
+          "final_url": "https://www.govinfo.gov/bulkdata/json",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:38Z",
+          "status_code": 200,
+          "elapsed_ms": 1072,
+          "content_type": "application/json",
+          "content_length_bytes": 3050,
+          "truncated": false,
+          "sha256": "a80abf830b53c57938faef263933ec2451bbf3779149b4b5922816cf20cd5369",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "cloudflare",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "cf-cache-status": "DYNAMIC",
+            "cf-ray": "a6c7c9bb79f7f018-LAX"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "bulkdata_json_cfr",
+          "requested_url": "https://www.govinfo.gov/bulkdata/json/CFR",
+          "final_url": "https://www.govinfo.gov/bulkdata/json/CFR",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:10Z",
+          "status_code": 200,
+          "elapsed_ms": 1166,
+          "content_type": "application/json",
+          "content_length_bytes": 5727,
+          "truncated": false,
+          "sha256": "53a75e0a13d9332a288f4332be4db967eec1cf404cf13177325919b80701f7ca",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "cloudflare",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "cf-cache-status": "DYNAMIC",
+            "cf-ray": "a6c7cee87e03c74e-LAX"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "bulkdata_json_bills",
+          "requested_url": "https://www.govinfo.gov/bulkdata/json/BILLS",
+          "final_url": "https://www.govinfo.gov/bulkdata/json/BILLS",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:11Z",
+          "status_code": 200,
+          "elapsed_ms": 1026,
+          "content_type": "application/json",
+          "content_length_bytes": 1793,
+          "truncated": false,
+          "sha256": "28de78b0fbeb41657ab2de0e2cc4031ccd0afe635081fa6b72e9e7d844dbe5dd",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "cloudflare",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "cf-cache-status": "DYNAMIC",
+            "cf-ray": "a6c7ceef6ee269bb-LAX"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "bulkdata_json_uscode_404",
+          "requested_url": "https://www.govinfo.gov/bulkdata/json/USCODE",
+          "final_url": "https://www.govinfo.gov/bulkdata/json/USCODE",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:39Z",
+          "status_code": 404,
+          "elapsed_ms": 1076,
+          "content_type": "application/json",
+          "content_length_bytes": 42,
+          "truncated": false,
+          "sha256": "4709ed15e409aa1bfadcf4d167844027897e5834b25419b382cefa28f6b5a6d2",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff",
+            "cf-cache-status": "DYNAMIC",
+            "cf-ray": "a6c7c9c28946a36f-LAX"
+          },
+          "error": "HTTP 404: Not Found",
+          "error_body_snippet": "The Requested Resource could not be found."
+        },
+        {
+          "probe_name": "api_collections_unauthenticated_401",
+          "requested_url": "https://api.govinfo.gov/collections",
+          "final_url": "https://api.govinfo.gov/collections",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:40Z",
+          "status_code": 401,
+          "elapsed_ms": 1201,
+          "content_type": "application/json",
+          "content_length_bytes": 139,
+          "truncated": false,
+          "sha256": "caf8b8a4950967a7fa1e024cb8dbc7c14855220928a2221ff3f79d62c472d103",
+          "headers_subset": {
+            "content-type": "application/json",
+            "x-content-type-options": "nosniff"
+          },
+          "error": "HTTP 401: Unauthorized",
+          "error_body_snippet": "{\n  \"error\": {\n    \"code\": \"API_KEY_MISSING\",\n    \"message\": \"No api_key was supplied. Get one at https://www.govinfo.gov/api-signup\"\n  }\n}"
+        },
+        {
+          "probe_name": "developers_page",
+          "requested_url": "https://www.govinfo.gov/developers",
+          "final_url": "https://www.govinfo.gov/developers",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:42Z",
+          "status_code": 200,
+          "elapsed_ms": 1248,
+          "content_type": "text/html",
+          "content_length_bytes": 61915,
+          "truncated": false,
+          "sha256": "9c40241fc0c69bba770cec75ede576b79d5de5f7ccc35802942bbcbd4d168bab",
+          "headers_subset": {
+            "content-type": "text/html",
+            "server": "cloudflare",
+            "last-modified": "Fri, 18 Dec 2026 19:04:03 GMT",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "cf-cache-status": "DYNAMIC",
+            "cf-ray": "a6c7c9cff9ffa63a-LAX"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "US_COURTLISTENER",
+      "source_family": "Common Law",
+      "jurisdiction_scope": "United States (federal and state case law)",
+      "priority": "P0",
+      "lifecycle_status": "access_blocked",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "REST API v4 search (`/api/rest/v4/search/`) strictly requires an authentication token: anonymous probe returned HTTP 401 `{\"detail\":\"Authentication credentials were not provided.\"}` with `WWW-Authenticate: Bearer realm=\"api\"`. However, the v4 API root (`/api/rest/v4/`, 51 endpoints) and courts directory (`/api/rest/v4/courts/`, 3,365 courts) returned HTTP 200 anonymously.",
+      "rate_limits_observed": "Unauthenticated search rejected with HTTP 401 before rate-limit headers are emitted; authenticated quota requires a registered CourtListener API token.",
+      "license_reuse_evidence_url": "https://www.courtlistener.com/terms/",
+      "license_assessment": "U.S. judicial opinions are public domain as government edicts; CourtListener API/bulk metadata terms and attribution conditions apply.",
+      "date_version_semantics": {
+        "search_response_fields_status": "Not observable anonymously on v4 `/search/` due to HTTP 401 auth gate; `court`, `dateFiled`, `citation`, and `status`/posture inspection requires a user-supplied CourtListener API token.",
+        "metadata_endpoints_verified": "3,365 courts indexed on `/api/rest/v4/courts/` with `id`, `short_name`, `full_name`, `jurisdiction`, `in_use`."
+      },
+      "observed_payload_highlights": {
+        "v4_search_anonymous_status": 401,
+        "v4_root_endpoints_count": 51,
+        "v4_courts_count": 3365,
+        "blocker": "Authentication token required for /api/rest/v4/search/ (Bearer/Token auth)"
+      },
+      "fixture_files": [
+        "data/fixtures/global/us_courtlistener_v4_courts_sample.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "v4_search_anonymous_401",
+          "requested_url": "https://www.courtlistener.com/api/rest/v4/search/?q=copyright&type=o",
+          "final_url": "https://www.courtlistener.com/api/rest/v4/search/?q=copyright&type=o",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:43Z",
+          "status_code": 401,
+          "elapsed_ms": 1094,
+          "content_type": "application/json",
+          "content_length_bytes": 58,
+          "truncated": false,
+          "sha256": "dbff0849bc109eee7f9b7b1fe12e40fc8add21823b2f1fb600b37f620cbd7862",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "uvicorn",
+            "www-authenticate": "Bearer realm=\"api\"",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX54-P12",
+            "x-amz-cf-id": "mdyiC5a3cfkLzePH4YVbA10tq1Ysxuys6yqP41GkHhYPZtkqB7fg4A=="
+          },
+          "error": "HTTP 401: Unauthorized",
+          "error_body_snippet": "{\"detail\":\"Authentication credentials were not provided.\"}"
+        },
+        {
+          "probe_name": "v4_root_anonymous_200",
+          "requested_url": "https://www.courtlistener.com/api/rest/v4/",
+          "final_url": "https://www.courtlistener.com/api/rest/v4/",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:44Z",
+          "status_code": 200,
+          "elapsed_ms": 1035,
+          "content_type": "application/json",
+          "content_length_bytes": 3756,
+          "truncated": false,
+          "sha256": "905c2d522a6b477d5e3a019c788ad1e9f0f69d4082f3a80e0a2f42d8f44d287e",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "uvicorn",
+            "vary": "Accept, origin, Cookie",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX54-P12",
+            "x-amz-cf-id": "IuVpiC7b1JDR16D9ssHt9weCDMPacve_tRcsXje_cBYueFCVzStO_g=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "v4_courts_anonymous_200",
+          "requested_url": "https://www.courtlistener.com/api/rest/v4/courts/",
+          "final_url": "https://www.courtlistener.com/api/rest/v4/courts/",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:12Z",
+          "status_code": 200,
+          "elapsed_ms": 1235,
+          "content_type": "application/json",
+          "content_length_bytes": 12325,
+          "truncated": false,
+          "sha256": "c7f560e628f1b70a10dd521602790eb363ed59c02a68d58c79e2f31a6f1c79c0",
+          "headers_subset": {
+            "content-type": "application/json",
+            "server": "uvicorn",
+            "vary": "Accept, origin, Cookie",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX54-P12",
+            "x-amz-cf-id": "3sKjK0hMdE8pN8YBcgAxjyY9C4z1oRJhxjQwIR4BcUuAPTeOSnkNjA=="
+          },
+          "error": null
+        },
+        {
+          "probe_name": "help_api_search_docs_tls_err",
+          "requested_url": "https://www.courtlistener.com/help/api/rest/search/",
+          "final_url": "https://www.courtlistener.com/help/api/rest/search/",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:14Z",
+          "status_code": null,
+          "elapsed_ms": 1790,
+          "content_type": null,
+          "content_length_bytes": null,
+          "truncated": null,
+          "sha256": null,
+          "headers_subset": null,
+          "error": "URLError: <urlopen error [SSL: TLSV1_ALERT_PROTOCOL_VERSION] tlsv1 alert protocol version (_ssl.c:1129)>"
+        }
+      ]
+    },
+    {
+      "source_id": "JP_EGOV",
+      "source_family": "Non-English Civil Law",
+      "jurisdiction_scope": "Japan (national legislation)",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for e-Gov Law API v2 (`laws.e-gov.go.jp/api/2/`).",
+      "rate_limits_observed": "No explicit rate-limit headers returned; `cache-control: max-age=0, no-cache, no-store`.",
+      "license_reuse_evidence_url": "https://laws.e-gov.go.jp/api/2/swagger-ui",
+      "license_assessment": "Japanese national statutes and ordinances are excluded from copyright under Art. 13 of the Japanese Copyright Act; follow Digital Agency API usage rules.",
+      "date_version_semantics": {
+        "civil_code_law_id": "129AC0000000089",
+        "civil_code_law_num": "明治二十九年法律第八十九号",
+        "civil_code_promulgation_date": "1896-04-27",
+        "revisions_count": 37,
+        "revision_statuses_observed": [
+          "UnEnforced",
+          "CurrentEnforced",
+          "PreviousEnforced"
+        ],
+        "revision_date_range_observed": "2016-10-13 (earliest PreviousEnforced in API v2 for Civil Code) through 2026-06-24 (CurrentEnforced) and 2029-06-23 (prospective UnEnforced).",
+        "constitution_law_id": "321CONSTITUTION",
+        "output_formats_verified": [
+          "application/json",
+          "application/xml"
+        ]
+      },
+      "observed_payload_highlights": {
+        "civil_code_revisions": 37,
+        "constitution_json_bytes": 81725,
+        "constitution_xml_bytes": 77463,
+        "article_tree_structured": true
+      },
+      "fixture_files": [
+        "data/fixtures/global/jp_egov_laws_civil_code.json",
+        "data/fixtures/global/jp_egov_revisions_civil_code.json",
+        "data/fixtures/global/jp_egov_law_data_constitution.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "laws_search_civil_code",
+          "requested_url": "https://laws.e-gov.go.jp/api/2/laws?law_title=%E6%B0%91%E6%B3%95&limit=5",
+          "final_url": "https://laws.e-gov.go.jp/api/2/laws?law_title=%E6%B0%91%E6%B3%95&limit=5",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:45Z",
+          "status_code": 200,
+          "elapsed_ms": 2107,
+          "content_type": "application/json",
+          "content_length_bytes": 10530,
+          "truncated": false,
+          "sha256": "b982eef3a02b671fb0a89279a38587a9f342ca17c8ca7a4bca75f75929eb2982",
+          "headers_subset": {
+            "content-type": "application/json",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "by5KpjKCmWUwqYjnZWBaq9e-Oq9Flg_l6cwC_I74TXk70TdeCaM2fA==",
+            "cache-control": "max-age=0, no-cache, no-store"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "laws_search_constitution",
+          "requested_url": "https://laws.e-gov.go.jp/api/2/laws?law_title=%E6%97%A5%E6%9C%AC%E5%9B%BD%E6%86%B2%E6%B3%95&limit=5",
+          "final_url": "https://laws.e-gov.go.jp/api/2/laws?law_title=%E6%97%A5%E6%9C%AC%E5%9B%BD%E6%86%B2%E6%B3%95&limit=5",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:47Z",
+          "status_code": 200,
+          "elapsed_ms": 2031,
+          "content_type": "application/json",
+          "content_length_bytes": 9967,
+          "truncated": false,
+          "sha256": "2da3a707e4ebec8815a3b55a0df3b9b79a2de9446f7fddbfebe707e094950f81",
+          "headers_subset": {
+            "content-type": "application/json",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "OqP9woPRnApDytsqBOxrG6J2IU5sm0kdry8Tu97rLLjR5zDO5R06dg==",
+            "cache-control": "max-age=0, no-cache, no-store"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "law_revisions_civil_code",
+          "requested_url": "https://laws.e-gov.go.jp/api/2/law_revisions/129AC0000000089",
+          "final_url": "https://laws.e-gov.go.jp/api/2/law_revisions/129AC0000000089",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:49Z",
+          "status_code": 200,
+          "elapsed_ms": 1233,
+          "content_type": "application/json",
+          "content_length_bytes": 27920,
+          "truncated": false,
+          "sha256": "0a3aa6a733680b4cbf61714985c9426f90cdbe0f48d685aa05172f2c66531765",
+          "headers_subset": {
+            "content-type": "application/json",
+            "vary": "Origin",
+            "x-content-type-options": "nosniff",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "zXtVB3D-aRkldttpPSYOS76fQJrOPCwp03WMKos70k1L-T14Z0bmYA==",
+            "cache-control": "max-age=0, no-cache, no-store"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "law_data_constitution_json",
+          "requested_url": "https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION?response_format=json",
+          "final_url": "https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION?response_format=json",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:50Z",
+          "status_code": 200,
+          "elapsed_ms": 1574,
+          "content_type": "application/json",
+          "content_length_bytes": 81725,
+          "truncated": false,
+          "sha256": "c10f735866d94159b38ccbf2505ed5a3da6359572de0275c9ffc5d7868a89ad5",
+          "headers_subset": {
+            "content-type": "application/json",
+            "x-content-type-options": "nosniff",
+            "vary": "Origin",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "d30IprjGOye4Hbxp8VSuW4O9Yj6oOtxRe6GFFF_GJUdtMnsnZYOULw==",
+            "cache-control": "max-age=0, no-cache, no-store"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "law_data_constitution_xml",
+          "requested_url": "https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION?response_format=xml",
+          "final_url": "https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION?response_format=xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:52Z",
+          "status_code": 200,
+          "elapsed_ms": 1521,
+          "content_type": "application/xml",
+          "content_length_bytes": 77463,
+          "truncated": false,
+          "sha256": "ecbba0777389ea4143c9a63460c9516031f6e4410f0ab58f42c32ccfc704a4b8",
+          "headers_subset": {
+            "content-type": "application/xml",
+            "x-content-type-options": "nosniff",
+            "vary": "Origin",
+            "x-amz-cf-pop": "LAX53-P6",
+            "x-amz-cf-id": "-c8sWxANLCm_MRbomV6iu7w0xTruvX9496-2TeXzCX1BbNsnPdQCFg==",
+            "cache-control": "max-age=0, no-cache, no-store"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "DE_GII",
+      "source_family": "Non-English Civil Law",
+      "jurisdiction_scope": "Germany federal",
+      "priority": "P1",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for `gii-toc.xml` and per-statute `xml.zip` archives.",
+      "rate_limits_observed": "No explicit rate-limit headers; static Apache files with `ETag` and `Last-Modified` (TOC updated daily).",
+      "license_reuse_evidence_url": "https://www.gesetze-im-internet.de/hinweise.html",
+      "license_assessment": "Official German statutes are exempt from copyright under § 5 UrhG; check juris GmbH / BMJ portal notices for compilation/branding rules.",
+      "date_version_semantics": {
+        "toc_items_count": 6160,
+        "sample_statute": "Grundgesetz (GG), doknr=BJNR000010949",
+        "builddate": "20260506174650",
+        "ausfertigung_datum": "1949-05-23",
+        "standangabe": "Zuletzt geändert durch Art. 1 G v. 22.3.2025 I Nr. 94",
+        "history_limitation": "CONFIRMED CURRENT-ONLY: `gii-toc.xml` and `gg/xml.zip` expose ONLY the latest consolidated text (220 `<norm>` nodes); NO full historical version archive or point-in-time endpoints exist on Gesetze im Internet."
+      },
+      "observed_payload_highlights": {
+        "toc_statutes_count": 6160,
+        "gg_zip_member": "BJNR000010949.xml",
+        "gg_xml_norms_count": 220,
+        "historical_archive_present": false
+      },
+      "fixture_files": [
+        "data/fixtures/global/de_gii_gg_BJNR000010949.xml"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "gii_toc_xml",
+          "requested_url": "https://www.gesetze-im-internet.de/gii-toc.xml",
+          "final_url": "https://www.gesetze-im-internet.de/gii-toc.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:53Z",
+          "status_code": 200,
+          "elapsed_ms": 5253,
+          "content_type": "application/xml",
+          "content_length_bytes": 1295277,
+          "truncated": false,
+          "sha256": "c67833ef569fe946454c88d9121ad7d228918382dcd557bd1cefc2d974d20247",
+          "headers_subset": {
+            "server": "Apache",
+            "last-modified": "Sat, 19 Dec 2026 02:03:12 GMT",
+            "etag": "\"13c3ad-662f306eaf316\"",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "content-type": "application/xml"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "gg_xml_zip",
+          "requested_url": "https://www.gesetze-im-internet.de/gg/xml.zip",
+          "final_url": "https://www.gesetze-im-internet.de/gg/xml.zip",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:29:59Z",
+          "status_code": 200,
+          "elapsed_ms": 1895,
+          "content_type": "application/zip",
+          "content_length_bytes": 55976,
+          "truncated": false,
+          "sha256": "b0dbbb71c7d04ed323f16c1926d1826e640103a531458dd52892864b7705fc37",
+          "headers_subset": {
+            "server": "Apache",
+            "last-modified": "Wed, 06 May 2026 15:46:51 GMT",
+            "etag": "\"daa8-65128127ec2cb\"",
+            "x-content-type-options": "nosniff",
+            "content-type": "application/zip"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "hinweise_page",
+          "requested_url": "https://www.gesetze-im-internet.de/hinweise.html",
+          "final_url": "https://www.gesetze-im-internet.de/hinweise.html",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:01Z",
+          "status_code": 200,
+          "elapsed_ms": 1583,
+          "content_type": "text/html",
+          "content_length_bytes": 12996,
+          "truncated": false,
+          "sha256": "d4a663fe8142492fed659c8939755be6e3b72de3ce6f050fffdf969f90e271a9",
+          "headers_subset": {
+            "server": "Apache",
+            "last-modified": "Wed, 28 May 2025 09:59:48 GMT",
+            "etag": "\"32c4-6362f3dcfe315\"",
+            "vary": "Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "content-type": "text/html"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "CH_FEDLEX",
+      "source_family": "Non-English Civil Law",
+      "jurisdiction_scope": "Switzerland federal",
+      "priority": "P1",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for Fedlex SPARQL (`fedlex.data.admin.ch/sparqlendpoint`) and direct `fedlex.data.admin.ch/filestore/...` downloads.",
+      "rate_limits_observed": "No explicit rate-limit headers returned.",
+      "license_reuse_evidence_url": "https://www.fedlex.admin.ch/en/legal-information",
+      "license_assessment": "Swiss federal laws/ordinances are excluded from copyright under Art. 5 Swiss Copyright Act (CopA); official Linked Open Data explicitly published for reuse.",
+      "date_version_semantics": {
+        "sample_act": "Federal Constitution (SR 101), ELI https://fedlex.data.admin.ch/eli/cc/1999/404",
+        "date_document": "1999-04-18",
+        "date_entry_into_force": "2000-01-01",
+        "current_consolidation_verified": "https://fedlex.data.admin.ch/eli/cc/1999/404/20260308 (dateApplicability=2026-03-08)",
+        "prospective_consolidation_observed": "https://fedlex.data.admin.ch/eli/cc/1999/404/20290101 (dateApplicability=2029-01-01)",
+        "spa_caveat": "`www.fedlex.admin.ch/eli/...` returns an Angular SPA HTML shell (77,651 bytes identical across `/de`, `/fr`, `/en`); machine retrieval must resolve `jolux:isExemplifiedBy` filestore URLs via SPARQL to fetch native Akoma Ntoso 3.0 XML, static HTML, PDF-A, or DOCX."
+      },
+      "observed_payload_highlights": {
+        "languages_verified_in_sparql": [
+          "de",
+          "fr",
+          "it",
+          "rm",
+          "en"
+        ],
+        "filestore_akoma_ntoso_3_0_verified": true,
+        "spa_shell_detected_on_web_eli": true
+      },
+      "fixture_files": [
+        "data/fixtures/global/ch_fedlex_sparql_sr101.json",
+        "data/fixtures/global/ch_fedlex_sparql_sr101_files.json",
+        "data/fixtures/global/ch_fedlex_sr101_20260308_de_akn_head.xml"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "sparql_sr101",
+          "requested_url": "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A//data.legilux.public.lu/resource/ontology/jolux%23%3E%0ASELECT%20%3Fact%20%3Fsr%20%3FdateDoc%20%3FdateEntry%20%3Fconsolidation%20%3FdateApplicability%20%3Flang%20%3Ftitle%20WHERE%20%7B%0A%20%20BIND%28%3Chttps%3A//fedlex.data.admin.ch/eli/cc/1999/404%3E%20AS%20%3Fact%29%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AclassifiedByTaxonomyEntry%20%3Fsr%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AdateDocument%20%3FdateDoc%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AdateEntryInForce%20%3FdateEntry%20.%20%7D%0A%20%20OPTIONAL%20%7B%0A%20%20%20%20%3Fact%20jolux%3AisRealizedBy%20%3Fexpr%20.%0A%20%20%20%20%3Fexpr%20jolux%3Alanguage%20%3Flang%20.%0A%20%20%20%20%3Fexpr%20jolux%3Atitle%20%3Ftitle%20.%0A%20%20%7D%0A%20%20OPTIONAL%20%7B%0A%20%20%20%20%3Fconsolidation%20jolux%3AisMemberOf%20%3Fact%20.%0A%20%20%20%20%3Fconsolidation%20jolux%3AdateApplicability%20%3FdateApplicability%20.%0A%20%20%7D%0A%7D%20ORDER%20BY%20DESC%28%3FdateApplicability%29%20LIMIT%2020",
+          "final_url": "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A//data.legilux.public.lu/resource/ontology/jolux%23%3E%0ASELECT%20%3Fact%20%3Fsr%20%3FdateDoc%20%3FdateEntry%20%3Fconsolidation%20%3FdateApplicability%20%3Flang%20%3Ftitle%20WHERE%20%7B%0A%20%20BIND%28%3Chttps%3A//fedlex.data.admin.ch/eli/cc/1999/404%3E%20AS%20%3Fact%29%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AclassifiedByTaxonomyEntry%20%3Fsr%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AdateDocument%20%3FdateDoc%20.%20%7D%0A%20%20OPTIONAL%20%7B%20%3Fact%20jolux%3AdateEntryInForce%20%3FdateEntry%20.%20%7D%0A%20%20OPTIONAL%20%7B%0A%20%20%20%20%3Fact%20jolux%3AisRealizedBy%20%3Fexpr%20.%0A%20%20%20%20%3Fexpr%20jolux%3Alanguage%20%3Flang%20.%0A%20%20%20%20%3Fexpr%20jolux%3Atitle%20%3Ftitle%20.%0A%20%20%7D%0A%20%20OPTIONAL%20%7B%0A%20%20%20%20%3Fconsolidation%20jolux%3AisMemberOf%20%3Fact%20.%0A%20%20%20%20%3Fconsolidation%20jolux%3AdateApplicability%20%3FdateApplicability%20.%0A%20%20%7D%0A%7D%20ORDER%20BY%20DESC%28%3FdateApplicability%29%20LIMIT%2020",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:02Z",
+          "status_code": 200,
+          "elapsed_ms": 2360,
+          "content_type": "application/sparql-results+json",
+          "content_length_bytes": 17326,
+          "truncated": false,
+          "sha256": "cf74f41e8d9e3113c60a32c0a58a4de8a749137151a264ca8cb817e62262ca79",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "application/sparql-results+json"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "sparql_sr101_filestore_manifestations",
+          "requested_url": "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A//data.legilux.public.lu/resource/ontology/jolux%23%3E%0ASELECT%20%3Fconsolidation%20%3FdateApp%20%3Flang%20%3Fformat%20%3FfileUrl%20WHERE%20%7B%0A%20%20%3Fconsolidation%20jolux%3AisMemberOf%20%3Chttps%3A//fedlex.data.admin.ch/eli/cc/1999/404%3E%20.%0A%20%20%3Fconsolidation%20jolux%3AdateApplicability%20%3FdateApp%20.%0A%20%20FILTER%28%3FdateApp%20%3C%3D%20%222026-12-20%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23date%3E%29%0A%20%20%3Fconsolidation%20jolux%3AisRealizedBy%20%3Fexpr%20.%0A%20%20%3Fexpr%20jolux%3Alanguage%20%3Flang%20.%0A%20%20FILTER%28%3Flang%20IN%20%28%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/DEU%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/FRA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ITA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ENG%3E%0A%20%20%29%29%0A%20%20%3Fexpr%20jolux%3AisEmbodiedBy%20%3Fmanif%20.%0A%20%20%3Fmanif%20jolux%3Aformat%20%3Fformat%20.%0A%20%20%3Fmanif%20jolux%3AisExemplifiedBy%20%3FfileUrl%20.%0A%7D%20ORDER%20BY%20DESC%28%3FdateApp%29%20LIMIT%2020",
+          "final_url": "https://fedlex.data.admin.ch/sparqlendpoint?query=PREFIX%20jolux%3A%20%3Chttp%3A//data.legilux.public.lu/resource/ontology/jolux%23%3E%0ASELECT%20%3Fconsolidation%20%3FdateApp%20%3Flang%20%3Fformat%20%3FfileUrl%20WHERE%20%7B%0A%20%20%3Fconsolidation%20jolux%3AisMemberOf%20%3Chttps%3A//fedlex.data.admin.ch/eli/cc/1999/404%3E%20.%0A%20%20%3Fconsolidation%20jolux%3AdateApplicability%20%3FdateApp%20.%0A%20%20FILTER%28%3FdateApp%20%3C%3D%20%222026-12-20%22%5E%5E%3Chttp%3A//www.w3.org/2001/XMLSchema%23date%3E%29%0A%20%20%3Fconsolidation%20jolux%3AisRealizedBy%20%3Fexpr%20.%0A%20%20%3Fexpr%20jolux%3Alanguage%20%3Flang%20.%0A%20%20FILTER%28%3Flang%20IN%20%28%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/DEU%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/FRA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ITA%3E%2C%0A%20%20%20%20%3Chttp%3A//publications.europa.eu/resource/authority/language/ENG%3E%0A%20%20%29%29%0A%20%20%3Fexpr%20jolux%3AisEmbodiedBy%20%3Fmanif%20.%0A%20%20%3Fmanif%20jolux%3Aformat%20%3Fformat%20.%0A%20%20%3Fmanif%20jolux%3AisExemplifiedBy%20%3FfileUrl%20.%0A%7D%20ORDER%20BY%20DESC%28%3FdateApp%29%20LIMIT%2020",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:15Z",
+          "status_code": 200,
+          "elapsed_ms": 1728,
+          "content_type": "application/sparql-results+json",
+          "content_length_bytes": 12624,
+          "truncated": false,
+          "sha256": "12cc07d277d279260c18dbc5d00b26cea988d36199907325b734c6bc56a5a27d",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "application/sparql-results+json"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "filestore_akn_xml_sample",
+          "requested_url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1999/404/20260308/de/xml/fedlex-data-admin-ch-eli-cc-1999-404-20260308-de-xml.xml",
+          "final_url": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1999/404/20260308/de/xml/fedlex-data-admin-ch-eli-cc-1999-404-20260308-de-xml.xml",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:17Z",
+          "status_code": 200,
+          "elapsed_ms": 2384,
+          "content_type": "application/xml",
+          "content_length_bytes": 200000,
+          "truncated": true,
+          "sha256": "1baf424250ad1fc006412a877ffdb07756777b7fca631fc4049cc29c5385ae8e",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "vary": "Access-Control-Request-Headers",
+            "last-modified": "Fri, 11 Dec 2026 11:11:05 GMT",
+            "cache-control": "no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "application/xml"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "eli_web_spa_de",
+          "requested_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/de",
+          "final_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/de",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:04Z",
+          "status_code": 200,
+          "elapsed_ms": 2221,
+          "content_type": "text/html;charset=UTF-8",
+          "content_length_bytes": 77651,
+          "truncated": false,
+          "sha256": "b68c31536dc2d03421c27853a5cf43e2bbc315efcc4754f50363d8d273552974",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "vary": "Access-Control-Request-Headers",
+            "etag": "3560560936",
+            "last-modified": "Sat, 12 Dec 2026 18:37:31 GMT",
+            "content-type": "text/html;charset=UTF-8",
+            "content-language": "en-US"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "eli_web_spa_fr",
+          "requested_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/fr",
+          "final_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/fr",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:07Z",
+          "status_code": 200,
+          "elapsed_ms": 2046,
+          "content_type": "text/html;charset=UTF-8",
+          "content_length_bytes": 77651,
+          "truncated": false,
+          "sha256": "b68c31536dc2d03421c27853a5cf43e2bbc315efcc4754f50363d8d273552974",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "vary": "Access-Control-Request-Headers",
+            "etag": "3560560936",
+            "last-modified": "Sat, 12 Dec 2026 18:37:31 GMT",
+            "content-type": "text/html;charset=UTF-8",
+            "content-language": "en-US"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "eli_web_spa_en",
+          "requested_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/en",
+          "final_url": "https://www.fedlex.admin.ch/eli/cc/1999/404/en",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:09Z",
+          "status_code": 200,
+          "elapsed_ms": 2131,
+          "content_type": "text/html;charset=UTF-8",
+          "content_length_bytes": 77651,
+          "truncated": false,
+          "sha256": "b68c31536dc2d03421c27853a5cf43e2bbc315efcc4754f50363d8d273552974",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "vary": "Access-Control-Request-Headers",
+            "etag": "3560560936",
+            "last-modified": "Sat, 12 Dec 2026 18:37:31 GMT",
+            "content-type": "text/html;charset=UTF-8",
+            "content-language": "en-US"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "FR_LEGIFRANCE",
+      "source_family": "Non-English Civil Law",
+      "jurisdiction_scope": "France",
+      "priority": "P1",
+      "lifecycle_status": "access_blocked",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "Confirmed credential blocker: PISTE API (`api.piste.gouv.fr/dila/legifrance/lf-engine-app/list/code`) rejected unauthenticated request with HTTP 400 and header `WWW-Authenticate: Bearer realm=\"DefaultRealm\",error=\"invalid_request\",error_description=\"Unable to find token in the message\"`. Registration on `piste.gouv.fr` + OAuth2 client credentials are mandatory. Furthermore, `www.legifrance.gouv.fr` web root returned HTTP 403 Cloudflare challenge (`cf-mitigated: challenge`), which was not bypassed.",
+      "rate_limits_observed": "PISTE enforces account-level API quotas upon OAuth2 registration; public documentation page on `data.gouv.fr` returned HTTP 200.",
+      "license_reuse_evidence_url": "https://www.data.gouv.fr/dataservices/legifrance",
+      "license_assessment": "Licence Ouverte 2.0 (Etalab) for public legislative data, subject to PISTE API terms of service and registration.",
+      "date_version_semantics": {
+        "status": "Unverified at record level pending user-authorized PISTE OAuth2 credentials."
+      },
+      "observed_payload_highlights": {
+        "datagouv_docs_status": 200,
+        "piste_api_unauth_status": 400,
+        "piste_www_authenticate": "Bearer realm=\"DefaultRealm\",error=\"invalid_request\",error_description=\"Unable to find token in the message\"",
+        "legifrance_web_status": 403,
+        "legifrance_web_blocker": "Cloudflare challenge (cf-mitigated: challenge)"
+      },
+      "fixture_files": [],
+      "http_receipts": [
+        {
+          "probe_name": "datagouv_doc_page",
+          "requested_url": "https://www.data.gouv.fr/dataservices/legifrance",
+          "final_url": "https://www.data.gouv.fr/dataservices/legifrance",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:11Z",
+          "status_code": 200,
+          "elapsed_ms": 2438,
+          "content_type": "text/html;charset=utf-8",
+          "content_length_bytes": 113841,
+          "truncated": false,
+          "sha256": "e1be5ab5b5b2e47aee928ecd5dd476958224eed273cff86dab66b5b9fc803262",
+          "headers_subset": {
+            "server": "nginx/1.30.1",
+            "content-type": "text/html;charset=utf-8",
+            "vary": "Accept-Encoding",
+            "x-powered-by": "Nuxt"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "piste_api_unauthenticated_400",
+          "requested_url": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/list/code",
+          "final_url": "https://api.piste.gouv.fr/dila/legifrance/lf-engine-app/list/code",
+          "method": "POST",
+          "timestamp_utc": "2026-12-19T16:30:13Z",
+          "status_code": 400,
+          "elapsed_ms": 1907,
+          "content_type": "",
+          "content_length_bytes": 0,
+          "truncated": false,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "headers_subset": {
+            "x-content-type-options": "nosniff",
+            "www-authenticate": "Bearer realm=\"DefaultRealm\",error=\"invalid_request\",error_description=\"Unable to find token in the message\""
+          },
+          "error": "HTTP 400: Bad Request"
+        },
+        {
+          "probe_name": "legifrance_web_root_403_cf",
+          "requested_url": "https://www.legifrance.gouv.fr/",
+          "final_url": "https://www.legifrance.gouv.fr/",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:15Z",
+          "status_code": 403,
+          "elapsed_ms": 1808,
+          "content_type": "text/html; charset=UTF-8",
+          "content_length_bytes": 5188,
+          "truncated": false,
+          "sha256": "28aa82af439c466954d18802b7e31d0e3f5e2bbf23af11a488c93e797b5713a8",
+          "headers_subset": {
+            "content-type": "text/html; charset=UTF-8",
+            "cf-mitigated": "challenge",
+            "server": "cloudflare",
+            "server-timing": "chlray;desc=\"a6c7caa7ee88559b\"",
+            "x-content-type-options": "nosniff",
+            "cf-ray": "a6c7caa7ee88559b-CDG"
+          },
+          "error": "HTTP 403: Forbidden",
+          "error_body_snippet": "<!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"content-security-policy\" content=\"default-src &#39;none&#39;; script-src &#39;nonce-3LPC0mGcnHpMfWSAzWUUWX&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-src-attr &#39;none&#39;; style-src &#39;unsafe-inline&#39;; img-src &#39;self&#39; https://challenges.cloudflare.com; connect-src &#39;self&#39; https://challenges.cloudflare.com; frame-src &#39;self&#39; https://challenges.cloudflare.com blob:; child-src &#39;self&#39; https://challenges.cloudflare."
+        }
+      ]
+    },
+    {
+      "source_id": "INT_UNTC",
+      "source_family": "International Treaties & Adjudication",
+      "jurisdiction_scope": "International (United Nations multilateral treaties)",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for public HTML treaty status views (`treaties.un.org/Pages/ViewDetails*.aspx`). No official public JSON/REST API exposed on probed endpoints.",
+      "rate_limits_observed": "No explicit rate-limit headers; ASP.NET pages cached (`cache-control: public, max-age=...`).",
+      "license_reuse_evidence_url": "https://treaties.un.org/Pages/TermsAndConditions.aspx",
+      "license_assessment": "UN Treaty Collection terms apply; treaties themselves are international instruments while UN database compilation/redistribution terms require review before bulk redistribution.",
+      "date_version_semantics": {
+        "sample_treaty_1": {
+          "title": "Vienna Convention on the Law of Treaties (1969)",
+          "mtdsg_no": "XXIII-1",
+          "adoption": "Vienna, 23 May 1969",
+          "entry_into_force": "27 January 1980, in accordance with article 84(1).",
+          "registration": "27 January 1980, No. 18232",
+          "signatories": 45,
+          "parties": 119,
+          "participant_rows_parsed": 134,
+          "action_codes": "Distinguishes Signature date vs Ratification / Accession(a) / Succession(d) dates plus state-specific Declarations and Reservations section."
+        },
+        "sample_treaty_2": {
+          "title": "CISG (1980)",
+          "mtdsg_no": "X-10",
+          "http_status": 200
+        }
+      },
+      "observed_payload_highlights": {
+        "vclt_participants_parsed": 134,
+        "declarations_and_reservations_section_present": true,
+        "cisg_status_200": true
+      },
+      "fixture_files": [
+        "data/fixtures/global/int_untc_vclt_1969_parsed.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "vclt_1969_xxiii_1",
+          "requested_url": "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXIII-1&chapter=23&Temp=mtdsg3&clang=_en",
+          "final_url": "https://treaties.un.org/Pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XXIII-1&chapter=23&Temp=mtdsg3&clang=_en",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:17Z",
+          "status_code": 200,
+          "elapsed_ms": 2087,
+          "content_type": "text/html; charset=utf-8",
+          "content_length_bytes": 412587,
+          "truncated": false,
+          "sha256": "e0399d90bbaac247e2a13ea492ac4bb3544d1c52e5f119722813b4dff1567224",
+          "headers_subset": {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=12248",
+            "last-modified": "Sat, 19 Dec 2026 15:54:33 GMT",
+            "vary": "*",
+            "access-control-expose-headers": "Request-Context",
+            "x-powered-by": "ASP.NET"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "cisg_1980_x_10",
+          "requested_url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=X-10&chapter=10&clang=_en",
+          "final_url": "https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=X-10&chapter=10&clang=_en",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:19Z",
+          "status_code": 200,
+          "elapsed_ms": 1694,
+          "content_type": "text/html; charset=utf-8",
+          "content_length_bytes": 226421,
+          "truncated": false,
+          "sha256": "3650adba9452ef64b1940c7eadaacc71dfcbde1dea37fb574ec5d84036a763c9",
+          "headers_subset": {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "public, max-age=8036",
+            "last-modified": "Sat, 19 Dec 2026 14:44:24 GMT",
+            "vary": "*",
+            "access-control-expose-headers": "Request-Context",
+            "x-powered-by": "ASP.NET"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "INT_ICJ",
+      "source_family": "International Treaties & Adjudication",
+      "jurisdiction_scope": "International adjudication (ICJ)",
+      "priority": "P1",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for public HTML case index (`www.icj-cij.org/list-of-all-cases`), case detail pages (`/case/{id}`), and official PDF document links.",
+      "rate_limits_observed": "No explicit rate-limit headers; Cloudflare CDN (`cache-control: public, max-age=3600`); `robots.txt` retrieved HTTP 200.",
+      "license_reuse_evidence_url": "https://www.icj-cij.org/copyright",
+      "license_assessment": "ICJ copyright notice applies to website/publications; judicial decisions and official case PDFs should be cited with official URLs and checked against ICJ reproduction terms.",
+      "date_version_semantics": {
+        "cases_indexed": 177,
+        "case_id_pattern": "Numeric ICJ general list case ID (`/case/{id}`, observed from Case 1 through Case 199).",
+        "sample_case_1_judgments": [
+          "Judgment of 25 March 1948",
+          "Judgment of 9 April 1949",
+          "Judgment of 15 December 1949"
+        ],
+        "document_links": "Official PDF links under `https://www.icj-cij.org/sites/default/files/case-related/{case_id}/{doc_id}.pdf` (154 PDF references observed on Case 1 page)."
+      },
+      "observed_payload_highlights": {
+        "unique_cases_indexed": 177,
+        "case_1_judgments_count": 3,
+        "case_1_pdf_links_observed": 154
+      },
+      "fixture_files": [
+        "data/fixtures/global/int_icj_cases_and_case1_parsed.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "list_of_all_cases",
+          "requested_url": "https://www.icj-cij.org/list-of-all-cases",
+          "final_url": "https://www.icj-cij.org/list-of-all-cases",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:21Z",
+          "status_code": 200,
+          "elapsed_ms": 2198,
+          "content_type": "text/html; charset=utf-8",
+          "content_length_bytes": 316752,
+          "truncated": false,
+          "sha256": "351b3c5dbbe172712d0934ec31b96e26fe660b54f7072b61f08c34c346c0e795",
+          "headers_subset": {
+            "content-type": "text/html; charset=utf-8",
+            "server": "cloudflare",
+            "cache-control": "public, max-age=3600",
+            "content-language": "en",
+            "x-content-type-options": "nosniff",
+            "vary": "Cookie,Accept-Encoding",
+            "last-modified": "Fri, 18 Dec 2026 11:13:53 GMT",
+            "server-timing": "cfEdge;dur=467,cfOrigin;dur=0",
+            "cf-cache-status": "HIT",
+            "cf-ray": "a6c7cac6dcdf6770-LAX"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "case_1_corfu_channel",
+          "requested_url": "https://www.icj-cij.org/case/1",
+          "final_url": "https://www.icj-cij.org/case/1",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:23Z",
+          "status_code": 200,
+          "elapsed_ms": 1602,
+          "content_type": "text/html; charset=utf-8",
+          "content_length_bytes": 85279,
+          "truncated": false,
+          "sha256": "79bc7a542cb256f2cf07a206c20915dce49c7c771039330baada1ee2c5d23a02",
+          "headers_subset": {
+            "content-type": "text/html; charset=utf-8",
+            "server": "cloudflare",
+            "cache-control": "public, max-age=3600",
+            "content-language": "en",
+            "x-content-type-options": "nosniff",
+            "vary": "Cookie,Accept-Encoding",
+            "last-modified": "Mon, 23 Nov 2026 21:31:02 GMT",
+            "server-timing": "cfEdge;dur=184,cfOrigin;dur=76",
+            "cf-cache-status": "EXPIRED",
+            "cf-ray": "a6c7cad3cecb1f54-LAX"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "robots_txt",
+          "requested_url": "https://www.icj-cij.org/robots.txt",
+          "final_url": "https://www.icj-cij.org/robots.txt",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:25Z",
+          "status_code": 200,
+          "elapsed_ms": 910,
+          "content_type": "text/plain",
+          "content_length_bytes": 2027,
+          "truncated": false,
+          "sha256": "773fb8d35bb9a39d35335ee6db8dc5c912d2aacbfb823152d9c61cd647dd902d",
+          "headers_subset": {
+            "content-type": "text/plain",
+            "server": "cloudflare",
+            "x-content-type-options": "nosniff",
+            "last-modified": "Mon, 18 May 2026 11:45:02 GMT",
+            "cache-control": "max-age=31536000",
+            "vary": "Accept-Encoding",
+            "etag": "W/\"7eb-6521617c7eb80-gzip\"",
+            "server-timing": "cfEdge;dur=25,cfOrigin;dur=0",
+            "cf-cache-status": "HIT",
+            "cf-ray": "a6c7cadd7d71cab0-LAX"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "GLOBAL_CROSSREF",
+      "source_family": "Legal Scholarship",
+      "jurisdiction_scope": "Global legal & interdisciplinary scholarship",
+      "priority": "P0",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "None for public REST API (`api.crossref.org/works`). Polite pool recommends supplying `mailto=` parameter or contact in User-Agent.",
+      "rate_limits_observed": "Observed headers on public pool: `x-rate-limit-limit: 1`, `x-rate-limit-interval: 1s`, `x-concurrency-limit: 1`.",
+      "license_reuse_evidence_url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "license_assessment": "Bibliographic metadata is CC0/public facts, whereas `abstract` fields and linked full-text PDFs/HTML remain subject to individual publisher licenses (empirically verified: `link` entries often point to proprietary publisher terms or `similarity-checking` endpoints, NOT open full text).",
+      "date_version_semantics": {
+        "date_fields": "Bibliographic `created`, `deposited`, `indexed`, `issued`, `published-print`, `published-online` (not legal effective dates).",
+        "license_vs_fulltext_finding": "Unfiltered query (`comparative+constitutional+law&rows=3`) returned 3 Oxford University Press works with NO `license` and NO `link` arrays. Filtered query (`has-license:true,has-full-text:true`) returned 2 Cambridge University Press works under proprietary `https://www.cambridge.org/core/terms` (`intended-application: similarity-checking`) and 1 journal article under `CC BY-NC 4.0` (`text-mining` PDF)."
+      },
+      "observed_payload_highlights": {
+        "unfiltered_works_with_license": 0,
+        "filtered_works_with_proprietary_terms": 2,
+        "filtered_works_with_cc_license": 1,
+        "rate_limit_header": "1 req / 1s (public pool)"
+      },
+      "fixture_files": [
+        "data/fixtures/global/global_crossref_works.json",
+        "data/fixtures/global/global_crossref_works_license_link.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "works_search_unfiltered",
+          "requested_url": "https://api.crossref.org/works?query=comparative+constitutional+law&rows=3",
+          "final_url": "https://api.crossref.org/works?query=comparative+constitutional+law&rows=3",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:26Z",
+          "status_code": 200,
+          "elapsed_ms": 1802,
+          "content_type": "application/json",
+          "content_length_bytes": 6476,
+          "truncated": false,
+          "sha256": "05b70acd7c73f4e6a61587d6564d55f5d0f0620d2d9f45650c4306f128676cfc",
+          "headers_subset": {
+            "content-type": "application/json",
+            "access-control-expose-headers": "Link",
+            "access-control-allow-headers": "X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language, Accept-Ranges, Cache-Control",
+            "access-control-allow-origin": "*",
+            "server": "Jetty(9.4.40.v20210413)",
+            "x-rate-limit-limit": "1",
+            "x-rate-limit-interval": "1s",
+            "x-concurrency-limit": "1"
+          },
+          "error": null
+        },
+        {
+          "probe_name": "works_search_license_link_filtered",
+          "requested_url": "https://api.crossref.org/works?query=comparative+constitutional+law&filter=has-license:true,has-full-text:true&rows=3",
+          "final_url": "https://api.crossref.org/works?query=comparative+constitutional+law&filter=has-license:true,has-full-text:true&rows=3",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:33:20Z",
+          "status_code": 200,
+          "elapsed_ms": 1294,
+          "content_type": "application/json",
+          "content_length_bytes": 9899,
+          "truncated": false,
+          "sha256": "96524d49867b824945b42d4d9326896fcd88729f4fd7d410e40f30953e5f903e",
+          "headers_subset": {
+            "content-type": "application/json",
+            "access-control-expose-headers": "Link",
+            "access-control-allow-headers": "X-Requested-With, Accept, Accept-Encoding, Accept-Charset, Accept-Language, Accept-Ranges, Cache-Control",
+            "access-control-allow-origin": "*",
+            "server": "Jetty(9.4.40.v20210413)",
+            "x-rate-limit-limit": "1",
+            "x-rate-limit-interval": "1s",
+            "x-concurrency-limit": "1"
+          },
+          "error": null
+        }
+      ]
+    },
+    {
+      "source_id": "GLOBAL_OPENALEX",
+      "source_family": "Legal Scholarship",
+      "jurisdiction_scope": "Global legal & interdisciplinary scholarship",
+      "priority": "P1",
+      "lifecycle_status": "live_probe_passed",
+      "probe_date_utc": "2026-12-19",
+      "auth_requirements": "Anonymous GET succeeded with HTTP 200 on `/works?search=...`, but credit/USD budget headers are actively enforced (anonymous IP pool shows `x-ratelimit-limit: 1000`, `x-ratelimit-limit-usd: 0.1`, `x-ratelimit-cost-usd: 0.001`, `x-ratelimit-credits-used: 10` per search call; API key/account tier recommended for sustained usage).",
+      "rate_limits_observed": "Observed headers: `x-ratelimit-limit: 1000`, `x-ratelimit-remaining: 860`, `x-ratelimit-credits-used: 10`, `x-ratelimit-cost-usd: 0.001`, `x-ratelimit-limit-usd: 0.1`, `x-ratelimit-reset: 13825`.",
+      "license_reuse_evidence_url": "https://docs.openalex.org/how-to-use-the-api/api-overview",
+      "license_assessment": "OpenAlex metadata is CC0; linked full-text works retain independent publisher/OA licenses (`open_access.oa_status` and `primary_location.license` must be respected per record).",
+      "date_version_semantics": {
+        "date_fields": "Scholarly `publication_year`, `publication_date`, `updated_date`, `cited_by_count` (not legislative version history).",
+        "oa_and_location_finding": "Observed 3 distinct OA states across 3 hits: `green` (SSRN repository while `primary_location.is_oa=false`), `diamond` (`primary_location.license=cc-by`, direct PDF), and `closed` (`is_oa=false`, `pdf_url=null`)."
+      },
+      "observed_payload_highlights": {
+        "oa_statuses_observed": [
+          "green",
+          "diamond",
+          "closed"
+        ],
+        "cited_by_counts_observed": [
+          8,
+          72,
+          0
+        ],
+        "credit_based_ratelimit_observed": true
+      },
+      "fixture_files": [
+        "data/fixtures/global/global_openalex_works.json"
+      ],
+      "http_receipts": [
+        {
+          "probe_name": "works_search",
+          "requested_url": "https://api.openalex.org/works?search=international+treaty+law&per-page=3",
+          "final_url": "https://api.openalex.org/works?search=international+treaty+law&per-page=3",
+          "method": "GET",
+          "timestamp_utc": "2026-12-19T16:30:27Z",
+          "status_code": 200,
+          "elapsed_ms": 1831,
+          "content_type": "application/json",
+          "content_length_bytes": 39656,
+          "truncated": false,
+          "sha256": "60007f0baa97fd593ed9b2421e485515d48b753af374e30f246a19422baaea59",
+          "headers_subset": {
+            "content-type": "application/json",
+            "cf-ray": "a6c7caeebc068904-LAX",
+            "cf-cache-status": "DYNAMIC",
+            "access-control-allow-origin": "*",
+            "server": "cloudflare",
+            "x-ratelimit-cost-usd": "0.001",
+            "x-ratelimit-credits-used": "10",
+            "x-ratelimit-limit": "1000",
+            "x-ratelimit-limit-usd": "0.1",
+            "x-ratelimit-onetime-remaining": "0",
+            "x-ratelimit-prepaid-remaining-usd": "0",
+            "x-ratelimit-remaining": "860",
+            "x-ratelimit-remaining-usd": "0.086",
+            "x-ratelimit-reset": "13825",
+            "access-control-allow-headers": "Accept, Accept-Language, Accept-Encoding, Authorization, Content-Type, X-OpenAlex-UI, X-Impersonate-User",
+            "access-control-allow-methods": "GET, HEAD, POST, PATCH, DELETE, OPTIONS",
+            "access-control-expose-headers": "Cache-Control, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Onetime-Remaining, X-RateLimit-Credits-Used, X-RateLimit-Credits-Required, X-RateLimit-Reset, X-RateLimit-Limit-USD, X-RateLimit-Remaining-USD, X-RateLimit-Prepaid-Remaining-USD, X-RateLimit-Cost-USD, X-RateLimit-Cost-Required-USD, Retry-After, Location, Content-Disposition, X-OpenAlex-UI-Token"
+          },
+          "error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "id" : "d41fe391-b9c0-40b1-afdc-ad034c7ac62f",
+  "uuid" : "d41fe391-b9c0-40b1-afdc-ad034c7ac62f",
+  "name" : "The Information Technology Act, 2000",
+  "handle" : "123456789/496511",
+  "metadata" : {
+    "dc.date.accessioned" : [ {
+      "value" : "2026-07-10T20:12:19Z",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.act_year" : [ {
+      "value" : "2000",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.enact_date" : [ {
+      "value" : "2000-06-09",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.enforcement_date" : [ {
+      "value" : "17-10-2000",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.issued" : [ {
+      "value" : "2000-06-09",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.date.last_modified" : [ {
+      "value" : "2020-04-06",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.description.abstract" : [ {
+      "value" : "Summary of the Information Technology Act, 2000\n Key Provisions  \n1.\tDigital Signatures &amp; Electronic Records\n•\tSections 3, 3A, 4, 5: Authentication of electronic records, electronic signatures, and their legal recognition.\n2.\tElectronic Governance\n•\tSections 6, 7, 8: Use of electronic records and signatures in Government.\n3.\tOffences and Penalties (Broadly Relevant)\n•\tSections 65-77B: Various cyber offences with penalties (e.g., tampering, identity theft, cyber terrorism).\n•\tSection 69A: Power to Block Public Access to Information - Relevant in preventing the dissemination of terrorist content or communications.\n•\tSection 69B: Power to Monitor and Collect Traffic Data - Useful for surveillance on suspected terrorist communications, balancing national security with privacy concerns.\n•\tSection 84: Protection of Action Taken in Good Faith - Applies to actions taken against non-State actors/terrorists in the cyber domain.",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.act_id" : [ {
+      "value" : "AC_CEN_45_76_00001_200021_1517807324077",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.act_number" : [ {
+      "value" : "21",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.collection" : [ {
+      "value" : "ACT",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.givenid" : [ {
+      "value" : "200021",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.ministry_id" : [ {
+      "value" : "45",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.ministry_name" : [ {
+      "value" : "Ministry of Electronics and Information Technology",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.notification_no" : [ {
+      "value" : "17th October, 2000, vide notification No. G.S.R. 788 (E), dated 17th October, 2000, see Gazette of India, Extraordinary, Part II, sec. 3(ii).",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.preamble_description" : [ {
+      "value" : "<center style=\"font-size: 17px;\">THE INFORMATION TECHNOLOGY ACT, 2000</center> <center style=\"font-size: 16px;\">ACT NO. 21 OF 2000</center> <p style=\"text-align:right;\">[9th June, 2000.]</p> An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication, commonly referred to as \"electronic commerce‖\", which involve the use of alternatives to paper-based methods of communication and storage of information, to facilitate electronic filing of documents with the Government agencies and further to amend the Indian Penal Code, the Indian Evidence Act, 1872, the Banker’s Books Evidence Act, 1891 and the Reserve Bank of India Act, 1934 and for matters connected therewith or incidental thereto.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>WHEREAS the General Assembly of the United Nations by resolution A/RES/51/162, dated the 30th January, 1997 has adopted the Model Law on Electronic Commerce adopted by the United Nations Commission on International Trade Law;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>AND WHEREAS the said resolution recommends <i>inter alia</i>, that all States give favourable consideration to the said Model Law when they enact or revise their laws, in view of the need for uniformity of the law applicable to alternatives to paper-based methods of communication and storage of information;<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>AND WHEREAS it is considered necessary to give effect to the said resolution and to promote efficient delivery of Government services by means of reliable electronic records.<br/><hr style=\"border: none; margin-bottom: 8px; margin-top: 0;\"/> <span style=\"margin-left: 15px;\"></span>BE it enacted by Parliament in the Fifty-first Year of the Republic of India as follows:--",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.refact" : [ {
+      "value" : "0",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.reference_sites" : [ {
+      "value" : "Ministry of Electronics and Information Technology https://www.meity.gov.in/",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "Concerned Ministry/Department Acts and Rules https://www.meity.gov.in/documents/act-and-policies",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    }, {
+      "value" : "Offerings https://www.meity.gov.in/offerings?page=1",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 2
+    } ],
+    "dc.identifier.repealed" : [ {
+      "value" : "false",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.state_id" : [ {
+      "value" : "1",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.state_name" : [ {
+      "value" : "CENTRAL",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.identifier.uri" : [ {
+      "value" : "http://test1.indiacode.nic.in/handle/123456789/496511",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.legislation.history" : [ {
+      "value" : "<p>Legislative Summary: </p><p>The Information Technology Act, 2000</p><p> </p><p>Act Title - The Information Technology Act, 2000</p><p>Act Number - Act No. 21 of 2000</p><p>Enactment Date - June 9, 2000</p><p>Enforcement Date - October 17, 2000 (vide G.S.R. 788(E))</p><p>Ministry - Ministry of Electronics and Information Technology (MeitY)</p><p></p><p>Core Statutory Objectives</p><p></p><p>•\tLegal Recognition for E-Commerce: Provides statutory validity to transactions executed via Electronic Data Interchange (EDI) and other paperless electronic communication methods. </p><p>•\tE-Governance Support: Facilitates electronic filing of documents, digital issuance of licenses/permits, and secure retention of records with Government departments. </p><p>•\tCybercrime &amp; Data Protection: Establishes a legal mechanism to penalize unauthorized access, data theft, cyber crimes, and online fraud. </p><p>•\tConsequential Amendments: Amends the Indian Penal Code (1860), the Indian Evidence Act (1872), the Bankers&#39; Books Evidence Act (1891), and the Reserve Bank of India Act (1934) to accommodate electronic evidence.</p><p> </p><p>Source: India Code (Ministry of Electronics and Information Technology - MeitY, Government of India)</p><p></p><p></p><p></p>",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "<p>Legislative Summary: </p><p>The Information Technology Act, 2000</p><p></p><p>Act Title - The Information Technology Act, 2000</p><p>Act Number / Year - 21 of 2000</p><p>Act ID (India Code) - 200021</p><p>Presidential Assent Date - June 9, 2000</p><p>Enforcement Date - October 17, 2000</p><p>Nodal Ministry - Ministry of Electronics and Information Technology </p><p></p><p>Precedent &amp; Historical Rationale</p><p>Legal Recognition of Electronic Commerce and Digital Communications: By the late 1990s, the rapid growth of the internet, e-commerce, and electronic data interchange created a critical need for a legal framework to recognize electronic records, digital signatures, and electronic contracts, which traditional paper-based laws did not accommodate. Prior to this enactment, India lacked any statutory mechanisms to provide legal validity to electronic transactions, combat cyber crimes, or regulate digital certifiers, leaving online trade and communications legally ambiguous and vulnerable.</p><p>Alignment with Global Standards and Cybersecurity Framework: The legislative intent centered on adopting the United Nations Model Law on Electronic Commerce (UNCITRAL) to facilitate electronic governance, secure digital transactions, prevent computer-based offenses, and establish the Controller of Certifying Authorities.</p><p></p><p>Parliamentary Trajectory &amp; Enactment</p><p>Formulation: Drafted by the Ministry of Information Technology to establish a comprehensive legal foundation for e-commerce, electronic governance, and cybercrime penalties.</p><p>Parliamentary Passage: Introduced and passed by both Houses of Parliament (Lok Sabha and Rajya Sabha) during the budget/monsoon session of 2000.</p><p>Presidential Assent: Received Presidential Assent on June 9, 2000.</p><p>Enforcement: Enforced on October 17, 2000.</p><p>Source: India Code (Ministry of Electronics and Information Technology - MeitY, Government of India).</p><p></p>",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    } ],
+    "dc.title" : [ {
+      "value" : "The Information Technology Act, 2000",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.title.keyword" : [ {
+      "value" : "ITA",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    }, {
+      "value" : "IT Act",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 1
+    } ],
+    "dc.title.long_title" : [ {
+      "value" : "An Act to provide legal recognition for transactions carried out by means of electronic data interchange and other means of electronic communication, commonly referred to as",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ],
+    "dc.type" : [ {
+      "value" : "Developmental",
+      "language" : null,
+      "authority" : null,
+      "confidence" : -1,
+      "place" : 0
+    } ]
+  },
+  "inArchive" : true,
+  "discoverable" : true,
+  "withdrawn" : false,
+  "lastModified" : "2026-11-13T10:41:38.093057Z",
+  "entityType" : null,
+  "type" : "item",
+  "_links" : {
+    "accessStatus" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/accessStatus"
+    },
+    "bundles" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/bundles"
+    },
+    "identifiers" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/identifiers"
+    },
+    "mappedCollections" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/mappedCollections"
+    },
+    "owningCollection" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/owningCollection"
+    },
+    "relationships" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/relationships"
+    },
+    "version" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/version"
+    },
+    "templateItemOf" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/templateItemOf"
+    },
+    "thumbnail" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/thumbnail"
+    },
+    "submitter" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/submitter"
+    },
+    "self" : {
+      "href" : "https://indiacode.gov.in/server/api/core/items/d41fe391-b9c0-40b1-afdc-ad034c7ac62f"
+    }
+  }
+}

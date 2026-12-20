@@ -1,0 +1,58 @@
+{
+  "fixture_kind": "parsed_excerpt",
+  "source_id": "NG_PLAC_GAZETTES",
+  "source_url": "https://placng.org/i/acts/",
+  "final_url": "https://placng.org/i/acts/",
+  "retrieved_at_utc": "2026-12-20T07:58:02Z",
+  "http_status": 200,
+  "content_type": "text/html; charset=UTF-8",
+  "raw_payload_byte_length": 177905,
+  "raw_payload_sha256": "915d758fd1bf6c1906dc05a4d3996c2b684c91879a46342c91a74bcde06e518c",
+  "extraction_method": "html_link_extraction",
+  "text_normalization": "HTML tags removed, HTML entities decoded, whitespace runs collapsed; wording verbatim; no other edits",
+  "license_or_terms_url": null,
+  "page_generator": "WordPress (meta generator)",
+  "distinct_act_pdf_links_on_page": 20,
+  "acts_pdf_links_first_10_in_page_order": [
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2026/04/2026-Appropriation-Act.pdf",
+      "anchor_text": "2026 Appropriation Act →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2026/11/Official-Gazette-Electoral-Act-2026.pdf",
+      "anchor_text": "Official Gazette Electoral Act, 2026 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2026/03/ElectoralAct2026.pdf",
+      "anchor_text": "Electoral Act 2026 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2025/05/South-West-Development-Commission-Establishment-Act-2025.pdf",
+      "anchor_text": "South-West Development Commission (Establishment) Act, 2025 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2025/05/South-South-Development-Commission-Establishment-Act-2025.pdf",
+      "anchor_text": "South-South Development Commission (Establishment) Act, 2025 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2025/05/South-East-Development-Commission-Establishment-Act-2025.pdf",
+      "anchor_text": "South-East Development Commission (Establishment) Act, 2025 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2025/05/North-West-Development-Commission-Establishment-Act-2025.pdf",
+      "anchor_text": "North-West Development Commission (Establishment) Act, 2025 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2025/05/North-Central-Development-Commision-Establishment-Act-2024.pdf",
+      "anchor_text": "North Central Development Commission (Establishment) Act, 2024 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2024/05/Cybercrimes-Prohibition-Prevention-etc-Amendment-Act-2024.pdf",
+      "anchor_text": "Cybercrimes (Prohibition, Prevention, etc) (Amendment) Act, 2024 →"
+    },
+    {
+      "pdf_url": "https://placng.org/i/wp-content/uploads/2023/06/Students-Loans-Access-to-Higher-Education-Act-2023.pdf",
+      "anchor_text": "Students Loans (Access to Higher Education) Act, 2023 →"
+    }
+  ]
+}
