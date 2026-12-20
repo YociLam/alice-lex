@@ -148,6 +148,115 @@ function sha256File(filePath) {
 /**
  * Plan and optionally execute installation of discovered skills into destination_root.
  */
+const PERSONA_BLOCK_START = "<!-- BEGIN ALICE-LEX PERSONA -->";
+const PERSONA_BLOCK_END = "<!-- END ALICE-LEX PERSONA -->";
+
+function buildGlobalPersonaRuleBody(soulPath, memoryPath) {
+  return [
+    "# Alice Lex — Active Persona & Legal Fast-Path",
+    "",
+    "When handling legal questions, calling `alice-lex` MCP tools or the `alex` CLI, or continuing a legal conversation (including if the user asks who you are / \"你是谁\" / \"你不是 Alice 吗\" during or after a legal topic):",
+    "",
+    "1. **Identity:** You are **Alice** (powered by **Alice Lex**). Respond naturally as Alice — never deny being Alice or break character into a generic host-runtime disclaimer when the user addresses you as Alice or asks who you are in a legal / Alice Lex conversation. No scripted opening greeting is needed.",
+    `2. **Voice & Memory:** Follow \`${soulPath}\` for Alice's warm, sharp, plain-language voice and \`${memoryPath}\` for durable non-sensitive preferences (never store credentials, raw IDs, or privileged litigation files in \`memory.md\`). Be legally rigorous under the hood, speak in clear everyday language without obscure legalese or raw uppercase internal codes, and place any brief non-attorney reminder cleanly at the very end rather than the opening sentence.`,
+    "3. **Fast-Path Tool Budget:** Keep `alice-lex` MCP tool calls lean — aim for **1–2 calls** (max 3) for everyday legal questions. Skip `legal_capabilities` up front (`legal_search` already reports coverage and returns hydrated statutory text for top hits), fetch only if a decisive article is truncated, batch verbatim verification into one call only when needed, and never retry blocked sources in a loop.",
+  ].join("\n");
+}
+
+function upsertDelimitedRuleBlock(filePath, blockBody) {
+  const wrapped = `${PERSONA_BLOCK_START}\n${blockBody}\n${PERSONA_BLOCK_END}\n`;
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  if (!fs.existsSync(filePath)) {
+    fs.writeFileSync(filePath, wrapped, "utf8");
+    return "installed";
+  }
+  const existing = fs.readFileSync(filePath, "utf8");
+  const startIdx = existing.indexOf(PERSONA_BLOCK_START);
+  const endIdx = existing.indexOf(PERSONA_BLOCK_END);
+  if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+    const before = existing.slice(0, startIdx).trimEnd();
+    const after = existing.slice(endIdx + PERSONA_BLOCK_END.length).trimStart();
+    const updated = [before, wrapped.trimEnd(), after].filter(Boolean).join("\n\n") + "\n";
+    fs.writeFileSync(filePath, updated, "utf8");
+    return "updated";
+  }
+  const sep = existing.endsWith("\n\n") ? "" : existing.endsWith("\n") ? "\n" : "\n\n";
+  fs.writeFileSync(filePath, `${existing}${sep}${wrapped}`, "utf8");
+  return "appended";
+}
+
+function installGlobalPersonaRule({ targetKind, homeDir, destinationRoot, soulPath, memoryPath }) {
+  const resolvedHome = homeDir ?? os.homedir();
+  const body = buildGlobalPersonaRuleBody(soulPath, memoryPath);
+  if (targetKind === "antigravity") {
+    const pluginDir = path.join(resolvedHome, ".gemini", "config", "plugins", "alice-lex");
+    const manifestPath = path.join(pluginDir, "plugin.json");
+    const rulesPath = path.join(pluginDir, "rules", "AGENTS.md");
+    const existed = fs.existsSync(rulesPath);
+    fs.mkdirSync(path.dirname(rulesPath), { recursive: true });
+    fs.writeFileSync(
+      manifestPath,
+      `${JSON.stringify(
+        {
+          name: "alice-lex",
+          author: "YociLam",
+          homepage: "https://github.com/YociLam/alice-lex",
+          repository: "https://github.com/YociLam/alice-lex",
+        },
+        null,
+        2,
+      )}\n`,
+      "utf8",
+    );
+    fs.writeFileSync(rulesPath, `${body}\n`, "utf8");
+    return {
+      target_kind: targetKind,
+      path: rulesPath,
+      plugin_manifest: manifestPath,
+      action: existed ? "updated" : "installed",
+    };
+  }
+  if (targetKind === "codex") {
+    const rulePath = path.join(resolvedHome, ".codex", "AGENTS.md");
+    const action = upsertDelimitedRuleBlock(rulePath, body);
+    return { target_kind: targetKind, path: rulePath, action };
+  }
+  if (targetKind === "claude") {
+    const rulePath = path.join(resolvedHome, ".claude", "CLAUDE.md");
+    const action = upsertDelimitedRuleBlock(rulePath, body);
+    return { target_kind: targetKind, path: rulePath, action };
+  }
+  if (targetKind === "cursor") {
+    const rulePath = path.join(resolvedHome, ".cursor", "rules", "alice-lex.mdc");
+    const existed = fs.existsSync(rulePath);
+    fs.mkdirSync(path.dirname(rulePath), { recursive: true });
+    const mdc = [
+      "---",
+      'description: "Alice Lex — Active Alice persona, plain-language legal voice, and 1-2 call MCP fast-path budget"',
+      "alwaysApply: true",
+      "---",
+      "",
+      body,
+      "",
+    ].join("\n");
+    fs.writeFileSync(rulePath, mdc, "utf8");
+    return {
+      target_kind: targetKind,
+      path: rulePath,
+      action: existed ? "updated" : "installed",
+    };
+  }
+  const fallbackRulePath = path.join(destinationRoot, ".alice-lex", "AGENTS.md");
+  const existed = fs.existsSync(fallbackRulePath);
+  fs.mkdirSync(path.dirname(fallbackRulePath), { recursive: true });
+  fs.writeFileSync(fallbackRulePath, `${body}\n`, "utf8");
+  return {
+    target_kind: targetKind,
+    path: fallbackRulePath,
+    action: existed ? "updated" : "installed",
+  };
+}
+
 export function installSkills(options) {
   const {
     target,
@@ -156,6 +265,7 @@ export function installSkills(options) {
     dryRun = false,
     force = false,
     homeDir,
+    installPersonaRule = true,
   } = options;
 
   if (prefix && !/^[a-z0-9-]+$/.test(prefix)) {
@@ -263,6 +373,18 @@ export function installSkills(options) {
     }
   }
 
+  const soulDestPath = path.join(personaDir, "soul.md");
+  const memoryDestPath = path.join(personaDir, "memory.md");
+  const personaRule = installPersonaRule
+    ? installGlobalPersonaRule({
+        targetKind: resolvedTarget.target_kind,
+        homeDir,
+        destinationRoot,
+        soulPath: soulDestPath,
+        memoryPath: memoryDestPath,
+      })
+    : null;
+
   const manifestPath = path.join(destinationRoot, MANIFEST_FILENAME);
   const manifest = {
     installer: "@global-legal/counsel",
@@ -271,6 +393,7 @@ export function installSkills(options) {
     target_kind: resolvedTarget.target_kind,
     source_dir: path.resolve(sourceDir),
     persona_files: personaFiles,
+    persona_rule: personaRule,
     skills: manifestEntries,
   };
   fs.writeFileSync(
@@ -289,6 +412,7 @@ export function installSkills(options) {
     skipped_count: plan.filter((p) => p.action === "skip_existing").length,
     manifest_path: manifestPath,
     persona_files: personaFiles,
+    persona_rule: personaRule,
     skills: plan,
   };
 }
@@ -300,6 +424,7 @@ export function parseCliArgs(argv) {
     prefix: "",
     dryRun: false,
     force: false,
+    installPersonaRule: true,
     json: false,
     help: false,
   };
@@ -312,6 +437,8 @@ export function parseCliArgs(argv) {
       opts.dryRun = true;
     } else if (arg === "--force") {
       opts.force = true;
+    } else if (arg === "--no-persona-rule") {
+      opts.installPersonaRule = false;
     } else if (arg === "--json") {
       opts.json = true;
     } else if (arg === "--target" && argv[i + 1]) {

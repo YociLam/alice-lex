@@ -1282,6 +1282,11 @@ export async function runCli(
         installed_count: number;
         skipped_count: number;
         manifest_path: string;
+        persona_rule?: {
+          target_kind: string;
+          path: string;
+          action: string;
+        } | null;
         skills: Array<{
           tier: string;
           slug: string;
@@ -1307,6 +1312,11 @@ export async function runCli(
       writeStdout(
         `[${label}] Alice Lex Agent Skills -> target=${result.target_kind} dest="${result.destination_root}" (discovered=${result.discovered_count}, installed=${result.installed_count}, skipped=${result.skipped_count})\n`,
       );
+      if (result.persona_rule) {
+        writeStdout(
+          `  - [persona-rule] ${result.persona_rule.path} (action=${result.persona_rule.action})\n`,
+        );
+      }
       for (const s of result.skills) {
         writeStdout(
           `  - [${s.tier}] ${s.slug} -> ${s.destination_path} (${s.file_count} files, action=${s.action})\n`,

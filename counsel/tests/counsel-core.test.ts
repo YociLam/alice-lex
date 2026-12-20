@@ -1156,6 +1156,67 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
     });
     assert.equal(secondRun.installed_count, 0);
     assert.equal(secondRun.skipped_count, 2);
+
+    // Global always-on Alice persona rule installs cleanly for Antigravity & Codex (scoped to tmpRoot homeDir)
+    const agyHome = path.join(tmpRoot, "home-agy");
+    const agyRes = installSkills({
+      target: "antigravity",
+      sourceDir: srcSkills,
+      dryRun: false,
+      homeDir: agyHome,
+    });
+    assert.equal(agyRes.mode, "applied");
+    const agyPluginManifest = path.join(
+      agyHome,
+      ".gemini",
+      "config",
+      "plugins",
+      "alice-lex",
+      "plugin.json",
+    );
+    const agyPluginRule = path.join(
+      agyHome,
+      ".gemini",
+      "config",
+      "plugins",
+      "alice-lex",
+      "rules",
+      "AGENTS.md",
+    );
+    assert.ok(fs.existsSync(agyPluginManifest));
+    assert.ok(fs.existsSync(agyPluginRule));
+    assert.ok(fs.readFileSync(agyPluginRule, "utf8").includes("You are **Alice**"));
+
+    const codexHome = path.join(tmpRoot, "home-codex");
+    fs.mkdirSync(path.join(codexHome, ".codex"), { recursive: true });
+    fs.writeFileSync(
+      path.join(codexHome, ".codex", "AGENTS.md"),
+      "# Existing User Rule\nKeep my code tidy.\n",
+      "utf8",
+    );
+    installSkills({
+      target: "codex",
+      sourceDir: srcSkills,
+      dryRun: false,
+      homeDir: codexHome,
+    });
+    installSkills({
+      target: "codex",
+      sourceDir: srcSkills,
+      dryRun: false,
+      force: true,
+      homeDir: codexHome,
+    });
+    const codexAgentsMd = fs.readFileSync(
+      path.join(codexHome, ".codex", "AGENTS.md"),
+      "utf8",
+    );
+    assert.ok(codexAgentsMd.includes("# Existing User Rule"));
+    assert.equal(
+      codexAgentsMd.match(/<!-- BEGIN ALICE-LEX PERSONA -->/g)?.length,
+      1,
+      "Codex AGENTS.md persona block must be idempotent across repeated installs",
+    );
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
