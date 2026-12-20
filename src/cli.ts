@@ -117,6 +117,7 @@ export interface CliConfig {
   prefix?: string;
   dryRun?: boolean;
   force?: boolean;
+  resetPersona?: boolean;
   // Auto-updater options
   checkOnly?: boolean;
   silent?: boolean;
@@ -254,6 +255,7 @@ export function parseCliArgs(
   let prefix: string | undefined;
   let dryRun = false;
   let force = false;
+  let resetPersona = false;
   let checkOnly = false;
   let silent = false;
   let noAutoUpdate = false;
@@ -410,6 +412,8 @@ export function parseCliArgs(
       dryRun = true;
     } else if (arg === "--force") {
       force = true;
+    } else if (arg === "--reset-persona") {
+      resetPersona = true;
     } else if (arg === "--check") {
       checkOnly = true;
     } else if (arg === "--silent") {
@@ -523,6 +527,7 @@ export function parseCliArgs(
     prefix,
     dryRun,
     force,
+    resetPersona,
     checkOnly,
     silent,
     noAutoUpdate,
@@ -548,7 +553,7 @@ function printHelp(writeStderr: (s: string) => void): void {
       "  alex sync-index --corpus-url <url> [--db <path>] [--allow-downgrade] [--json]",
       "  alex download --corpus-url <url> [--packs <csv|all>] [--jurisdictions <csv>] [--db <path>] [--allow-downgrade] [--json]",
       "  alex prune-offline [--packs <csv|all>] [--db <path>] [--vacuum] [--json]",
-      "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--json]",
+      "  alex install-skills --target <codex|claude|cursor|antigravity|path> [--dry-run] [--force] [--reset-persona] [--json]",
       "  alex update [--check] [--silent] [--json]   Fast-forward sync repository, rebuild, & refresh installed skills",
       "",
       "Server & Runtime Options:",
@@ -1297,6 +1302,7 @@ export async function runCli(
         prefix?: string;
         dryRun?: boolean;
         force?: boolean;
+        resetPersona?: boolean;
       }) => {
         mode: string;
         target_kind: string;
@@ -1327,6 +1333,7 @@ export async function runCli(
       ...(config.prefix ? { prefix: config.prefix } : {}),
       dryRun: Boolean(config.dryRun),
       force: Boolean(config.force),
+      resetPersona: Boolean(config.resetPersona),
     });
 
     if (config.json) {

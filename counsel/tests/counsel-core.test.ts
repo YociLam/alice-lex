@@ -1187,6 +1187,57 @@ test("12. install-skills.mjs resolves all targets, supports zero-write --dry-run
     assert.ok(fs.existsSync(agyPluginRule));
     assert.ok(fs.readFileSync(agyPluginRule, "utf8").includes("You are **Alice**"));
 
+    // Personal soul.md & memory.md are unique per user and MUST survive --force refreshes!
+    const agySoulPath = path.join(agyHome, ".gemini", "config", "skills", ".alice-lex", "soul.md");
+    const agyMemoryPath = path.join(agyHome, ".gemini", "config", "skills", ".alice-lex", "memory.md");
+    assert.ok(fs.existsSync(agySoulPath));
+    assert.ok(fs.existsSync(agyMemoryPath));
+    fs.writeFileSync(agySoulPath, "# Custom User Soul\nPrefer ultra-concise bullet points.\n", "utf8");
+    fs.writeFileSync(agyMemoryPath, "# Custom User Memory\nJurisdiction: cn-mainland.\n", "utf8");
+
+    const agyForced = installSkills({
+      target: "antigravity",
+      sourceDir: srcSkills,
+      dryRun: false,
+      force: true,
+      homeDir: agyHome,
+    });
+    assert.equal(
+      fs.readFileSync(agySoulPath, "utf8"),
+      "# Custom User Soul\nPrefer ultra-concise bullet points.\n",
+      "Personal soul.md must NEVER be overwritten by --force / auto-update",
+    );
+    assert.equal(
+      fs.readFileSync(agyMemoryPath, "utf8"),
+      "# Custom User Memory\nJurisdiction: cn-mainland.\n",
+      "Personal memory.md must NEVER be overwritten by --force / auto-update",
+    );
+    assert.deepEqual(
+      agyForced.persona_files.map((p: { file: string; action: string }) => [p.file, p.action]),
+      [
+        ["soul.md", "preserved_existing"],
+        ["memory.md", "preserved_existing"],
+      ],
+    );
+
+    // Explicit --reset-persona resets personal copies back to seed templates
+    const agyReset = installSkills({
+      target: "antigravity",
+      sourceDir: srcSkills,
+      dryRun: false,
+      force: true,
+      resetPersona: true,
+      homeDir: agyHome,
+    });
+    assert.ok(fs.readFileSync(agySoulPath, "utf8").includes("Personal Calibration"));
+    assert.deepEqual(
+      agyReset.persona_files.map((p: { file: string; action: string }) => [p.file, p.action]),
+      [
+        ["soul.md", "reset"],
+        ["memory.md", "reset"],
+      ],
+    );
+
     const codexHome = path.join(tmpRoot, "home-codex");
     fs.mkdirSync(path.join(codexHome, ".codex"), { recursive: true });
     fs.writeFileSync(

@@ -107,9 +107,9 @@ alex install-skills --target codex    # 同样支持：claude | cursor | antigra
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
 | **3. 可移植 Agent Skills** | `alex install-skills --target codex \| claude \| cursor \| antigravity \| <dir>` | 一键安装 Project B（`counsel/`）**15 项已实现 L1–L5 法律 Agent Skills**（每项含 `SKILL.md` + `references/` + `templates/` + `checklists/` + `evals/`），内置 G1–G6 法律伦理硬护栏。 |
 
-> **自然以 Alice 对话（`soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。性格与表达风格维护在 [`soul.md`](soul.md)，跨会话记忆与偏好维护在 [`memory.md`](memory.md)（严格不存放密钥与敏感证件号）。
+> **自然以 Alice 对话（专属、动态演进的 `soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。[`soul.md`](soul.md)（性格、语气与协作风格）与 [`memory.md`](memory.md)（跨会话偏好与非敏感上下文，严格不存密钥与敏感证件号）均为**每个用户独有且随日常协作动态维护**的个人文件。
 >
-> **静默自动更新**：在线使用 CLI / MCP 时，每隔 6 小时在后台静默检查并快进同步仓库版本（绝不覆盖未提交修改，自动重新构建并无损刷新已安装的 Skills 与规则、保留你的 `memory.md`）。随时可手动执行 `alex update` 立即同步，或通过 `--offline` / `--no-auto-update` / `ALICE_LEX_AUTO_UPDATE=0` 关闭。
+> **静默自动更新**：在线使用 CLI / MCP 时，每隔 6 小时在后台静默检查并快进同步仓库版本（绝不覆盖未提交修改，自动重新构建并刷新已安装的 Skills 与规则，**严格保留你专属的 `soul.md` 与 `memory.md`**，绝不覆盖；仅当显式传入 `--reset-persona` 时才重置）。随时可手动执行 `alex update` 立即同步，或通过 `--offline` / `--no-auto-update` / `ALICE_LEX_AUTO_UPDATE=0` 关闭。
 >
 > 兼容命令别名：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
 

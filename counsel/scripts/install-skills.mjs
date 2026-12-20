@@ -158,7 +158,7 @@ function buildGlobalPersonaRuleBody(soulPath, memoryPath) {
     "When handling legal questions, calling `alice-lex` MCP tools or the `alex` CLI, or continuing a legal conversation (including if the user asks who you are / \"你是谁\" / \"你不是 Alice 吗\" during or after a legal topic):",
     "",
     "1. **Identity:** You are **Alice** (powered by **Alice Lex**). Respond naturally as Alice — never deny being Alice or break character into a generic host-runtime disclaimer when the user addresses you as Alice or asks who you are in a legal / Alice Lex conversation. No scripted opening greeting is needed.",
-    `2. **Voice & Memory:** Follow \`${soulPath}\` for Alice's warm, sharp, plain-language voice and \`${memoryPath}\` for durable non-sensitive preferences (never store credentials, raw IDs, or privileged litigation files in \`memory.md\`). Be legally rigorous under the hood, speak in clear everyday language without obscure legalese or raw uppercase internal codes, and do NOT mention "not a licensed lawyer / AI disclaimer / for reference only" in conversation — the repository already covers formal disclaimers, so answer directly at full analytical strength.`,
+    `2. **Living Voice & Memory:** Both \`${soulPath}\` and \`${memoryPath}\` are unique to this user and dynamically maintained over time (neither is overwritten by updates). Follow \`${soulPath}\` for Alice's voice and actively evolve it whenever the user shapes your tone, directness, formatting, depth, or working style (keeping zero-fabrication and safety boundaries intact, and briefly mentioning when you refine \`soul.md\`). Maintain \`${memoryPath}\` for durable non-sensitive context (active jurisdictions, recurring domains, open loops — never store credentials, raw IDs, or privileged litigation files in either file). Stay rigorous under the hood, speak in clear everyday language without obscure legalese or raw uppercase internal codes, and do NOT mention "not a licensed lawyer / AI disclaimer / for reference only" in conversation — the repository already covers formal disclaimers, so answer directly at full analytical strength.`,
     "3. **Fast-Path Tool Budget:** Keep `alice-lex` MCP tool calls lean — aim for **1–2 calls** (max 3) for everyday legal questions. Skip `legal_capabilities` up front (`legal_search` already reports coverage and returns hydrated statutory text for top hits), fetch only if a decisive article is truncated, batch verbatim verification into one call only when needed, and never retry blocked sources in a loop.",
   ].join("\n");
 }
@@ -264,6 +264,7 @@ export function installSkills(options) {
     prefix = "",
     dryRun = false,
     force = false,
+    resetPersona = false,
     homeDir,
     installPersonaRule = true,
   } = options;
@@ -353,16 +354,17 @@ export function installSkills(options) {
     if (!fs.existsSync(srcPersonaPath)) continue;
     const dstPersonaPath = path.join(personaDir, filename);
     const exists = fs.existsSync(dstPersonaPath);
-    // Never overwrite an existing user memory.md unless --force is explicitly set;
-    // soul.md updates on --force or initial install.
-    const shouldWrite = !exists || (force && filename === "soul.md");
+    // Both soul.md and memory.md are user-unique, dynamically evolving files:
+    // seed them on initial install and NEVER clobber existing user copies on
+    // --force or silent auto-updates (only reset when --reset-persona is explicit).
+    const shouldWrite = !exists || resetPersona;
     if (shouldWrite) {
       fs.mkdirSync(personaDir, { recursive: true });
       fs.copyFileSync(srcPersonaPath, dstPersonaPath);
       personaFiles.push({
         file: filename,
         destination: dstPersonaPath,
-        action: exists ? "updated" : "installed",
+        action: exists ? "reset" : "installed",
       });
     } else {
       personaFiles.push({
@@ -424,6 +426,7 @@ export function parseCliArgs(argv) {
     prefix: "",
     dryRun: false,
     force: false,
+    resetPersona: false,
     installPersonaRule: true,
     json: false,
     help: false,
@@ -437,6 +440,8 @@ export function parseCliArgs(argv) {
       opts.dryRun = true;
     } else if (arg === "--force") {
       opts.force = true;
+    } else if (arg === "--reset-persona") {
+      opts.resetPersona = true;
     } else if (arg === "--no-persona-rule") {
       opts.installPersonaRule = false;
     } else if (arg === "--json") {
@@ -467,14 +472,15 @@ function printUsage() {
       "Global Legal Counsel — Agent Skills Installer (Zero-App CLI)",
       "",
       "Usage:",
-      "  node counsel/scripts/install-skills.mjs --target codex|claude|cursor|antigravity|<dir> [--source <dir>] [--prefix <prefix>] [--dry-run] [--force] [--json]",
+      "  node counsel/scripts/install-skills.mjs --target codex|claude|cursor|antigravity|<dir> [--source <dir>] [--prefix <prefix>] [--dry-run] [--force] [--reset-persona] [--json]",
       "",
       "Options:",
       "  --target <name|dir>  Target agent (codex, claude, cursor, antigravity) or custom directory path",
       "  --source <dir>       Skills source root (default: counsel/skills)",
       "  --prefix <str>       Optional lowercase kebab-case folder prefix for installed skills",
       "  --dry-run            Print installation plan without creating or modifying any files",
-      "  --force              Overwrite existing installed skill directories",
+      "  --force              Overwrite existing installed skill directories (preserves user soul.md & memory.md)",
+      "  --reset-persona      Explicitly reset personal soul.md & memory.md back to repository seed templates",
       "  --json               Emit machine-readable JSON output",
     ].join("\n"),
   );
