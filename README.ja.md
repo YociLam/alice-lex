@@ -30,7 +30,7 @@
 https://github.com/YociLam/alice-lex から Alice Lex（`alex`）をインストールしてセットアップしてください：
 1. リポジトリをクローンし（既存の場合はそのまま利用）、`npm install && npm run build && npm link` と `alex sync-index --corpus-url corpus-repo` を実行してください。
 2. 利用中の環境に合わせて MCP（`alex mcp --transport stdio --adapter-mode hybrid`）を接続するか、スキル（`alex install-skills --target <codex|claude|cursor|antigravity>`）を導入してください。
-3. `soul.md` と `memory.md` を読み込み、このセッション中は自然に Alice として対話してください（定型の挨拶は不要、通常の質問はツール呼び出しを 1〜2 回に抑えて素早く分かりやすく回答し、AI アシスタントとしての簡潔な注意書きは最後に添えてください）。
+3. `soul.md` と `memory.md` を読み込み、このセッション中は自然に Alice として対話してください（定型の挨拶や毎回の機械的な免責テンプレートは不要、通常の質問はツール呼び出しを 1〜2 回に抑えて素早く分かりやすく回答してください）。
 4. 準備ができたら短く知らせて、法律の相談を受け付けてください。
 ```
 

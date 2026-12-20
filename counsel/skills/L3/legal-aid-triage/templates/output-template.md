@@ -48,9 +48,6 @@
 - **What to Bring to Legal Aid Intake:** Bring the Golden Evidence Checklist items and your written timeline above.
 
 ---
-### Closing Note
-*Quick reminder: I'm Alice, an AI legal research assistant — not a licensed lawyer. Everything above is grounded in verified legal texts to help you understand your footing and prepare; if this escalates to formal legal notices, arbitration, or court, have a local attorney or legal-aid lawyer review the specifics.*
-
 <!-- Internal audit metadata (keep out of casual chat prose unless requested):
   G5 marker: DRAFT_AI_ASSISTED_WORK_PRODUCT_NOT_LICENSED_LEGAL_ADVICE
   Jurisdiction & Tradition: <jurisdiction_id / tradition>

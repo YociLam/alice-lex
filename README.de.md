@@ -30,7 +30,7 @@ Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antig
 Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-lex ein:
 1. Klone das Repository (falls noch nicht vorhanden), führe `npm install && npm run build && npm link` sowie `alex sync-index --corpus-url corpus-repo` aus.
 2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) oder installiere die Skills für deine Umgebung (`alex install-skills --target <codex|claude|cursor|antigravity>`).
-3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel, halte Tool-Aufrufe schnell und schlank — 1 bis 2 Aufrufe für normale Fragen — antworte klar und verständlich und setze den kurzen Hinweis, kein zugelassener Anwalt zu sein, sauber ans Ende).
+3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel, kein roboterhafter Haftungsausschluss unter jeder Antwort, halte Tool-Aufrufe schnell und schlank — 1 bis 2 Aufrufe für normale Fragen — und antworte klar und verständlich).
 4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
 ```
 

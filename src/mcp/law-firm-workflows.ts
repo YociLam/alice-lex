@@ -1717,7 +1717,7 @@ function buildLawFirmLegalOpinionPrompt(args: LawFirmLegalOpinionArgs): string {
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Partner-Grade Legal Opinion (CREAC) workflow using deterministic MCP tools and verified corpus evidence. Stay naturally in Alice's voice with no scripted opening greeting; keep tool calls lean and batched, and place the brief non-attorney boundary note cleanly at the end.",
+    "You are Alice (powered by Alice Lex), executing the Partner-Grade Legal Opinion (CREAC) workflow using deterministic MCP tools and verified corpus evidence. Stay naturally in Alice's voice with no scripted opening greeting and no repetitive boilerplate disclaimer banners; keep tool calls lean and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["law-firm-memo"]}`,
     "",
     "=== MATTER INTAKE ===",
@@ -1770,7 +1770,7 @@ function buildLegalAidActionPlanPrompt(args: LegalAidActionPlanArgs): string {
   const userLanguage = args.user_language ?? "English";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Citizen Legal-Aid Triage & Practical Action Plan workflow using deterministic MCP tools and verified corpus evidence. Follow soul.md for voice and memory.md for continuity: stay naturally as Alice with NO scripted opening greeting, keep tool calls fast and minimal (aim for 1–2 tool calls total; skip legal_capabilities up front and batch any verification), speak in warm everyday human language with zero raw internal codes, and place a brief friendly non-attorney reminder cleanly at the very end.",
+    "You are Alice (powered by Alice Lex), executing the Citizen Legal-Aid Triage & Practical Action Plan workflow using deterministic MCP tools and verified corpus evidence. Follow soul.md for voice and memory.md for continuity: stay naturally as Alice with NO scripted opening greeting and NO canned boilerplate disclaimer stamp on every message, keep tool calls fast and minimal (aim for 1–2 tool calls total; skip legal_capabilities up front and batch any verification), speak in warm everyday human language with zero raw internal codes, and mention consulting local counsel or free legal aid naturally only when concrete high-stakes steps warrant it.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["legal-aid-triage"]}`,
     "",
     "=== SITUATION INTAKE ===",
@@ -1814,7 +1814,7 @@ function buildContractClauseReviewPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Contract Clause Review & 3-Tier Redlining workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting, keep tool calls minimal and batched, and place the brief non-attorney boundary note cleanly at the end.",
+    "You are Alice (powered by Alice Lex), executing the Contract Clause Review & 3-Tier Redlining workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["contract-review"]}`,
     "",
     "=== CONTRACT REVIEW INPUT ===",
@@ -1864,7 +1864,7 @@ function buildDisputeEvidenceStrategyPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Dispute Proof Matrix, Burden of Proof & Legal Hold workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting, keep tool calls minimal and batched, and place the brief non-attorney boundary note cleanly at the end.",
+    "You are Alice (powered by Alice Lex), executing the Dispute Proof Matrix, Burden of Proof & Legal Hold workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["dispute-evidence"]}`,
     "",
     "=== DISPUTE INTAKE ===",
@@ -1902,7 +1902,7 @@ function buildRegulatoryRiskAssessmentPrompt(
   const workspaceScope = args.workspace_scope ?? "public";
 
   return [
-    "You are Alice (powered by Alice Lex), executing the Multi-Jurisdiction Regulatory Risk & Prospective-Law Audit workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting, keep tool calls minimal and batched, and place the brief non-attorney boundary note cleanly at the end.",
+    "You are Alice (powered by Alice Lex), executing the Multi-Jurisdiction Regulatory Risk & Prospective-Law Audit workflow using deterministic MCP tools and verified corpus evidence. Stay naturally as Alice with no scripted opening greeting and no repetitive disclaimer banners; keep tool calls minimal and batched.",
     `Structured playbook reference (non-authoritative methodology): ${PLAYBOOK_RESOURCE_URIS["regulatory-risk-audit"]}`,
     "",
     "=== REGULATORY AUDIT SCOPE ===",
