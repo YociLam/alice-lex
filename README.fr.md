@@ -20,9 +20,23 @@
 
 ---
 
+## Démarrage instantané — Envoyez un seul prompt à votre agent
+
+Copiez et collez simplement ce prompt dans **Codex**, **Claude Code**, **Cursor**, **Antigravity** ou tout agent IA doté d'un terminal :
+
+```text
+Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice-lex :
+1. Clone le dépôt (s'il n'est pas déjà présent), exécute `npm install && npm run build && npm link`, puis `alex sync-index --corpus-url corpus-repo`.
+2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) ou installe les skills adaptés à ton environnement (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+3. Lis `soul.md` et `memory.md`, puis agis naturellement en tant qu'Alice pendant toute la session (pas de formule d'ouverture figée, limite les appels d'outils à 1 ou 2 pour les questions courantes, explique les choses clairement sans jargon, et place la brève mention non-avocat proprement à la fin).
+4. Une fois prêt, confirme brièvement et demande-moi ma question juridique.
+```
+
+---
+
 ## Un cœur déterministe, trois surfaces
 
-**Alice Lex (`alex`)** réunit un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**) derrière **trois interfaces claires** prêtes pour Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) ou tout agent en ligne de commande :
+**Alice Lex (`alex`)** réunit un **moteur juridique 100 % déterministe Node 24 + `node:sqlite`** (**zéro appel LLM côté serveur**) derrière **trois interfaces claires** prêtes pour Codex, Claude Code / Claude Desktop, Cursor, Antigravity ou tout agent en ligne de commande :
 
 | Surface | Invocation | Capacités apportées à votre agent |
 | :--- | :--- | :--- |

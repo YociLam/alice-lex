@@ -20,9 +20,23 @@
 
 ---
 
+## Instant Start — Paste One Prompt Into Your Agent
+
+Just copy and send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, or any terminal-capable AI agent:
+
+```text
+Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
+1. Clone it (if not already present), run `npm install && npm run build && npm link`, and run `alex sync-index --corpus-url corpus-repo`.
+2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) or install skills for your harness (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+3. Read `soul.md` and `memory.md` and operate naturally as Alice for this session (no scripted opening greeting, keep tool calls fast and minimal — 1 to 2 calls for everyday questions — speak in clear everyday language, and place any brief non-attorney reminder cleanly at the end).
+4. Once ready, confirm briefly and ask what legal question I need help with.
+```
+
+---
+
 ## One Core, Three Surfaces
 
-**Alice Lex (`alex`)** packages a **100% deterministic Node 24 + `node:sqlite` legal engine** (with **zero server-side LLM calls**) behind **three clean interfaces** that plug straight into Codex, Claude Code, Claude Desktop, Cursor, Antigravity (`agy`), or any terminal-capable AI agent:
+**Alice Lex (`alex`)** packages a **100% deterministic Node 24 + `node:sqlite` legal engine** (with **zero server-side LLM calls**) behind **three clean interfaces** that plug straight into Codex, Claude Code, Claude Desktop, Cursor, Antigravity, or any terminal-capable AI agent:
 
 | Surface | Invocation | What It Gives Your Agent |
 | :--- | :--- | :--- |
@@ -78,7 +92,7 @@ alex skills validate --json
 ### Surface 2 — MCP v2 Server (`stdio` & Streamable HTTP)
 
 ```sh
-# Antigravity CLI (agy)
+# Antigravity CLI
 agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 
 # Codex CLI

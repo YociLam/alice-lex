@@ -1662,6 +1662,8 @@ export async function runCli(
       searchAdapter,
       adapters,
       enableLiveAdapters,
+      preferLocalWhenSufficient: config.adapterMode === "hybrid",
+      perAdapterTimeoutMs: 4000,
       onlineCorpusClient,
     });
 
@@ -1680,6 +1682,8 @@ export async function runCli(
     searchAdapter,
     adapters,
     enableLiveAdapters,
+    preferLocalWhenSufficient: config.adapterMode === "hybrid",
+    perAdapterTimeoutMs: 4000,
     onlineCorpusClient,
     host: config.host,
     port: config.port,

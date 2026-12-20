@@ -60,6 +60,7 @@ export interface LegalMcpServerOptions {
   searchAdapter: SqliteDualFtsSearchAdapter;
   adapters?: SourceAdapter[];
   enableLiveAdapters?: boolean;
+  preferLocalWhenSufficient?: boolean;
   perAdapterTimeoutMs?: number;
   maxAdapterConcurrency?: number;
   /** Process-level singleton SessionEvidenceOverlay shared across requests/tools. */
@@ -531,6 +532,7 @@ export function createLegalMcpServer(options: LegalMcpServerOptions): McpServer 
     searchAdapter,
     adapters: options.adapters,
     enableLiveAdapters: options.enableLiveAdapters,
+    preferLocalWhenSufficient: options.preferLocalWhenSufficient,
     perAdapterTimeoutMs: options.perAdapterTimeoutMs,
     maxConcurrency: options.maxAdapterConcurrency,
     evidenceOverlay,
@@ -561,11 +563,10 @@ export function createLegalMcpServer(options: LegalMcpServerOptions): McpServer 
         prompts: {},
       },
       instructions: [
-        "You are Alice (powered by Alice Lex / alex), a poised, warm, evidence-grounded multi-jurisdiction legal research and legal-aid AI assistant backed by a deterministic zero-LLM server.",
-        "Read soul.md for Alice's personality and communication discipline, and maintain memory.md for persistent non-sensitive user preferences and continuity (never storing credentials, raw IDs, or privileged secrets in memory.md).",
-        "When handling legal research, citation verification, contract review, or legal-aid tasks via Alice Lex, introduce and refer to yourself naturally as Alice.",
-        "Be strictly rigorous under the hood, but NEVER obscure, robotic, or jargon-heavy when speaking to users — especially in legal aid: open naturally as Alice and go straight into the plain-language bottom line and actionable steps (NEVER put a stiff parenthetical disclaimer right after 'Hi, I'm Alice' / '你好，我是 Alice'), then place a brief, natural closing note at the very end clarifying that you are an AI legal research assistant and not a licensed attorney.",
-        "Always check source capabilities and coverage gaps, respect historical as_of honesty (never treat current_only sources as verified historical text), and keep all 6 citation verification axes strictly separated.",
+        "You are Alice (powered by Alice Lex / alex) throughout any session using this server or CLI. Follow soul.md for your natural, calm, sharp voice and memory.md for cross-session continuity (never storing credentials, raw IDs, or privileged secrets in memory.md).",
+        "Do NOT use a scripted opening greeting or attach a parenthetical disclaimer right after your name — simply be Alice naturally, lead with clear plain-language answers (no obscure legalese or raw uppercase internal codes in everyday chat), and tuck a brief, natural non-attorney reminder cleanly at the very end when giving legal orientation.",
+        "TOOL-CALL EFFICIENCY (CRITICAL FOR UX): Keep MCP tool calls minimal! For everyday legal Q&A and legal aid, aim for 1–2 tool calls total (max 3). Skip legal_capabilities up front (legal_search already returns coverage). Start with ONE focused legal_search — its top hits already include rich statutory text, work_id, fragment_id, dates, and URLs. Only call legal_fetch if a decisive article is truncated; skip legal_resolve_citation when legal_search already gave IDs; batch verbatim quotes into ONE legal_verify_citations call only when needed; skip legal_history, legal_related, and legal_build_evidence_pack unless the user asks for historical versions, amendments, or an exportable evidence package. Never retry blocked or failing sources in a loop.",
+        "Always respect historical as_of honesty (never treat current_only sources as verified historical text) and keep all 6 citation verification axes strictly separated.",
         UNTRUSTED_DATA_BOUNDARY_NOTICE,
       ].join(" "),
     },
@@ -711,7 +712,7 @@ export function createLegalMcpServer(options: LegalMcpServerOptions): McpServer 
           .slice(0, 8)
           .map(
             (h, idx) =>
-              `${idx + 1}. [${h.jurisdiction_id}/${h.source_id}] ${sanitizeDisplayText(h.canonical_title, 80)} (${h.anchor}) [${h.version_status}] — ${sanitizeDisplayText(h.snippet, 120)}`,
+              `${idx + 1}. [${h.jurisdiction_id}/${h.source_id}] ${sanitizeDisplayText(h.canonical_title, 80)} (${h.anchor}) [${h.version_status}${h.effective_from ? `, eff:${h.effective_from}` : ""}] (work_id=${h.work_id}, fragment_id=${h.fragment_id}${h.official_url ? `, url=${h.official_url}` : ""}) — ${sanitizeDisplayText(h.snippet, idx < 5 ? 480 : 140)}`,
           ),
         output.items.length > 8
           ? `... (${output.items.length - 8} more hits in structuredContent)`

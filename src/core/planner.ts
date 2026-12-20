@@ -343,6 +343,12 @@ export interface FederatedPlannerOptions {
   searchAdapter: SqliteDualFtsSearchAdapter;
   adapters?: SourceAdapter[];
   enableLiveAdapters?: boolean;
+  /**
+   * When true, skip slow live external HTTP fan-out if local verified corpus already
+   * returns >= 3 hits covering all requested jurisdictions (unless caller explicitly
+   * sets `include_live: true` or pins `sources[]`). Keeps ordinary queries < 50ms.
+   */
+  preferLocalWhenSufficient?: boolean;
   maxConcurrency?: number;
   perAdapterTimeoutMs?: number;
   evidenceOverlay?: SessionEvidenceOverlay;
@@ -1338,6 +1344,7 @@ export class FederatedQueryPlanner {
   public readonly searchAdapter: SqliteDualFtsSearchAdapter;
   private readonly adapters: SourceAdapter[];
   private readonly enableLiveAdapters: boolean;
+  private readonly preferLocalWhenSufficient: boolean;
   private readonly maxConcurrency: number;
   private readonly perAdapterTimeoutMs: number;
   private readonly evidenceOverlay: SessionEvidenceOverlay;
@@ -1351,8 +1358,9 @@ export class FederatedQueryPlanner {
     this.adapters = options.adapters ?? [];
     this.enableLiveAdapters =
       options.enableLiveAdapters ?? this.adapters.length > 0;
+    this.preferLocalWhenSufficient = options.preferLocalWhenSufficient ?? false;
     this.maxConcurrency = Math.max(1, options.maxConcurrency ?? 4);
-    this.perAdapterTimeoutMs = Math.max(50, options.perAdapterTimeoutMs ?? 8000);
+    this.perAdapterTimeoutMs = Math.max(50, options.perAdapterTimeoutMs ?? 4000);
     this.evidenceOverlay = options.evidenceOverlay ?? new SessionEvidenceOverlay();
     this.defaultSessionScope = options.sessionScope ?? {
       principalKey: "planner:local",
@@ -1692,16 +1700,43 @@ export class FederatedQueryPlanner {
             `Skipped to enforce private workspace isolation (${input.workspace_scope}).`,
           );
         }
-      } else if (!this.enableLiveAdapters) {
+      } else if (!this.enableLiveAdapters || input.include_live === false) {
         for (const adapter of this.adapters) {
           if (!sourcesSearched.has(adapter.sourceId)) {
             notSearchedMap.set(
               adapter.sourceId,
-              "Live external adapters are disabled in server configuration.",
+              input.include_live === false
+                ? "Skipped live external adapters per caller include_live=false."
+                : "Live external adapters are disabled in server configuration.",
             );
           }
         }
       } else {
+        const localJurisdictionsCovered = new Set(
+          combinedHits.filter((c) => c.isLocal).map((c) => c.hit.jurisdiction_id),
+        );
+        const allRequestedJurisdictionsCoveredLocally =
+          !input.jurisdictions ||
+          input.jurisdictions.length === 0 ||
+          input.jurisdictions.every((j) => localJurisdictionsCovered.has(j));
+        const localCount = combinedHits.filter((c) => c.isLocal).length;
+        const canShortCircuitLive =
+          this.preferLocalWhenSufficient &&
+          input.include_live !== true &&
+          !(input.sources && input.sources.length > 0) &&
+          localCount >= 3 &&
+          allRequestedJurisdictionsCoveredLocally;
+
+        if (canShortCircuitLive) {
+          for (const adapter of this.adapters) {
+            if (!sourcesSearched.has(adapter.sourceId)) {
+              notSearchedMap.set(
+                adapter.sourceId,
+                "Skipped live HTTP fan-out because the local verified corpus already returned sufficient matches (pass include_live=true to query live upstream sources).",
+              );
+            }
+          }
+        } else {
         // Select adapters matching explicit source / jurisdiction filters.
         // Multi-jurisdiction secondary fallback adapters (jurisdiction_id="global-multi",
         // e.g. GLOBAL_LEXIFINA) are admitted automatically when a requested national/subnational
@@ -1862,6 +1897,7 @@ export class FederatedQueryPlanner {
             queryContext: input.query,
           });
         }
+        }
       }
     }
 
@@ -1929,6 +1965,39 @@ export class FederatedQueryPlanner {
       offset === 0
         ? preserveStratumDiversity(dedupedHits, input.limit)
         : dedupedHits.slice(offset, offset + input.limit);
+
+    // 6b. Fast-path top-5 snippet hydration: if online_lightweight left top hits with
+    //     empty/stub snippets, hydrate cleanly from OnlineCorpusClient (LRU-cached,
+    //     zero SQLite write) so a single legal_search call gives usable statutory text
+    //     without forcing 5+ follow-up legal_fetch round-trips.
+    const effectiveHydrator = opts?.onlineCorpusClient ?? this.onlineCorpusClient;
+    const hydrateFn = effectiveHydrator?.hydrateFragmentText?.bind(effectiveHydrator);
+    if (hydrateFn && page.length > 0) {
+      const topToHydrate = page.slice(0, 5);
+      await Promise.all(
+        topToHydrate.map(async (hit) => {
+          const cur = (hit.snippet ?? "").trim();
+          const needsHydration =
+            cur.length < 40 ||
+            cur.startsWith("[online_lightweight") ||
+            cur.startsWith("[remote_only");
+          if (!needsHydration) return;
+          try {
+            const hydrated = await hydrateFn(hit.fragment_id, {
+              workspaceScope: input.workspace_scope,
+              signal,
+            });
+            if (hydrated?.original_text) {
+              const clean = hydrated.original_text.replace(/\s+/g, " ").trim();
+              hit.snippet = clean.length > 600 ? `${clean.slice(0, 597)}...` : clean;
+            }
+          } catch {
+            // Preserve existing stub snippet if offline/unreachable/tampered;
+            // legal_fetch / legal_verify_citations still surface full integrity errors.
+          }
+        }),
+      );
+    }
 
     const nextCursor =
       offset + input.limit < dedupedHits.length

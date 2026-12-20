@@ -132,7 +132,7 @@ Add to `.cursor/mcp.json` (project or `~/.cursor/mcp.json`):
 }
 ```
 
-### 1.4 Antigravity CLI (`agy`)
+### 1.4 Antigravity CLI
 
 Install Agent Skills into `~/.gemini/config/skills` and register the MCP server:
 

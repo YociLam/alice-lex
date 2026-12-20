@@ -20,9 +20,23 @@
 
 ---
 
+## 一句话启动 —— 直接把下面这段 Prompt 发给你的 Agent
+
+把这段提示词直接发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
+
+```text
+请帮我安装并启用 Alice Lex（https://github.com/YociLam/alice-lex）：
+1. 克隆仓库（如本地已有则直接进入），执行 `npm install && npm run build && npm link`，并运行 `alex sync-index --corpus-url corpus-repo` 同步轻量索引；
+2. 按你当前的客户端接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）或安装技能（`alex install-skills --target <codex|claude|cursor|antigravity>`）；
+3. 读取 `soul.md` 和 `memory.md`，在接下来的对话中自然以 Alice 的身份与我沟通（不需要死板的固定开场白，平时检索尽量控制在 1–2 次工具调用内快速给出结论，内核严谨、对外说人话，必要提醒放在最后即可）；
+4. 装好后简短告诉我一声，直接开始帮我处理法律问题。
+```
+
+---
+
 ## 一核心、三界面
 
-**Alice Lex (`alex`)** 将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律检索引擎**（**零服务端 LLM 调用**）封装为三个开箱即用的接入面，无缝融入 Codex、Claude Code / Claude Desktop、Cursor、Antigravity (`agy`) 或任意支持命令行的 AI Agent：
+**Alice Lex (`alex`)** 将**一套 100% 确定性的 Node 24 + `node:sqlite` 法律检索引擎**（**零服务端 LLM 调用**）封装为三个开箱即用的接入面，无缝融入 Codex、Claude Code / Claude Desktop、Cursor、Antigravity 或任意支持命令行的 AI Agent：
 
 | 界面 | 调用方式 | 为 Agent 赋予的核心能力 |
 | :--- | :--- | :--- |
@@ -78,7 +92,7 @@ alex skills validate --json
 ### 界面 2 — MCP SDK v2 服务端（`stdio` 与 Streamable HTTP）
 
 ```sh
-# Antigravity CLI (agy)
+# Antigravity CLI
 agy mcp add alice-lex -- alex mcp --transport stdio --adapter-mode hybrid
 
 # Codex CLI

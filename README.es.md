@@ -20,9 +20,23 @@
 
 ---
 
+## Inicio instantáneo — Envía un solo prompt a tu agente
+
+Solo copia y envía este prompt a **Codex**, **Claude Code**, **Cursor**, **Antigravity** o cualquier agente de IA con terminal:
+
+```text
+Instala y configura Alice Lex (`alex`) desde https://github.com/YociLam/alice-lex:
+1. Clona el repositorio (si aún no existe), ejecuta `npm install && npm run build && npm link`, y corre `alex sync-index --corpus-url corpus-repo`.
+2. Conecta el servidor MCP (`alex mcp --transport stdio --adapter-mode hybrid`) o instala las skills para tu cliente (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+3. Lee `soul.md` y `memory.md`, y actúa de forma natural como Alice durante toda esta sesión (sin saludos rígidos ni fórmulas repetitivas, mantén las llamadas a herramientas en 1 o 2 para preguntas habituales, habla en lenguaje claro y cotidiano, y coloca la breve nota de que eres un asistente de IA al final).
+4. Cuando esté listo, confírmamelo brevemente y pregúntame en qué tema legal puedo ayudarte.
+```
+
+---
+
 ## Un núcleo determinista, tres superficies
 
-**Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**) detrás de **tres interfaces listas para usar** con Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) o cualquier agente de terminal:
+**Alice Lex (`alex`)** entrega un **motor jurídico 100 % determinista en Node 24 + `node:sqlite`** (**cero llamadas LLM en el servidor**) detrás de **tres interfaces listas para usar** con Codex, Claude Code / Claude Desktop, Cursor, Antigravity o cualquier agente de terminal:
 
 | Superficie | Invocación | Qué aporta a tu agente |
 | :--- | :--- | :--- |

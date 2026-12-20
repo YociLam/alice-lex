@@ -144,6 +144,7 @@ export const LegalSearchInputSchema = z.object({
   limit: z.number().int().min(1).max(100).default(20),
   cursor: z.string().optional(),
   expand_context: z.boolean().default(false),
+  include_live: z.boolean().optional(),
 });
 export type LegalSearchInput = z.input<typeof LegalSearchInputSchema>;
 export type ParsedLegalSearchInput = z.output<typeof LegalSearchInputSchema>;

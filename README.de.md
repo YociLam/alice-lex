@@ -20,9 +20,23 @@
 
 ---
 
+## Sofortstart — Einen Prompt direkt an deinen Agenten senden
+
+Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antigravity** oder jeden terminal-fähigen KI-Agenten:
+
+```text
+Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-lex ein:
+1. Klone das Repository (falls noch nicht vorhanden), führe `npm install && npm run build && npm link` sowie `alex sync-index --corpus-url corpus-repo` aus.
+2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) oder installiere die Skills für deine Umgebung (`alex install-skills --target <codex|claude|cursor|antigravity>`).
+3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel, halte Tool-Aufrufe schnell und schlank — 1 bis 2 Aufrufe für normale Fragen — antworte klar und verständlich und setze den kurzen Hinweis, kein zugelassener Anwalt zu sein, sauber ans Ende).
+4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
+```
+
+---
+
 ## Ein deterministischer Kern, drei Oberflächen
 
-**Alice Lex (`alex`)** bündelt eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**) hinter **drei klaren Schnittstellen** für Codex, Claude Code / Claude Desktop, Cursor, Antigravity (`agy`) und jeden Terminal-Agenten:
+**Alice Lex (`alex`)** bündelt eine **100 % deterministische Node-24- + `node:sqlite`-Rechtsengine** (**null serverseitige LLM-Aufrufe**) hinter **drei klaren Schnittstellen** für Codex, Claude Code / Claude Desktop, Cursor, Antigravity und jeden Terminal-Agenten:
 
 | Oberfläche | Aufruf | Nutzen für Ihren Agenten |
 | :--- | :--- | :--- |

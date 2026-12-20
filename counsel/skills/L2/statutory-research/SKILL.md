@@ -23,28 +23,29 @@ Retrieve, verify, interpret, and synthesize governing primary legislation, admin
 3. **Zero `wiki://` Primary Authority Citation:** Project A `wiki://{slug}` resources carry `text_authority = "generated_explanation"`. Use them strictly for initial orientation; NEVER cite a `wiki://` page as primary legal authority or rely on a page marked `stale_needs_reverification`.
 4. **Never Silently Guess Jurisdiction:** If the user prompt omits jurisdiction (e.g., "Can my landlord raise rent?"), do NOT silently default to China or the US — call `legal_capabilities` and clarify jurisdiction scope before asserting a governing rule.
 
-## 3. Deterministic 6-Step Project A Tool Workflow (MCP + CLI Fallback)
+## 3. Lean, High-Efficiency Project A Tool Workflow (No Redundant Tool Loops!)
 
-### Step 1 — Audit Source Capabilities First
-Check which sources are live/fixture-verified vs. `access_blocked` or `discovered` for each target jurisdiction:
+> **Tool-Call Efficiency Principle:** Keep tool calls crisp and proportional to matter complexity. For routine single-jurisdiction lookups, **1–2 calls (`legal_search` + optional targeted `legal_fetch`)** are sufficient. Do **NOT** blindly execute all 6 steps sequentially when `legal_search` already provides verified statutory text and coverage metadata!
+
+### Step 1 — Audit Source Capabilities (On-Demand Only)
+Skip `legal_capabilities` when `legal_search` already covers your target jurisdiction cleanly (`legal_search` returns full `coverage.sources_searched` and `coverage.sources_not_searched`). Call `legal_capabilities` only when scoping an unfamiliar jurisdiction or diagnosing blocked sources:
 - **MCP:** `legal_capabilities({ jurisdictions: ["<id>"], include_discovered: true })`
-- **CLI Fallback:** `global-legal capabilities --jurisdictions "<id>" --json`
-- Record every `access_blocked` or `unverified_pending_probe` source directly into the research coverage-gaps section.
+- **CLI Fallback:** `alex status --json`
 
 ### Step 2 — Issue-Structured Desensitized Search (`legal_search`)
-Decompose conversational questions into formal statutory slots (primary governing rule, scope/definitions, exceptions/provisos, commencement/transitional provisions, enforcement/remedies, judicial interpretation):
-- **MCP:** `legal_search({ query: "<abstract_statutory_terms>", jurisdictions: ["<id>"], as_of: "<YYYY-MM-DD>", workspace_scope: "public", limit: 20 })`
-- **CLI Fallback:** `global-legal search --query "<abstract_statutory_terms>" --jurisdictions "<id>" --as-of "<YYYY-MM-DD>" --workspace-scope public --json`
-- Inspect `coverage.sources_not_searched`, `coverage.filters_unsupported`, `warnings`, `bundles[]` (when present), and `evidence_ref` handles. Always run separate per-jurisdiction frames for comparative questions.
+Run ONE focused search per jurisdiction (with `expand_context: true` when neighboring definitions/provisos matter):
+- **MCP:** `legal_search({ query: "<abstract_statutory_terms>", jurisdictions: ["<id>"], as_of: "<YYYY-MM-DD>", expand_context: true, workspace_scope: "public", limit: 15 })`
+- **CLI Fallback:** `alex search "<abstract_statutory_terms>" --jurisdictions "<id>" --as-of "<YYYY-MM-DD>" --expand-context --json`
+- Inspect `coverage.sources_not_searched`, `coverage.filters_unsupported`, `warnings`, `bundles[]`, and hydrated top-hit passages. Run separate per-jurisdiction frames only for multi-jurisdiction comparisons.
 
-### Step 3 — Hydrate Full Verbatim Provisions (`legal_fetch`)
-**NEVER rely on a search snippet or `publisher_summary` to quote a statute or extract an exception.**
-- **MCP:** `legal_fetch({ work_id: "<work_id>", fragment_id: "<fragment_id>", as_of: "<YYYY-MM-DD>", workspace_scope: "public" })` (pass `evidence_ref` if returned from live search).
-- **CLI Fallback:** `global-legal fetch --work-id "<work_id>" --fragment-id "<fragment_id>" --as-of "<YYYY-MM-DD>" --json`
-- Inspect `original_text`, `text_authority`, `rendition_kind` (`original_authoritative` vs. `official_translation` vs. `unofficial_translation` vs. `summary_not_authoritative`), `effective_from`, `effective_to`, and `snapshot_hash`.
-- Fetch adjacent definitions, scope articles, and proviso paragraphs (`但书`, `provided that`, `except`, `unless`, `soweit nicht`) before finalizing rule extraction.
+### Step 3 — Targeted Full-Text Hydration (`legal_fetch` — Only When Truncated or Needed)
+Top `legal_search` hits already include hydrated statutory text. Call `legal_fetch` **only** when a decisive long article was truncated, or when inspecting a specific non-top anchor/proviso (`但书`, `provided that`, `except`, `unless`):
+- **MCP:** `legal_fetch({ work_id: "<work_id>", fragment_id: "<fragment_id>", as_of: "<YYYY-MM-DD>", workspace_scope: "public" })`
+- **CLI Fallback:** `alex fetch --work-id "<work_id>" --fragment-id "<fragment_id>" --as-of "<YYYY-MM-DD>" --json`
+- Never rely on `publisher_summary` to quote a statute verbatim; verify `text_authority`, `rendition_kind`, `effective_from`, and `snapshot_hash`.
 
-### Step 4 — Enforce Point-in-Time `as_of` Discipline (`legal_history` & `legal_compare_versions`)
+### Step 4 — Historical `as_of` & Inter-Work Relations (Only When Material!)
+Call `legal_history`, `legal_compare_versions`, or `legal_related` **only** when the user asks about a past date, an amendment diff, prospective commencement, or suspected repeal/overlap:
 - **MCP:**
   - `legal_history({ work_id: "<work_id>", requested_date: "<event_or_as_of_date>", workspace_scope: "public" })`
   - `legal_compare_versions({ work_id: "<work_id>", base_version_id: "<v1>", target_version_id: "<v2>", anchor: "<anchor>", workspace_scope: "public" })`
