@@ -73,9 +73,9 @@ alex install-skills --target codex
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | デーモン不要で構造化 `--json` 法令検索、6軸引用検証、5種のリーガルプレイブック参照、バージョン管理付きオフラインパック操作、バックグラウンド自動同期が可能。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 標準 MCP v2 サーバーとして **10 ツール**、**9 プロンプト**、**7 静的リソース**（能力マトリクス＋6プレイブック）、**4 リソーステンプレート**（`work` / `version` / `fragment` / ドリフト連動 `wiki`）を公開。 |
-| **3. ポータブル Agent Skills** | `alex install-skills --target auto \| <21 agents> \| <dir>` | **21 種の主要エージェント**（Antigravity / Codex / Claude / Cursor / OpenClaw / Hermes / OpenCode / Windsurf / Gemini CLI / Copilot / Roo / Cline / Kilo / Kiro / Trae / Goose / Amp / Continue / Droid / Qwen / `~/.agents/skills`）へ Project B の L1–L5 15 スキルを低汚染・ワンコマンド導入。 |
+| **3. ポータブル Agent Skills** | `alex install-skills --target auto \| <21 agents> \| <dir>` | **21 種の主要エージェント**（Antigravity / Codex / Claude / Cursor / OpenClaw / Hermes / OpenCode / Windsurf / Gemini CLI / Copilot / Roo / Cline / Kilo / Kiro / Trae / Goose / Amp / Continue / Droid / Qwen / `~/.agents/skills`）へ L1–L5 の 15 法務スキルを低汚染・ワンコマンド導入。 |
 
-> 性格と対話方針は [`soul.md`](soul.md)、セッションをまたぐ非機密の記憶は [`memory.md`](memory.md) で管理します。互換エイリアス：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
+> 性格と対話方針は [`soul.md`](soul.md)、セッションをまたぐ非機密の記憶は [`memory.md`](memory.md) で管理します。CLI コマンド：`alex` / `alice-lex`。
 
 ---
 
@@ -89,11 +89,11 @@ alex install-skills --target codex
 
 ---
 
-## オンライン優先軽量インデックス & LNM-R 検索 & Project B (`counsel/`)
+## オンライン優先軽量インデックス、LNM-R 検索 & バーチャル法律事務所フレームワーク (`counsel/`)
 
 - **SQLite 3.51 3 トラック Contentless FTS5**：CJK バイグラム（日・中・韓）、Porter 語幹、厳密一致（独語複合語・条番号）の 3 系統インデックスにより、50,000 条規模で **DB 容量 `-66.52%`**・**ウォーム検索 `p95 = 2.75 ms`**・希少語再現率 **`100.0%`（48/48）** を達成。4 軸バージョン統治（`manifest_schema_version`、`high_water_epoch` ダウングレード防止、純粋テキスト SHA-256 コンテンツアドレッシング、法的効力期間）と `--offline` 完全ゼロ通信モードを備えます。
 - **LNM-R 多層規範検索**：6 言語クエリフレーミング、5 段階緩和検索、規範階層・抵触アラート、ゼロ `evidence_ref` セッション証拠ブリッジ、7 種トリガー連動のドリフト検知 Wiki（`legal://wiki/{slug}`）を統合。
-- **Project B（[`counsel/`](counsel/CHARTER.md)）**：`src/` から完全単方向分離された任意の Apache-2.0 バーチャル法律事務所フレームワーク。16 の最小権限ロール、4 法域独立倫理プロファイル（`us_aba` / `cn_prc_lawyer_law` / `uk_sra` / `eu_ccbe_gdpr`）、G1–G6 ソフトウェアガードレール、SHA-256 ハッシュ連鎖 Red-Team 台帳、および L1–L5 の **15 Agent Skills** を収録。
+- **バーチャル法律事務所・ガバナンス層（[`counsel/`](counsel/CHARTER.md)）**：16 の最小権限ロール、4 法域独立倫理プロファイル（`us_aba` / `cn_prc_lawyer_law` / `uk_sra` / `eu_ccbe_gdpr`）、G1–G6 ソフトウェアガードレール、SHA-256 ハッシュ連鎖 Red-Team 台帳、および L1–L5 の **15 Agent Skills** を標準内蔵（コア検索 `src/` とは単方向分離構造を維持）。
 
 ---
 

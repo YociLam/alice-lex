@@ -55,13 +55,13 @@ export function startStdioServer(
       }),
     {
       onerror: (err) => {
-        process.stderr.write(`[global-legal-mcp:stdio] error: ${err.message}\n`);
+        process.stderr.write(`[alice-lex:stdio] error: ${err.message}\n`);
       },
     },
   );
 
   process.stderr.write(
-    "[global-legal-mcp:stdio] MCP server listening on stdio (deterministic mode, zero server-side LLM calls)\n",
+    "[alice-lex:stdio] MCP server listening on stdio (deterministic mode, zero server-side LLM calls)\n",
   );
 
   return {

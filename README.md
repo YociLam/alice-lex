@@ -44,7 +44,7 @@ git clone https://github.com/YociLam/alice-lex.git
 cd alice-lex
 npm install
 npm run build
-npm link   # installs `alex`, `alice-lex`, `global-legal`, `global-legal-mcp` on PATH
+npm link   # installs `alex` and `alice-lex` on PATH
 ```
 
 #### 2. Shell CLI
@@ -115,7 +115,7 @@ Supported targets: `antigravity`, `codex`, `claude`, `cursor`, `openclaw`, `herm
 >
 > **Silent Repository Sync**: Online CLI/MCP sessions check for upstream updates silently in the background every 6 hours (fast-forward only, never touching dirty worktrees, automatically rebuilding `dist/` and refreshing installed skills/rules while **preserving both your personal `soul.md` and `memory.md`**). Run `alex update` anytime to sync immediately, or set `ALICE_LEX_AUTO_UPDATE=0` / `--offline` / `--no-auto-update` to disable.
 >
-> Backward-compatible CLI aliases: `alex`, `alice-lex`, `global-legal`, and `global-legal-mcp`.
+> CLI commands: `alex` and `alice-lex`.
 
 ---
 
@@ -217,9 +217,9 @@ Wired adapters in `createAllAdapters()`: **`30`** total (**7 CN + 14 Global + 9 
 
 ---
 
-## Project B (`counsel/`) — Virtual International Law Firm, 15 L1–L5 Agent Skills & G1–G6 Guardrails
+## Virtual Law-Firm Workflows, 15 L1–L5 Agent Skills & G1–G6 Guardrails (`counsel/`)
 
-[`counsel/`](counsel/CHARTER.md) (`@global-legal/counsel`) is an optional, Apache-2.0 clean-room governance and lawyering-methodology layer sitting above Project A with **strict unidirectional decoupling** (enforced in CI: `src/` has **0 imports** from `counsel/`):
+[`counsel/`](counsel/CHARTER.md) is Alice Lex's built-in Apache-2.0 legal governance, lawyering-methodology, and portable Agent Skills module (architected cleanly with **strict unidirectional decoupling** so core retrieval in `src/` has **0 static imports** from `counsel/`):
 
 - **16 Least-Privilege Virtual Law-Firm Roles** (`counsel/roles/manifests.json`, statically linted by `counsel/scripts/lint-role-scope.ts`) with **Tier 0–3 Dynamic Selective Assembly** (1–4 practice groups max — anti-swarm-bloat) and **R4 / R5 / R6** runtime hard brakes.
 - **4 Separated Jurisdiction Ethics Profiles** (`counsel/ethics/profiles/`): `us_aba.json` (ABA Model Rules + Formal Op. 512), `cn_prc_lawyer_law.json` (PRC Law on Lawyers + ACLA + PIPL/DSL), `uk_sra.json` (SRA Principles & Code + UK GDPR), and `eu_ccbe_gdpr.json` (CCBE + GDPR + EU AI Act + *Akzo Nobel*). Cross-border matters enforce the **strictest applicable floor**.
@@ -271,7 +271,7 @@ Full measured metrics, latency tables, and live-smoke separation rules live in [
 
 ## Honest Limitations & Non-Attorney-Client Disclaimer
 
-- **Not Legal Advice**: Alice Lex (`alex`) and `@global-legal/counsel` provide deterministic legal-research retrieval, verification, and analytical structuring tools. They **do not** provide licensed legal advice, **do not** create an attorney-client or fiduciary relationship, and cannot replace counsel licensed in the governing jurisdiction — especially in criminal, immigration, family-safety, imminent-deadline, or high-value contentious matters.
+- **Not Legal Advice**: Alice Lex (`alex`) provides deterministic legal-research retrieval, verification, and analytical structuring tools. It **does not** provide licensed legal advice, **does not** create an attorney-client or fiduciary relationship, and cannot replace counsel licensed in the governing jurisdiction — especially in criminal, immigration, family-safety, imminent-deadline, or high-value contentious matters.
 - **No Zero-Hallucination Claim**: Passing `141/141` gold queries and `9/9` release-blocking checks proves deterministic verification discipline over tested corpora; it does **not** prove zero hallucination in open-ended AI legal practice. Axes 5 (`proposition_supported`) and 6 (`applicability_to_facts`) intentionally remain non-collapsed for human/counsel review.
 - **Incomplete Global Coverage & Source Honesty**: Local fixtures and even all 30 wired adapters do not cover every subnational statute, unpublished court opinion, or agency circular worldwide. Secondary reference sources (`CN_LAW_CORPUS`, `GLOBAL_LEXIFINA`, `NG_PLAC_GAZETTES`) and `current_only` sources (`DE_GII`, `IN_INDIACODE`, `US_ECFR`) must be cross-checked against official government gazettes for formal legal reliance.
 - **Offline Fixtures ≠ Live Upstream Reachability**: Deterministic offline tests verify parser and verification contracts only; they never prove that live third-party APIs are currently online or unchanged. Always check `npm run smoke:live` and `coverage.sources_not_searched` before asserting live currency.

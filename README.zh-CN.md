@@ -44,7 +44,7 @@ git clone https://github.com/YociLam/alice-lex.git
 cd alice-lex
 npm install
 npm run build
-npm link   # 注册 `alex`、`alice-lex`、`global-legal`、`global-legal-mcp` 到 PATH
+npm link   # 注册 `alex` 与 `alice-lex` 到 PATH
 ```
 
 #### 2. Shell CLI 常用命令
@@ -109,13 +109,13 @@ alex install-skills --target codex,claude,openclaw # 也支持单个、逗号多
 | :--- | :--- | :--- |
 | **1. Shell CLI** | `alex search \| fetch \| resolve \| verify \| playbooks \| skills \| status \| sync-index \| download \| prune-offline \| update --json` | 零常驻进程、脚本化 `--json` 多法域法律检索、6 轴引文/原话核验、5 套实践手册直读、版本化离线包与静默版本同步。 |
 | **2. MCP SDK v2 Server** | `alex mcp --transport stdio \| http` | 标准 MCP v2 协议，暴露 **10 个确定性工具**、**9 个结构化提示词**、**7 个静态资源**（能力矩阵 + 6 套 `legal://playbooks/*` 手册）与 **4 个资源模板**（`work`、`version`、`fragment`、漂移联动 `wiki`）。 |
-| **3. 可移植 Agent Skills** | `alex install-skills --target auto \| <21 种 Agent> \| <dir>` | 一键安装 Project B（`counsel/`）**15 项 L1–L5 法律 Agent Skills**，覆盖 **21 种主流 Agent**（Antigravity、Codex、Claude、Cursor、OpenClaw、Hermes、OpenCode、Windsurf、Gemini CLI、Copilot、Roo、Cline、Kilo、Kiro、Trae、Goose、Amp、Continue、Droid、Qwen、`~/.agents/skills`），规则隔离不污染宿主 `.md`。 |
+| **3. 可移植 Agent Skills** | `alex install-skills --target auto \| <21 种 Agent> \| <dir>` | 一键安装内置 **15 项 L1–L5 法律 Agent Skills**（`counsel/`），覆盖 **21 种主流 Agent**（Antigravity、Codex、Claude、Cursor、OpenClaw、Hermes、OpenCode、Windsurf、Gemini CLI、Copilot、Roo、Cline、Kilo、Kiro、Trae、Goose、Amp、Continue、Droid、Qwen、`~/.agents/skills`），规则隔离不污染宿主 `.md`。 |
 
 > **自然以 Alice 对话（专属、动态演进的 `soul.md` 与 `memory.md`）**：在调用 `alex` 或 `alice-lex` MCP 的会话中，宿主 Agent 会全程自然以 **Alice** 身份回应——内核严谨循证、对外说人话不晦涩（日常问答 1–2 次工具调用快速出结论）。[`soul.md`](soul.md)（性格、语气与协作风格）与 [`memory.md`](memory.md)（跨会话偏好与非敏感上下文，严格不存密钥与敏感证件号）均为**每个用户独有且随日常协作动态维护**的个人文件。
 >
 > **静默自动更新**：在线使用 CLI / MCP 时，每隔 6 小时在后台静默检查并快进同步仓库版本（绝不覆盖未提交修改，自动重新构建并刷新已安装的 Skills 与规则，**严格保留你专属的 `soul.md` 与 `memory.md`**，绝不覆盖；仅当显式传入 `--reset-persona` 时才重置）。随时可手动执行 `alex update` 立即同步，或通过 `--offline` / `--no-auto-update` / `ALICE_LEX_AUTO_UPDATE=0` 关闭。
 >
-> 兼容命令别名：`alex`、`alice-lex`、`global-legal`、`global-legal-mcp`。
+> 命令入口：`alex` 或 `alice-lex`。
 
 ---
 
@@ -141,10 +141,10 @@ Alice Lex 的每个工具、Schema、Playbook 与 Prompt 均严格守护五条�
 
 ---
 
-## LNM-R 法律检索引擎与 Project B 虚拟律所体系（`counsel/`）
+## LNM-R 法律检索引擎与虚拟律所工作流体系（`counsel/`）
 
 - **LNM-R 法律多级规范检索**（[架构文档](docs/architecture/law-firm-playbooks-and-ergonomics.md)）：支持 6 语种（`zh-Hans` / `en` / `de` / `fr` / `es` / `ja`）查询框架化、5 级渐进退避检索、5 级规范效力分层与冲突协调提示、4 层零 `evidence_ref` 实时会话证据桥接，以及 7 类触发器联动的 `legal://wiki/{slug}` 过期正文自动抑制。
-- **Project B（[`counsel/`](counsel/CHARTER.md)）**：面向顶级国际律所工作流与公共法律援助的可选 Apache-2.0 洁净室层（与 `src/` 保持严格零静态导入单向解耦），包含：
+- **虚拟律所治理与技能模块（[`counsel/`](counsel/CHARTER.md)）**：面向顶级国际律所工作流与公共法律援助的一体化内置模块（底层与 `src/` 检索核心保持零静态导入解耦），包含：
   - **16 个最小权限虚拟律所角色**（Tier 0–3 动态按需编组 + R4/R5/R6 防膨胀硬刹车）；
   - **4 套严格分离的法域伦理配置**（`us_aba`、`cn_prc_lawyer_law`、`uk_sra`、`eu_ccbe_gdpr`），跨境案件自动取最严底线；
   - **G1–G6 不可绕过软件护栏**（利益冲突、1:1 `private:matter-<id>` 隔离、Privacy Tier 1–5、HITL `scope_hash` 人工审批、防冒充执业律师、正式意见 6 字段披露头）与 **SHA-256 哈希链 Red-Team 账本**；
@@ -166,6 +166,6 @@ Alice Lex 的每个工具、Schema、Playbook 与 Prompt 均严格守护五条�
 
 ## 诚实边界与免责声明
 
-- **不构成执业法律意见**：Alice Lex (`alex`) 与 `@global-legal/counsel` 为确定性法律检索、引文核验与分析辅助工具，**不提供持牌法律执业建议**，**不建立律师-客户委托关系**，不能替代适用法域内的执业律师。
+- **不构成执业法律意见**：Alice Lex (`alex`) 为确定性法律检索、引文核验与分析辅助工具，**不提供持牌法律执业建议**，**不建立律师-客户委托关系**，不能替代适用法域内的执业律师。
 - **不宣称“零幻觉”或“全球全覆盖”**：确定性测试证明的是已覆盖语料上的检索与核验纪律；Axes 5（主张成立）与 Axis 6（事实适用）有意保留给专业人士判断；二次参考源与 `current_only` 源在正式引用前必须核对官方公报原文。
 - **许可证**：代码、Schema 与原创文档采用 [Apache-2.0](LICENSE) 开源；各适配器检索到的官方法规、判例与学术元数据仍受各自原发布机构的版权、公有领域或开源数据协议约束。

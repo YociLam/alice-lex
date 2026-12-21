@@ -1,5 +1,5 @@
 {
-  "name": "global-legal-mcp",
+  "name": "alice-lex",
   "version": "0.2.0",
   "private": true,
   "author": "YociLam <158382550+YociLam@users.noreply.github.com>",
@@ -16,9 +16,7 @@
   },
   "bin": {
     "alex": "./dist/cli.js",
-    "alice-lex": "./dist/cli.js",
-    "global-legal": "./dist/cli.js",
-    "global-legal-mcp": "./dist/cli.js"
+    "alice-lex": "./dist/cli.js"
   },
   "exports": {
     ".": "./dist/contracts/index.js",

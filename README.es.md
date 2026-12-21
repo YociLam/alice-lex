@@ -75,7 +75,7 @@ alex install-skills --target codex
 | **2. Servidor MCP SDK v2** | `alex mcp --transport stdio \| http` | Servidor MCP v2 estándar con **10 herramientas**, **9 prompts estructurados**, **7 recursos estáticos** (matriz + 6 playbooks) y **4 plantillas de recursos** (`work`, `version`, `fragment`, `wiki` vinculado a deriva). |
 | **3. Agent Skills portables** | `alex install-skills --target auto \| <21 agentes> \| <dir>` | Instala **15 Agent Skills jurídicos L1–L5** en **21 agentes** (Antigravity, Codex, Claude, Cursor, OpenClaw, Hermes, OpenCode, Windsurf, Gemini CLI, Copilot, Roo, Cline, Kilo, Kiro, Trae, Goose, Amp, Continue, Droid, Qwen, `~/.agents/skills`) con reglas aisladas sin saturar tus `.md`. |
 
-> La personalidad de Alice vive en [`soul.md`](soul.md) y su memoria persistente en [`memory.md`](memory.md). Alias compatibles: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
+> La personalidad de Alice vive en [`soul.md`](soul.md) y su memoria persistente en [`memory.md`](memory.md). Comandos CLI: `alex` y `alice-lex`.
 
 ---
 
@@ -89,11 +89,11 @@ alex install-skills --target codex
 
 ---
 
-## Índice ligero, motor LNM-R y Proyecto B (`counsel/`)
+## Índice ligero, motor LNM-R y Flujos de firma legal virtual (`counsel/`)
 
 - **SQLite 3.51 FTS5 sin contenido de 3 pistas**: reduce el espacio local en **`-66,52 %`** sobre 50 000 disposiciones multilingües (`p95 = 2,75 ms` en caliente, **`100,0 %` de recuperación** en términos raros), con gobernanza de versiones en 4 ejes, objetos inmutables direccionados por SHA-256, descargas offline atómicas con rollback y modo `--offline` con cero tráfico de red.
 - **Motor LNM-R**: encuadre multilingüe en 6 idiomas, relajación progresiva en 5 niveles, estratificación normativa, puente de sesión sin `evidence_ref` y `legal://wiki/{slug}` invalidado automáticamente ante 7 disparadores de cambio normativo.
-- **Proyecto B ([`counsel/`](counsel/CHARTER.md))**: capa opcional bajo Apache-2.0 estrictamente desacoplada (`src/` nunca importa `counsel/`), con 16 roles de firma legal virtual, 4 perfiles éticos independientes (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr`), controles de software G1–G6, registro Red-Team encadenado con SHA-256 y **15 Agent Skills L1–L5**.
+- **Gobernanza y Skills de firma legal virtual ([`counsel/`](counsel/CHARTER.md))**: módulo integrado (desacoplado limpiamente del núcleo `src/`) con 16 roles de firma legal virtual, 4 perfiles éticos independientes (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr`), controles de software G1–G6, registro Red-Team encadenado con SHA-256 y **15 Agent Skills L1–L5**.
 
 ---
 
@@ -106,4 +106,4 @@ npm run eval         # 141 consultas de referencia (100,0 %, MRR 1.0000) y 9/9 c
 npm run smoke:live   # Comprobación en vivo independiente de los 30 adaptadores (requiere Internet)
 ```
 
-> **Aviso legal**: Alice Lex (`alex`) y `@global-legal/counsel` son herramientas deterministas de investigación y verificación jurídica. **No constituyen asesoramiento legal**, no crean una relación abogado-cliente y no sustituyen a un profesional colegiado en la jurisdicción aplicable. Licencia del código: [Apache-2.0](LICENSE).
+> **Aviso legal**: Alice Lex (`alex`) es una herramienta determinista de investigación y verificación jurídica. **No constituye asesoramiento legal**, no crea una relación abogado-cliente y no sustituye a un profesional colegiado en la jurisdicción aplicable. Licencia del código: [Apache-2.0](LICENSE).

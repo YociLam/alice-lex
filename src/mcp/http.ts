@@ -333,7 +333,7 @@ export function createLegalHttpFetchHandler(
       }),
     {
       onerror: (err) => {
-        process.stderr.write(`[global-legal-mcp:http] MCP error: ${err.message}\n`);
+        process.stderr.write(`[alice-lex:http] MCP error: ${err.message}\n`);
       },
     },
   );
@@ -394,7 +394,7 @@ export function createLegalHttpFetchHandler(
             error: "unauthorized",
             message: "Valid Bearer token required.",
           },
-          { "www-authenticate": 'Bearer realm="global-legal-mcp"' },
+          { "www-authenticate": 'Bearer realm="alice-lex"' },
         );
       }
 
@@ -444,7 +444,7 @@ export async function startHttpServer(
       }),
     {
       onerror: (err) => {
-        process.stderr.write(`[global-legal-mcp:http] MCP error: ${err.message}\n`);
+        process.stderr.write(`[alice-lex:http] MCP error: ${err.message}\n`);
       },
     },
   );
@@ -452,7 +452,7 @@ export async function startHttpServer(
   const nodeMcpHandler = toNodeHandler(mcpHandler, {
     onerror: (err) => {
       process.stderr.write(
-        `[global-legal-mcp:http] Adapter error: ${err.message}\n`,
+        `[alice-lex:http] Adapter error: ${err.message}\n`,
       );
     },
   });
@@ -490,7 +490,7 @@ export async function startHttpServer(
           error: "unauthorized",
           message: "Valid Bearer token required.",
         },
-        { "www-authenticate": 'Bearer realm="global-legal-mcp"' },
+        { "www-authenticate": 'Bearer realm="alice-lex"' },
       );
       return;
     }

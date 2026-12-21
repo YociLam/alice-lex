@@ -16,7 +16,7 @@ cd law-mcp
 npm install
 npm run build
 
-# Optional: expose `alex`, `alice-lex`, `global-legal`, and `global-legal-mcp` globally on PATH
+# Optional: expose `alex` and `alice-lex` globally on PATH
 npm link
 ```
 
@@ -37,7 +37,7 @@ alex --help
 | `alex resolve <citation> [--jurisdiction <id>] [--as-of <date>] [--json]` | Conservatively resolve multilingual legal citations while preserving ambiguity. |
 | `alex verify --citation <text> [--quote <text>] [--as-of <date>] [--jurisdiction <id>] [--json]` | Execute 6-axis citation & `quote-norm-v1` verification. |
 | `alex playbooks [id] [--json]` | List all 5 jurisdiction-neutral practice playbooks or dump a full playbook (`law-firm-memo`, `legal-aid-triage`, `contract-review`, `dispute-evidence`, `regulatory-risk-audit`). |
-| `alex skills [list\|validate] [--tier L1..L5] [--source <dir>] [--json]` | List or structurally/compliance-validate all 15 L1–L5 Project B Agent Skills. |
+| `alex skills [list\|validate] [--tier L1..L5] [--source <dir>] [--json]` | List or structurally/compliance-validate all 15 L1–L5 Alice Lex Agent Skills. |
 | `alex status [--corpus-url <url>] [--check-remote] [--db <path>] [--offline] [--json]` | Inspect storage mode, `corpus_epoch`, `high_water_epoch`, fragment counts, and pack staleness. |
 | `alex sync-index --corpus-url <url> [--db <path>] [--allow-downgrade] [--json]` | Non-blockingly sync lightweight index metadata & 3-track contentless FTS5. |
 | `alex download --corpus-url <url> (--packs <csv\|all> \| --jurisdictions <csv>) [--db <path>] [--json]` | Atomically download & SHA-256-verify offline jurisdiction packs into SQLite. |

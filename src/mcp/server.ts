@@ -47,7 +47,7 @@ import { registerLawFirmWorkflows } from "./law-firm-workflows.js";
 import { registerLegalPrompts } from "./prompts.js";
 import { registerLegalResources } from "./resources.js";
 
-export const LEGAL_MCP_SERVER_NAME = "global-legal-mcp";
+export const LEGAL_MCP_SERVER_NAME = "alice-lex";
 export const LEGAL_MCP_SERVER_VERSION = "0.2.0";
 
 export interface LegalSessionIdentity {

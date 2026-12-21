@@ -1326,7 +1326,7 @@ test("11. Streamable HTTP server connects with @modelcontextprotocol/client on e
       assert.equal(healthRes.status, 200);
       const healthJson = (await healthRes.json()) as { status: string; server: string };
       assert.equal(healthJson.status, "ok");
-      assert.equal(healthJson.server, "global-legal-mcp");
+      assert.equal(healthJson.server, "alice-lex");
 
       const client = new Client({ name: "http-smoke-client", version: "1.0.0" });
       const transport = new StreamableHTTPClientTransport(new URL(httpHandle.url));
@@ -1397,7 +1397,7 @@ test("11. Streamable HTTP server connects with @modelcontextprotocol/client on e
         assert.equal(healthRes.status, 200);
         const healthJson = (await healthRes.json()) as { status: string; server: string };
         assert.equal(healthJson.status, "ok");
-        assert.equal(healthJson.server, "global-legal-mcp");
+        assert.equal(healthJson.server, "alice-lex");
 
         const openClient = new Client({
           name: "http-smoke-webstandard-client",

@@ -549,7 +549,7 @@ function printHelp(writeStderr: (s: string) => void): void {
     [
       "Alice Lex CLI (alex) v0.2.0 — Global Legal Research, Citation Verification & Agent Skills",
       "One Core, Three Surfaces: Shell CLI · MCP v2 Server · Portable Agent Skills",
-      "Aliases: alex | alice-lex | global-legal | global-legal-mcp",
+      "Aliases: alex | alice-lex",
       "",
       "Usage:",
       "  alex [mcp] [server options]",
@@ -590,7 +590,7 @@ function printHelp(writeStderr: (s: string) => void): void {
 
 // ---------------------------------------------------------------------------
 // Zero-Dependency L1–L5 Agent Skills Discovery & Structural Validator
-// (Keeps Project A src/ 100% decoupled from Project B counsel/ with zero tsx runtime need)
+// (Keeps core src/ 100% decoupled from counsel/ with zero tsx runtime need)
 // ---------------------------------------------------------------------------
 
 const SKILL_TIER_DIR_RE = /^L[1-5]$/;
@@ -1298,7 +1298,7 @@ export async function runCli(
     );
     if (!fs.existsSync(installerPath)) {
       throw new Error(
-        `Optional Project B skills installer not found at "${installerPath}". Ensure the optional counsel/ package is present in this installation.`,
+        `Alice Lex skills installer not found at "${installerPath}". Ensure the counsel/ directory is present in this installation.`,
       );
     }
     interface SingleInstallResult {

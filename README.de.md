@@ -75,7 +75,7 @@ alex install-skills --target codex
 | **2. MCP-SDK-v2-Server** | `alex mcp --transport stdio \| http` | Standardisierter MCP-v2-Server mit **10 Tools**, **9 strukturierten Prompts**, **7 statischen Ressourcen** (Matrix + 6 Playbooks) und **4 Ressourcen-Templates** (`work`, `version`, `fragment`, Drift-gekoppeltes `wiki`). |
 | **3. Portable Agent Skills** | `alex install-skills --target auto \| <21 Agenten> \| <dir>` | Installiert **15 L1–L5-Rechts-Skills** für **21 Agenten** (Antigravity, Codex, Claude, Cursor, OpenClaw, Hermes, OpenCode, Windsurf, Gemini CLI, Copilot, Roo, Cline, Kilo, Kiro, Trae, Goose, Amp, Continue, Droid, Qwen, `~/.agents/skills`) mit G1–G6-Guardrails und minimaler Regel-Isolation. |
 
-> Stimme und Charakter von Alice lassen sich über [`soul.md`](soul.md) anpassen, dauerhafte Präferenzen über [`memory.md`](memory.md). Kompatibilitäts-Aliase: `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
+> Stimme und Charakter von Alice lassen sich über [`soul.md`](soul.md) anpassen, dauerhafte Präferenzen über [`memory.md`](memory.md). CLI-Befehle: `alex` und `alice-lex`.
 
 ---
 
@@ -89,11 +89,11 @@ alex install-skills --target codex
 
 ---
 
-## Online-First-Index, LNM-R & Project B (`counsel/`)
+## Online-First-Index, LNM-R & Virtuelle Kanzlei-Workflows (`counsel/`)
 
 - **SQLite 3.51 3-Track Contentless FTS5**: Reduziert die lokale Datenbankgröße bei 50.000 mehrsprachigen Normen um **`-66,52 %`** (`645,83 MiB → 216,21 MiB`) bei einer Warm-Latenz von **`p95 = 2,75 ms`** und **`100,0 %` Recall** auf seltenen Begriffen (48/48). Inklusive 4-Achsen-Versionskontrolle (`manifest_schema_version`, Anti-Downgrade `high_water_epoch`, unveränderlicher SHA-256-Objektspeicher, atomarer Offline-Download & `--offline`-Null-Netzwerk-Garantie).
 - **LNM-R-Rechtsrecherche**: 6-Sprachen-Query-Framing (mit automatischer deutscher Kompositazerlegung), 5-stufige progressive Relaxation, 5-stufige Normenhierarchie mit Kollisionshinweisen, Zero-`evidence_ref`-Session-Brücke und Drift-gekoppeltes `legal://wiki/{slug}`.
-- **Project B ([`counsel/`](counsel/CHARTER.md))**: Unidirektional entkoppelte Apache-2.0-Schicht für virtuelle Kanzleistrukturen — 16 Least-Privilege-Rollen, 4 getrennte Berufsethik-Profile (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr`), deterministische G1–G6-Guardrails, SHA-256-hashverkettetes Red-Team-Ledger und **15 L1–L5 Agent Skills**.
+- **Virtuelle Kanzlei-Governance & Skills ([`counsel/`](counsel/CHARTER.md))**: Integrierte Governance- und Methoden-Schicht (sauber entkoppelt von `src/`) — 16 Least-Privilege-Rollen, 4 getrennte Berufsethik-Profile (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr`), deterministische G1–G6-Guardrails, SHA-256-hashverkettetes Red-Team-Ledger und **15 L1–L5 Agent Skills**.
 
 ---
 
@@ -106,4 +106,4 @@ npm run eval         # 141 Gold-Queries (100,0 %, MRR 1.0000) & 9/9 Release-Bloc
 npm run smoke:live   # Separate Live-Prüfung über alle 30 Adapter (Internet erforderlich)
 ```
 
-> **Hinweis**: Alice Lex (`alex`) und `@global-legal/counsel` sind deterministische Werkzeuge zur Rechtsrecherche und Zitationsprüfung. Sie erbringen **keine Rechtsberatung** im Sinne des RDG oder ausländischer Berufsrechte und begründen kein Mandatsverhältnis. Code-Lizenz: [Apache-2.0](LICENSE).
+> **Hinweis**: Alice Lex (`alex`) ist ein deterministisches Werkzeug zur Rechtsrecherche und Zitationsprüfung. Es erbringt **keine Rechtsberatung** im Sinne des RDG oder ausländischer Berufsrechte und begründet kein Mandatsverhältnis. Code-Lizenz: [Apache-2.0](LICENSE).

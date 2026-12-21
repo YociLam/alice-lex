@@ -75,7 +75,7 @@ alex install-skills --target codex
 | **2. Serveur MCP SDK v2** | `alex mcp --transport stdio \| http` | Serveur MCP v2 standard exposant **10 outils**, **9 prompts structurés**, **7 ressources statiques** (matrice + 6 playbooks) et **4 modèles de ressources** (`work`, `version`, `fragment`, `wiki` lié à la dérive). |
 | **3. Agent Skills portables** | `alex install-skills --target auto \| <21 agents> \| <dir>` | Installe **15 Agent Skills juridiques L1–L5** sur **21 agents** (Antigravity, Codex, Claude, Cursor, OpenClaw, Hermes, OpenCode, Windsurf, Gemini CLI, Copilot, Roo, Cline, Kilo, Kiro, Trae, Goose, Amp, Continue, Droid, Qwen, `~/.agents/skills`) sans polluer les fichiers `.md` hôtes. |
 
-> La personnalité d'Alice est définie dans [`soul.md`](soul.md) et sa mémoire persistante dans [`memory.md`](memory.md). Alias compatibles : `alex`, `alice-lex`, `global-legal`, `global-legal-mcp`.
+> La personnalité d'Alice est définie dans [`soul.md`](soul.md) et sa mémoire persistante dans [`memory.md`](memory.md). Commandes CLI : `alex` et `alice-lex`.
 
 ---
 
@@ -89,11 +89,11 @@ alex install-skills --target codex
 
 ---
 
-## Index léger, moteur LNM-R & Projet B (`counsel/`)
+## Index léger, moteur LNM-R & Workflows de cabinet virtuel (`counsel/`)
 
 - **SQLite 3.51 FTS5 sans contenu à 3 pistes** : réduit la taille disque de **`-66,52 %`** sur 50 000 dispositions multilingues (`p95 = 2,75 ms` à chaud, rappel de **`100,0 %`** sur les termes rares), avec gouvernance de versions sur 4 axes, objets immuables adressés par SHA-256, téléchargements hors-ligne atomiques avec rollback et mode `--offline` à zéro requête réseau.
 - **Moteur LNM-R** : cadrage de requêtes en 6 langues, relaxation progressive en 5 niveaux, stratification normative, pont de session sans `evidence_ref` et `legal://wiki/{slug}` invalidé automatiquement sur 7 déclencheurs de dérive.
-- **Projet B ([`counsel/`](counsel/CHARTER.md))** : couche optionnelle Apache-2.0 strictement découplée (`src/` n'importe jamais `counsel/`), offrant 16 rôles de cabinet virtuel, 4 profils déontologiques distincts (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr` incluant *Akzo Nobel*), les garde-fous logiciels G1–G6, un registre Red-Team chaîné par SHA-256 et **15 Agent Skills L1–L5**.
+- **Gouvernance & Skills de cabinet virtuel ([`counsel/`](counsel/CHARTER.md))** : module intégré (strictement découplé du cœur `src/`) offrant 16 rôles de cabinet virtuel, 4 profils déontologiques distincts (`us_aba`, `cn_prc_lawyer_law`, `uk_sra`, `eu_ccbe_gdpr` incluant *Akzo Nobel*), les garde-fous logiciels G1–G6, un registre Red-Team chaîné par SHA-256 et **15 Agent Skills L1–L5**.
 
 ---
 
@@ -106,4 +106,4 @@ npm run eval         # 141 requêtes de référence (100,0 %, MRR 1.0000) & 9/9 
 npm run smoke:live   # Vérification réseau séparée sur les 30 adaptateurs (accès Internet requis)
 ```
 
-> **Avertissement** : Alice Lex (`alex`) et `@global-legal/counsel` sont des outils déterministes de recherche et de vérification juridique. Ils ne fournissent **aucun conseil juridique**, ne créent aucune relation avocat-client et ne remplacent pas un avocat inscrit dans la juridiction compétente. Licence du code : [Apache-2.0](LICENSE).
+> **Avertissement** : Alice Lex (`alex`) est un outil déterministe de recherche et de vérification juridique. Il ne fournit **aucun conseil juridique**, ne crée aucune relation avocat-client et ne remplace pas un avocat inscrit dans la juridiction compétente. Licence du code : [Apache-2.0](LICENSE).
