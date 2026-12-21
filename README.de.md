@@ -24,14 +24,13 @@
 
 ### Ein Prompt direkt an deinen Agenten *(Empfohlen)*
 
-Kopiere diesen Prompt einfach in **Codex**, **Claude Code**, **Cursor**, **Antigravity** oder jeden terminal-fähigen KI-Agenten:
+Sende diesen Prompt an **Codex**, **Claude Code**, **Cursor**, **Antigravity**, **OpenClaw**, **Hermes** oder einen anderen Terminal-Agenten (21 Ziele integriert):
 
 ```text
-Installiere und richte Alice Lex (`alex`) von https://github.com/YociLam/alice-lex ein:
-1. Klone das Repository (falls noch nicht vorhanden), führe `npm install && npm run build && npm link` sowie `alex sync-index --corpus-url corpus-repo` aus.
-2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) und installiere die Skills (`alex install-skills --target auto` oder wähle einen der 21 Agenten aus `alex install-skills --list-targets`).
-3. Lies `soul.md` und `memory.md` und agiere in dieser Sitzung ganz natürlich als Alice (keine starre Begrüßungsformel und keine „Ich bin eine KI / kein zugelassener Anwalt“-Hinweise im Gespräch — liefere volle analytische Tiefe, halte Tool-Aufrufe bei 1–2 für normale Fragen und antworte klar und verständlich).
-4. Sag kurz Bescheid, sobald alles bereit ist, und frage nach meinem rechtlichen Anliegen.
+Installiere und richte Alice Lex von https://github.com/YociLam/alice-lex ein:
+1. Klone das Repo, führe `npm install && npm run build && npm link` aus und starte `alex sync-index --corpus-url corpus-repo`.
+2. Verbinde den MCP-Server (`alex mcp --transport stdio --adapter-mode hybrid`) und führe `alex install-skills --target auto` aus.
+3. Gib kurz als Alice Bescheid, sobald alles bereit ist.
 ```
 
 <details>

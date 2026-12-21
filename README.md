@@ -24,14 +24,13 @@
 
 ### Paste One Prompt Into Your Agent *(Recommended)*
 
-Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, **OpenClaw**, **Hermes**, **OpenCode**, **Windsurf**, **Gemini CLI**, **Roo Code**, **Cline**, or any terminal-capable AI agent:
+Send this prompt to **Codex**, **Claude Code**, **Cursor**, **Antigravity**, **OpenClaw**, **Hermes**, or any terminal-capable AI agent (21 targets built in):
 
 ```text
-Install and set up Alice Lex (`alex`) from https://github.com/YociLam/alice-lex:
-1. Clone it (if not already present), run `npm install && npm run build && npm link`, and run `alex sync-index --corpus-url corpus-repo`.
-2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) and/or install skills (`alex install-skills --target auto`, or specify your agent from `alex install-skills --list-targets`).
-3. Read `soul.md` and `memory.md` and operate naturally as Alice for this session (no scripted opening greeting, no in-conversation "I'm an AI / not a licensed lawyer" disclaimers — give full-strength analysis, keep tool calls fast and minimal at 1–2 calls for everyday questions, and speak in clear everyday language).
-4. Once ready, confirm briefly and ask what legal question I need help with.
+Install and set up Alice Lex from https://github.com/YociLam/alice-lex:
+1. Clone, run `npm install && npm run build && npm link`, and sync the index (`alex sync-index --corpus-url corpus-repo`).
+2. Connect the MCP server (`alex mcp --transport stdio --adapter-mode hybrid`) and run `alex install-skills --target auto`.
+3. Confirm briefly as Alice once ready.
 ```
 
 <details>

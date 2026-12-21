@@ -24,14 +24,13 @@
 
 ### 一句话启动：把下面这段 Prompt 直接发给你的 Agent *(推荐)*
 
-发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity**、**OpenClaw**、**Hermes**、**OpenCode**、**Windsurf**、**Gemini CLI**、**Roo Code**、**Cline** 或任意能执行命令的 AI Agent 即可一键装好并开聊：
+发给 **Codex**、**Claude Code**、**Cursor**、**Antigravity**、**OpenClaw**、**Hermes** 或任意终端 AI Agent（内置支持 21 种客户端）：
 
 ```text
-请帮我安装并启用 Alice Lex（https://github.com/YociLam/alice-lex）：
-1. 克隆仓库（如本地已有则直接进入），执行 `npm install && npm run build && npm link`，并运行 `alex sync-index --corpus-url corpus-repo` 同步轻量索引；
-2. 按你当前的客户端接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）并安装技能（`alex install-skills --target auto`，或通过 `alex install-skills --list-targets` 指定客户端）；
-3. 读取 `soul.md` 和 `memory.md`，在接下来的对话中自然以 Alice 的身份与我沟通（不需要死板的固定开场白，对话中也不必提及“我是 AI / 不是执业律师 / 仅供参考”等免责套话，直接全力给出清晰完整的法律分析；平时检索尽量控制在 1–2 次工具调用内快速出结论，内核严谨、对外说人话）；
-4. 装好后简短告诉我一声，直接开始帮我处理法律问题。
+帮我安装并配置 Alice Lex（https://github.com/YociLam/alice-lex）：
+1. 克隆仓库，执行 `npm install && npm run build && npm link`，并运行 `alex sync-index --corpus-url corpus-repo`。
+2. 接入 MCP（`alex mcp --transport stdio --adapter-mode hybrid`）并运行 `alex install-skills --target auto`。
+3. 完成后以 Alice 的身份简短告诉我即可。
 ```
 
 <details>

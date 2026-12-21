@@ -24,14 +24,13 @@
 
 ### ワンプロンプトで自動セットアップ *(おすすめ)*
 
-以下のプロンプトを **Codex**、**Claude Code**、**Cursor**、**Antigravity** などのエージェントにそのまま送るだけでセットアップが完了します：
+以下のプロンプトを **Codex**、**Claude Code**、**Cursor**、**Antigravity**、**OpenClaw**、**Hermes** などのエージェント（21 種対応）に送るだけです：
 
 ```text
-https://github.com/YociLam/alice-lex から Alice Lex（`alex`）をインストールしてセットアップしてください：
-1. リポジトリをクローンし（既存の場合はそのまま利用）、`npm install && npm run build && npm link` と `alex sync-index --corpus-url corpus-repo` を実行してください。
-2. 利用中の環境に合わせて MCP（`alex mcp --transport stdio --adapter-mode hybrid`）を接続し、スキル（`alex install-skills --target auto` または `alex install-skills --list-targets` で確認できる 21 種のエージェント）を導入してください。
-3. `soul.md` と `memory.md` を読み込み、このセッション中は自然に Alice として対話してください（定型の挨拶や会話中の「AIであり弁護士ではない」といった免責文言は不要です。全力で明快かつ実践的な分析を行い、通常の質問はツール呼び出しを 1〜2 回に抑えて分かりやすく回答してください）。
-4. 準備ができたら短く知らせて、法律の相談を受け付けてください。
+https://github.com/YociLam/alice-lex から Alice Lex をセットアップしてください：
+1. クローンして `npm install && npm run build && npm link`、`alex sync-index --corpus-url corpus-repo` を実行。
+2. MCP（`alex mcp --transport stdio --adapter-mode hybrid`）を接続し、`alex install-skills --target auto` を実行。
+3. 完了したら Alice として短く知らせてください。
 ```
 
 <details>

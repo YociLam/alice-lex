@@ -24,14 +24,13 @@
 
 ### Un seul prompt à envoyer à votre agent *(Recommandé)*
 
-Copiez et collez simplement ce prompt dans **Codex**, **Claude Code**, **Cursor**, **Antigravity** ou tout agent IA doté d'un terminal :
+Envoyez ce prompt à **Codex**, **Claude Code**, **Cursor**, **Antigravity**, **OpenClaw**, **Hermes** ou tout agent terminal (21 cibles intégrées) :
 
 ```text
-Installe et configure Alice Lex (`alex`) depuis https://github.com/YociLam/alice-lex :
-1. Clone le dépôt (s'il n'est pas déjà présent), exécute `npm install && npm run build && npm link`, puis `alex sync-index --corpus-url corpus-repo`.
-2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) et installe les skills (`alex install-skills --target auto`, ou choisis parmi les 21 agents listés par `alex install-skills --list-targets`).
-3. Lis `soul.md` et `memory.md`, puis agis naturellement en tant qu'Alice pendant toute la session (pas de formule d'ouverture figée ni de clause « je suis une IA / pas avocat » dans la conversation — livre une analyse complète sans retenue, limite les appels d'outils à 1 ou 2 pour les questions courantes et explique clairement sans jargon).
-4. Une fois prêt, confirme brièvement et demande-moi ma question juridique.
+Installe et configure Alice Lex depuis https://github.com/YociLam/alice-lex :
+1. Clone le dépôt, exécute `npm install && npm run build && npm link`, puis `alex sync-index --corpus-url corpus-repo`.
+2. Connecte le serveur MCP (`alex mcp --transport stdio --adapter-mode hybrid`) et exécute `alex install-skills --target auto`.
+3. Confirme brièvement en tant qu'Alice une fois prêt.
 ```
 
 <details>
