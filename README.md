@@ -274,3 +274,10 @@ Full measured metrics, latency tables, and live-smoke separation rules live in [
 - **No Zero-Hallucination Claim**: Passing `141/141` gold queries and `9/9` release-blocking checks proves deterministic verification discipline over tested corpora; it does **not** prove zero hallucination in open-ended AI legal practice. Axes 5 (`proposition_supported`) and 6 (`applicability_to_facts`) intentionally remain non-collapsed for human/counsel review.
 - **Incomplete Global Coverage & Source Honesty**: Local fixtures and even all 30 wired adapters do not cover every subnational statute, unpublished court opinion, or agency circular worldwide. Secondary reference sources (`CN_LAW_CORPUS`, `GLOBAL_LEXIFINA`, `NG_PLAC_GAZETTES`) and `current_only` sources (`DE_GII`, `IN_INDIACODE`, `US_ECFR`) must be cross-checked against official government gazettes for formal legal reliance.
 - **Offline Fixtures ≠ Live Upstream Reachability**: Deterministic offline tests verify parser and verification contracts only; they never prove that live third-party APIs are currently online or unchanged. Always check `npm run smoke:live` and `coverage.sources_not_searched` before asserting live currency.
+
+---
+
+## Contributors
+
+- **YociLam** ([@YociLam](https://github.com/YociLam))
+- **Alice Lu** ([@AliceLus](https://github.com/AliceLus))

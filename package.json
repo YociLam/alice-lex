@@ -3,6 +3,16 @@
   "version": "0.2.0",
   "private": true,
   "author": "YociLam <158382550+YociLam@users.noreply.github.com>",
+  "contributors": [
+    {
+      "name": "YociLam",
+      "url": "https://github.com/YociLam"
+    },
+    {
+      "name": "Alice Lu",
+      "url": "https://github.com/AliceLus"
+    }
+  ],
   "license": "Apache-2.0",
   "homepage": "https://github.com/YociLam/alice-lex",
   "repository": {

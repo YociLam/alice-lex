@@ -106,3 +106,10 @@ npm run smoke:live   # Vérification réseau séparée sur les 30 adaptateurs (a
 ```
 
 > **Avertissement** : Alice Lex (`alex`) est un outil déterministe de recherche et de vérification juridique. Il ne fournit **aucun conseil juridique**, ne crée aucune relation avocat-client et ne remplace pas un avocat inscrit dans la juridiction compétente. Licence du code : [Apache-2.0](LICENSE).
+
+---
+
+## Contributeurs
+
+- **YociLam** ([@YociLam](https://github.com/YociLam))
+- **Alice Lu** ([@AliceLus](https://github.com/AliceLus))

@@ -168,3 +168,10 @@ Alice Lex 的每个工具、Schema、Playbook 与 Prompt 均严格守护五条�
 - **不构成执业法律意见**：Alice Lex (`alex`) 为确定性法律检索、引文核验与分析辅助工具，**不提供持牌法律执业建议**，**不建立律师-客户委托关系**，不能替代适用法域内的执业律师。
 - **不宣称“零幻觉”或“全球全覆盖”**：确定性测试证明的是已覆盖语料上的检索与核验纪律；Axes 5（主张成立）与 Axis 6（事实适用）有意保留给专业人士判断；二次参考源与 `current_only` 源在正式引用前必须核对官方公报原文。
 - **许可证**：代码、Schema 与原创文档采用 [Apache-2.0](LICENSE) 开源；各适配器检索到的官方法规、判例与学术元数据仍受各自原发布机构的版权、公有领域或开源数据协议约束。
+
+---
+
+## 贡献者
+
+- **YociLam** ([@YociLam](https://github.com/YociLam))
+- **Alice Lu** ([@AliceLus](https://github.com/AliceLus))

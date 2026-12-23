@@ -106,3 +106,10 @@ npm run smoke:live   # Separate Live-Prüfung über alle 30 Adapter (Internet er
 ```
 
 > **Hinweis**: Alice Lex (`alex`) ist ein deterministisches Werkzeug zur Rechtsrecherche und Zitationsprüfung. Es erbringt **keine Rechtsberatung** im Sinne des RDG oder ausländischer Berufsrechte und begründet kein Mandatsverhältnis. Code-Lizenz: [Apache-2.0](LICENSE).
+
+---
+
+## Mitwirkende
+
+- **YociLam** ([@YociLam](https://github.com/YociLam))
+- **Alice Lu** ([@AliceLus](https://github.com/AliceLus))
